@@ -22,7 +22,7 @@ Build a bilingual reference where a reader can travel from one line on a bank st
 | --- | --- |
 | Understand a cross-border wire | [Case 01 · Shenzhen to New York](cases/wire.md) |
 | Find a topic or propose a missing one | [Atlas map](docs/map.md) |
-| See how the site will look and work | [Design and engineering notes](docs/design.md) |
+| See how the site will look and work | [Brand mark and design notes](docs/design.md) |
 | Check a claim or contribute a case | [Contributor guide](CONTRIBUTING.md) |
 
 This is a working edition. The first case is a reading prototype. The full atlas and comparison tools are planned. No licence has been selected yet.

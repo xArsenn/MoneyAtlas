@@ -6,6 +6,12 @@
 
 Apply the engraved financial atlas style to the cover, walkthroughs and entries. Each language should read independently. Language switches preserve the entry and step.
 
+## Official mark
+
+The MoneyAtlas mark is a dark brown engraved roundel on ivory. A milled rim frames interwoven banknote curves, four symmetrical palmettes and a central disc. Inside the disc, two squares sit at a 45° angle to one another. Their axes and diagonals meet at the centre. The MoneyAtlas serif wordmark sits beneath the emblem.
+
+Preserve the original proportions, negative space and single-ink appearance. Keep the central construction lines visible. The site’s vermilion accent stays outside the mark.
+
 ## Proposed visual settings
 
 | Element | Use |
