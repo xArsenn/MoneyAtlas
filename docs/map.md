@@ -27,6 +27,6 @@ Include history, tax and regulation where they help explain a transaction. Prese
 
 ## Next in sequence
 
-1. Turn Case 01 into a step-by-step bilingual ledger.
+1. [x] Turn Case 01 into a step-by-step bilingual ledger.
 2. Compare manual entry, batch files and direct connectivity for the same corporate payment.
 3. Test the catalogue against a personal card purchase.

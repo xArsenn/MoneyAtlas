@@ -25,11 +25,11 @@ Use Song-style type for Chinese and Georgia for English. Set serif headings and 
 
 At 390 pixels, show the explanation above the ledger. Support keyboard controls. Mark the current step with its number, text and colour. Start in manual mode and allow playback to pause.
 
-## Technical proposal
+## First implementation
 
 Keep articles in Markdown paired by stable case ID. Start with static HTML, CSS and a small JavaScript module. Defer accounts, databases and payment integrations.
 
-Separate transaction data from the interface. Store step ID, actor, action, account, currency, integer amount in minor units and source IDs. Use null for unknowns and zero for confirmed unchanged balances. Never sum across ledgers. Switching languages changes only the text.
+The current wire.js file holds the amount and account changes. For the next data model, store step ID, actor, action, account, currency, integer amount in minor units and source IDs. Use null for unknowns and zero for confirmed unchanged balances. Never sum across ledgers. Switching languages changes only the text.
 
 Check amounts and sequence across languages. Test forward, back, pause, glossary round trips and mobile layouts. Revisit framework choices after the first walkthrough.
 
