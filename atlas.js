@@ -10,11 +10,17 @@ const active = document.activeElement
 const action = active?.getAttribute('onclick')
 document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper'][page]
 let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library')]
-$('header').innerHTML=btn('MoneyAtlas','go(0)','logo')
+$('header').innerHTML=btn('<span class="seal" aria-hidden="true"></span>MoneyAtlas','go(0)','logo')
     +'<nav>'+tabs.map((s,i)=>btn(s,'go('+i+')',i==page?'on':'')).join('')
     +'</nav>'
     +btn(en?'EN　/　中文':'中文　/　EN','en=!en;draw()')
 $('footer').innerHTML='<span>MoneyAtlas　/　01</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
+$('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
+    t('© 2026 xArsenn 与 MoneyAtlas 贡献者。代码采用 MIT。原创文章与词条采用 ','© 2026 xArsenn and MoneyAtlas contributors. Code uses MIT. Original articles and entries use ')+
+    '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+
+    t('。转载或改编请署名、链接许可证并说明改动。品牌、徽章、插图和第三方材料不在授权范围内。',' with credit, a licence link and change notices. Brand, emblem, artwork and third-party material are excluded.')+
+    ' <a href="https://github.com/xArsenn/MoneyAtlas/blob/main/RIGHTS'+t('.zh-CN','')+'.md" target="_blank" rel="noopener">'+t('来源与署名示例','Source and credit example')+'</a>'+
+    '<pre>'+document.querySelector('#mit').textContent+'</pre></div></details>'
 document.title = tabs[page] + ' · MoneyAtlas'
 let terms=[
 [t('银企直联','Host-to-host banking'),t('企业财务系统如何把付款交给银行？','How does a company send an order to its bank?'),t('企业财务系统通过约定的接口或文件通道，把付款指令交给开户行。银行按双方约定核对身份和权限，有的安排还要求在网银中复核。','A company sends an order from its treasury system to its bank through an agreed interface or file channel. The bank checks permissions and may require separate approval in online banking.'),t('接口返回“已受理”时，财务人员还要跟踪银行处理结果，再用流水核对实际扣款。此时尚不能凭受理回执判断纽约客户已收到钱。','An accepted order still needs a status check and reconciliation against the bank statement. Acceptance alone does not confirm that the New York recipient has been credited.'),0],

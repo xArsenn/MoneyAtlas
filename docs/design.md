@@ -36,3 +36,11 @@ Check amounts and sequence across languages. Test forward, back, pause, glossary
 ## Candidate tagline
 
 From a single coin to the entire financial system.
+
+## Masthead and header
+
+![MoneyAtlas masthead](../assets/masthead.webp)
+
+Preserve the full 3:1 aspect ratio on GitHub. The site header displays the roundel from the left of the masthead alongside scalable text. Keep MoneyAtlas as the accessible button name. Use at least 36 CSS pixels for the seal and keep text and controls clear of the engraving.
+
+This edition uses a generated adaptation of the selected geometric seal. The original WebP is pending archival. Do not treat this rendition as the master. See [asset scope](../RIGHTS.md).

@@ -1,6 +1,6 @@
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
-const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../index.html')).href
+const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-02.html' : '../index.html')).href
 
 async function test(){
   const browser=await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
@@ -10,12 +10,25 @@ async function test(){
       p.setDefaultTimeout(3000)
       const errors=[]
       p.on('pageerror',e=>errors.push(e.message))
+      if(process.env.OFFLINE)await p.context().setOffline(true)
       await p.goto(url)
+      assert.ok(await p.locator('.logo .seal').evaluate(async el=>{
+        const img=new Image()
+        img.src=getComputedStyle(el).backgroundImage.slice(5,-2)
+        await img.decode()
+        return img.naturalWidth===2172 && el.clientWidth>=36
+      }))
       const click=s=>p.locator(s).click()
       const noOverflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       for(const lang of ['zh','en']){
         if(lang==='en')await click('header>button:last-child')
         await noOverflow()
+        await click('.rights summary')
+        assert.match(await p.locator('.rights').innerText(),/CC BY 4.0/)
+        assert.match(await p.locator('.rights pre').innerText(),/MIT License/)
+        await noOverflow()
+        await click('.rights summary')
+        await p.evaluate(()=>scrollTo(0,0))
         if(process.env.PREVIEW)await p.screenshot({path:'../work/home'+width+lang+'.png'})
         await click('.cta')
         await click('#history summary')
