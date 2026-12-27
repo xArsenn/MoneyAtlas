@@ -24,6 +24,10 @@ Open Cards to vary the amount and compare a purchase, a reversal and a refund af
 
 Open Ledger lab to switch between same-bank and interbank payments and inspect five sets of books.
 
+**Financial history 01 · [Why pass a blank ticket at the New York Clearing House?](cases/clearing.md)**
+
+Examine a ticket documented in 1910, then vary three obligations to see how $240 can settle for $40.
+
 ## Run the interactive edition
 
 Download the repository as a ZIP, extract it and open [index.html](index.html) in a browser. Keep the assets and scripts beside it. No installation, server or account is required. Select EN in the upper right.
