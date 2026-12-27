@@ -20,4 +20,4 @@ Follow the [sample case](cases/wire.md). Use the same stem with .md and .zh-CN.m
 
 Describe changes, evidence and open questions in the PR. Reviewers check source scope, signs and amounts, language parity, links and privacy. Maintainers decide on merging. Preserve earlier versions with dates when facts change.
 
-Code and content licences are pending. Topic ideas and corrections are welcome. Please hold off on third-party artwork and lengthy extracts.
+Check [licensing scope](RIGHTS.md) before submitting. Code uses MIT and original articles use CC BY 4.0. Credit your sources and note changes. Omit third-party material and artwork without permission.

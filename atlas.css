@@ -179,3 +179,18 @@ td,th{font-size:14px}
 
 @media(prefers-reduced-motion:reduce){.progress{transition:none}
 }
+
+/* The seal is centered at (430,349) on the 2172 × 724 plate. */
+.seal {
+  width:clamp(36px,4vw,60px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:url(assets/masthead.webp) 13.32% 46.1% / 557% auto no-repeat;
+  mix-blend-mode:multiply;
+}
+footer {flex-wrap:wrap;gap:12px;align-items:baseline}
+footer .rights {margin:0;padding:0;border:0}
+footer .rights[open] {flex-basis:100%;min-width:0}
+.rights div {max-width:75ch;font:15px/1.65 var(--book);letter-spacing:0;padding-top:10px}
+.rights pre {white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 monospace}
+@media(max-width:500px){footer .rights{flex-basis:100%}}

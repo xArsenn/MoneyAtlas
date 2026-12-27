@@ -1,6 +1,6 @@
 [English](README.md) · **简体中文**
 
-# MoneyAtlas
+<h1 align="center"><img src="assets/masthead.webp" alt="MoneyAtlas" width="100%"></h1>
 
 一部中英双语的交互式金融图鉴，沿着资金流动的路径，讲清全球金融体系如何运转。
 
@@ -14,7 +14,7 @@
 
 试着在第 04 步展开账簿，比较两条记录，点开 Fedwire 词条再返回。此时，要确认供应商已收款，你还缺哪份凭证？
 
-[分批计划](ROADMAP.zh-CN.md) · [测试方法](tests/README.md)
+[分批计划](ROADMAP.zh-CN.md) · [测试方法](tests/README.md) · [离线打包与发布检查](docs/release.md)
 
 ## 使命
 
@@ -33,4 +33,8 @@
 | 网站的徽标、视觉与交互设计 | [品牌标志与设计规范](docs/design.zh-CN.md) |
 | 核对资料或贡献案例 | [贡献指南](CONTRIBUTING.zh-CN.md) |
 
-当前交互版演示一种示例路径。页首暂用文字标识，正式徽章原图待接入。尚未选定许可证。
+## 授权与署名
+
+[代码 · MIT](LICENSE)　｜　[原创文章 · CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)　｜　[适用范围与图像说明](RIGHTS.zh-CN.md)
+
+当前演示仅覆盖一种示例路径。页面使用根据选定徽章制作的横版衍生图。

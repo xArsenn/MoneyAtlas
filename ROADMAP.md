@@ -7,7 +7,7 @@ Each batch answers one reader question. Numbers indicate sequence, not published
 | Phase | Batch | Deliverable and acceptance check |
 | --- | --- | --- |
 | I · Example | 01 Cross-border wire | Implemented. Follow five steps in both languages, verify selected entries and return from the glossary to the right step. |
-| I · Foundations | 02 Identity and release | Check the approved original artwork, provenance and proportions. Decide separate code and content licences and record artwork permissions. |
+| I · Foundations | 02 Identity and release | Adapted masthead, bilingual covers, licence notices and offline packaging implemented. Original emblem file pending archival. No deployment yet. |
 | II · Business | 03 Host-to-host banking | Compare online entry, file upload and direct connectivity for one supplier batch. Identify responsibility for initiation, authorisation, acceptance, debit and reconciliation. |
 | II · Personal | 04 Card purchase | Follow authorisation through posting. Compare reversals and refunds and explain available credit versus the statement. |
 | III · Atlas | 05 Payment routes | Document region, currency, customer type, effective date and source. Verify combined filters on a known route. |
