@@ -1,0 +1,44 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "dataset": "netting",
+    "currency": "USD",
+    "origin": "synthetic",
+    "bank": "A",
+    "creditor": "B",
+    "due": 100,
+    "incoming": 60,
+    "net": -40,
+    "gross_total": 240,
+    "net_payable_total": 40,
+    "source": "https://github.com/xArsenn/MoneyAtlas/blob/main/cases/clearing.md"
+  },
+  {
+    "schema_version": "1.0.0",
+    "dataset": "netting",
+    "currency": "USD",
+    "origin": "synthetic",
+    "bank": "B",
+    "creditor": "C",
+    "due": 80,
+    "incoming": 100,
+    "net": 20,
+    "gross_total": 240,
+    "net_payable_total": 40,
+    "source": "https://github.com/xArsenn/MoneyAtlas/blob/main/cases/clearing.md"
+  },
+  {
+    "schema_version": "1.0.0",
+    "dataset": "netting",
+    "currency": "USD",
+    "origin": "synthetic",
+    "bank": "C",
+    "creditor": "A",
+    "due": 60,
+    "incoming": 80,
+    "net": 20,
+    "gross_total": 240,
+    "net_payable_total": 40,
+    "source": "https://github.com/xArsenn/MoneyAtlas/blob/main/cases/clearing.md"
+  }
+]

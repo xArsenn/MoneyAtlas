@@ -30,3 +30,6 @@ Batch 05 verifies four combined filters, zero results, reset, cross-language sea
 Batch 06 · Run `node tests/ledger.cjs` to check both paths for every whole dollar from 1 to 30,000 and six invalid inputs. Browser checks include 04A and 04B. 第六批覆盖两条路径的全部整数金额及六个无效输入，浏览器测试含 04A 与 04B。
 
 Batch 07 · Run `node tests/clearing.cjs` to verify all 151³ input combinations. Browser checks include the ticket, equal cycle, zero gross, language switching and ledger navigation. 第七批核对全部 3,442,951 种组合，浏览器检查核票、等额循环、零交易、语言切换和账簿跳转。
+
+
+Batch 08 · Run `node tests/data.cjs` for field, balance, sign and fixture checks. `node tests/data.cjs --generate` intentionally regenerates all three JSON samples. Browser checks read downloaded files in both formats. 第八批核对字段、借贷、净额与三份样例。加 --generate 会重写样例。浏览器测试实际下载并读取两种格式。

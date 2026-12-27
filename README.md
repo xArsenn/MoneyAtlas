@@ -28,6 +28,10 @@ Open Ledger lab to switch between same-bank and interbank payments and inspect f
 
 Examine a ticket documented in 1910, then vary three obligations to see how $240 can settle for $40.
 
+**[Open data · Fields and examples](data/README.md)**
+
+Apply an amount in Ledger lab or move the sliders in History. Download the current results as CSV or JSON.
+
 ## Run the interactive edition
 
 Download the repository as a ZIP, extract it and open [index.html](index.html) in a browser. Keep the assets and scripts beside it. No installation, server or account is required. Select EN in the upper right.

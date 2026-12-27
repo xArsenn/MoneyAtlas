@@ -14,7 +14,7 @@ $('header').innerHTML=btn('<span class="seal" aria-hidden="true"></span>MoneyAtl
     +'<nav>'+tabs.map((s,i)=>btn(s,'go('+i+')',i==page?'on':'')).join('')
     +'</nav>'
     +btn(en?'EN　/　中文':'中文　/　EN','en=!en;draw()')
-$('footer').innerHTML='<span>MoneyAtlas　/　07</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
+$('footer').innerHTML='<span>MoneyAtlas　/　08</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
     t('© 2026 xArsenn 与 MoneyAtlas 贡献者。代码采用 MIT。原创文章与词条采用 ','© 2026 xArsenn and MoneyAtlas contributors. Code uses MIT. Original articles and entries use ')+
     '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+

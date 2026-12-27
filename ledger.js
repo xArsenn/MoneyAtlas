@@ -93,6 +93,7 @@ function renderLedger(){
         lab.cross?t('准备金在商业银行是资产，在央行是负债。央行负债总额不变。','Reserves are assets for banks and liabilities for the Fed. Total Fed liabilities stay constant.'):t('同行划拨无需在美联储账户间转移准备金。','This internal transfer requires no movement across Fed accounts.')
       ][lab.book]}</p></div>
     </div>
+    ${dataPanel('ledger')}
     <details id="allbooks"><summary>${t('核对全部账簿','Verify every ledger')} · ${books.filter(r=>r.balanced).length}/5</summary>
     <table><thead><tr><th>${t('主体','Entity')}</th><th>${t('借方','Debits')}</th><th>${t('贷方','Credits')}</th><th>${t('是否平衡','Balanced')}</th></tr></thead>
     <tbody>${books.map(book=>`<tr><th>${label(book.name)}</th><td>${fmt(book.debit)}</td><td>${fmt(book.credit)}</td><td>${book.balanced?'✓':'×'}</td></tr>`).join('')}</tbody></table>
