@@ -21,3 +21,5 @@ Batch 02 also checks the masthead image, footer credits and mobile layout with t
 After packaging, set OFFLINE=1 to repeat the checks against the single HTML file without network access. 打包后设置环境变量 OFFLINE=1，可在断网模式下复测离线版。
 
 Batch 03 checks the 20-item total, three channels, three outcomes, blocked resubmission and expanded panels across language changes. 第三批测试覆盖 20 笔明细、三种渠道、三种结果、重付拦截和语言切换时的面板状态。
+
+Batch 04 tests each card snapshot for three amounts and three paths, replay, layout and language switching. 第四批检查三档金额与三条路径的逐步余额、重播、排版和语言切换。

@@ -1,6 +1,6 @@
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
-const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-03.html' : '../index.html')).href
+const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-04.html' : '../index.html')).href
 
 async function test(){
   const browser=await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
@@ -54,7 +54,7 @@ async function test(){
         await click('.stage .row button:nth-child(2)')
         await click('.stage .row button:nth-child(2)')
         await click('.logo')
-        await click('.case-link')
+        await click('.case-link:not(.card-link)')
         await click('#items summary')
         await click('#matrix summary')
         await click('#systems summary')
@@ -79,6 +79,40 @@ async function test(){
           await click('.actions .cta')
         }
         if(process.env.PREVIEW)await p.screenshot({path:'../work/batch'+width+lang+'.png',fullPage:true})
+        await click('.logo')
+        await click('.card-link')
+        await click('#cardhistory summary')
+        await click('#cardlimits summary')
+        for(const path of [0,1,2]){
+          for(const dollars of [80,240,1200]){
+            await click('#choice-path-'+path)
+            await click('#choice-amount-'+(dollars*100))
+            await click('#card-prev')
+            const initial=[1700,0,300,300]
+            const hold=[1700-dollars,dollars,300,300]
+            const post=[1700-dollars,0,300+dollars,300]
+            const close=[1700-dollars,0,300+dollars,300+dollars]
+            const states=[
+              [initial,hold,hold,post,close],
+              [initial,hold,hold,initial,initial],
+              [initial,hold,hold,post,close,close,[1700,0,300,300+dollars]]
+            ][path]
+            for(const [i,expected] of states.entries()){
+              if(i)await click('#card-next')
+              if(i===2 && dollars===240){
+                await click('header>button:last-child')
+                await click('header>button:last-child')
+              }
+              const actual=await p.locator('.cardnumbers b').allTextContents()
+              assert.deepEqual(actual.map(v=>Number(v.replace(/[^0-9]/g,''))),expected)
+              assert.equal(await p.locator('#cardhistory[open] tbody tr').count(),i+1)
+              await noOverflow()
+            }
+          }
+        }
+        if(process.env.PREVIEW)await p.screenshot({path:'../work/card'+width+lang+'.png',fullPage:true})
+        await click('#card-next')
+        assert.equal(await p.locator('.cardstep.current i').innerText(),'01')
         await click('.logo')
       }
       assert.deepEqual(errors,[])

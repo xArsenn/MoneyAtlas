@@ -8,13 +8,13 @@ function draw(){
 const keepLedger = Boolean($('#history')?.open)
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
-document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate'][page]
-let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business')]
+document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal'][page]
+let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards')]
 $('header').innerHTML=btn('<span class="seal" aria-hidden="true"></span>MoneyAtlas','go(0)','logo')
     +'<nav>'+tabs.map((s,i)=>btn(s,'go('+i+')',i==page?'on':'')).join('')
     +'</nav>'
     +btn(en?'EN　/　中文':'中文　/　EN','en=!en;draw()')
-$('footer').innerHTML='<span>MoneyAtlas　/　03</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
+$('footer').innerHTML='<span>MoneyAtlas　/　04</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
     t('© 2026 xArsenn 与 MoneyAtlas 贡献者。代码采用 MIT。原创文章与词条采用 ','© 2026 xArsenn and MoneyAtlas contributors. Code uses MIT. Original articles and entries use ')+
     '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+
@@ -43,6 +43,15 @@ if(page===0)m.querySelector('.index').insertAdjacentHTML('beforebegin',
   btn('<small>02　/　'+t('企业支付','Business payments')+'</small><strong>'+
     t('20 笔付款，1 笔状态未知。要重付吗？','One of 20 payments is unconfirmed. Pay again?')+
     '</strong><span>'+t('核对原单','Investigate')+' →</span>','go(3)','case-link'))
+if(page===0)m.querySelector('.index').insertAdjacentHTML('beforebegin',
+  btn('<small>03　/　'+t('个人支付','Card payments')+'</small><strong>'+
+    t('刷卡后额度已降，为什么账单没变？','Why did available credit fall before the bill changed?')+
+    '</strong><span>'+t('模拟刷卡','Try the card')+' →</span>','go(4)','case-link card-link'))
+if(page===4){
+  const panels=Array.from(m.querySelectorAll('.cardlab details[open]'),panel=>panel.id)
+  m.innerHTML=cardPage()
+  for(const id of panels) document.getElementById(id).open=true
+}
 if(page===3){
   const openPanels=Array.from(m.querySelectorAll('.batch details[open]'),panel=>panel.id)
   m.innerHTML=businessPage()
