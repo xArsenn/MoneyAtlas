@@ -1,6 +1,6 @@
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
-const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-04.html' : '../index.html')).href
+const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-05.html' : '../index.html')).href
 
 async function test(){
   const browser=await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
@@ -113,6 +113,43 @@ async function test(){
         if(process.env.PREVIEW)await p.screenshot({path:'../work/card'+width+lang+'.png',fullPage:true})
         await click('#card-next')
         assert.equal(await p.locator('.cardstep.current i').innerText(),'01')
+        await click('.logo')
+        await click('.browse')
+        const ids=async()=>p.locator('.enter').evaluateAll(list=>list.map(b=>b.dataset.route))
+        const filter=(name,value)=>p.selectOption('#by-'+name,value)
+        assert.deepEqual(await ids(),['01','02A','02B','02C','03A','03B','03C'])
+        await noOverflow()
+        await filter('region','US')
+        await filter('currency','USD')
+        await filter('payer','company')
+        await filter('kind','wire')
+        assert.deepEqual(await ids(),['01'])
+        await click('header>button:last-child')
+        assert.deepEqual(await ids(),['01'])
+        await click('header>button:last-child')
+        await click('#routes summary')
+        assert.equal(await p.locator('#routes a').count(),2)
+        await filter('currency','CNY')
+        assert.deepEqual(await ids(),[])
+        await click('.noresults button')
+        await p.fill('#routequery',lang==='zh'?'H2H':'银企直联')
+        assert.deepEqual(await ids(),['02C'])
+        await click('.enter')
+        assert.ok(await p.locator('.batch .choices').first().locator('button').nth(2).getAttribute('aria-pressed')==='true')
+        await click('nav button:last-child')
+        assert.deepEqual(await ids(),['02C'])
+        await click('#clearRoutes')
+        for(const id of await ids()){
+          await click('[data-route="'+id+'"]')
+          if(id==='01')assert.equal(await p.locator('.active b').innerText(),'01')
+          else {
+            const active=id.startsWith('02')?'.batch .choices':'.cardsettings .choices'
+            assert.equal(await p.locator(active).first().locator('button').nth('ABC'.indexOf(id[2])).getAttribute('aria-pressed'),'true')
+          }
+          await click('nav button:last-child')
+        }
+        await noOverflow()
+        if(process.env.PREVIEW)await p.screenshot({path:'../work/routes'+width+lang+'.png',fullPage:true})
         await click('.logo')
       }
       assert.deepEqual(errors,[])

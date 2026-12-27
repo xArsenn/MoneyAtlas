@@ -4,6 +4,10 @@
 
 An interactive atlas of how money moves through the global financial system, in English and Chinese.
 
+**[Payment routes](docs/routes.md) · 3 cases, 7 walkthroughs**
+
+Open Routes to filter by region, currency, original payer and transaction type. Try “H2H” or “refund”.
+
 **A bank in Shenzhen says “sent.” A supplier in New York says “nothing yet.” Can both be right?**
 
 [Follow a $100,000 payment](cases/wire.md) through the books of the companies and banks involved. Look for three different events along the way — delivery of an instruction, settlement between banks and credit to the supplier.

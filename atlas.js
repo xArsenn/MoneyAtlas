@@ -8,13 +8,13 @@ function draw(){
 const keepLedger = Boolean($('#history')?.open)
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
-document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal'][page]
-let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards')]
+document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory'][page]
+let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes')]
 $('header').innerHTML=btn('<span class="seal" aria-hidden="true"></span>MoneyAtlas','go(0)','logo')
     +'<nav>'+tabs.map((s,i)=>btn(s,'go('+i+')',i==page?'on':'')).join('')
     +'</nav>'
     +btn(en?'EN　/　中文':'中文　/　EN','en=!en;draw()')
-$('footer').innerHTML='<span>MoneyAtlas　/　04</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
+$('footer').innerHTML='<span>MoneyAtlas　/　05</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
     t('© 2026 xArsenn 与 MoneyAtlas 贡献者。代码采用 MIT。原创文章与词条采用 ','© 2026 xArsenn and MoneyAtlas contributors. Code uses MIT. Original articles and entries use ')+
     '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+
@@ -47,6 +47,8 @@ if(page===0)m.querySelector('.index').insertAdjacentHTML('beforebegin',
   btn('<small>03　/　'+t('个人支付','Card payments')+'</small><strong>'+
     t('刷卡后额度已降，为什么账单没变？','Why did available credit fall before the bill changed?')+
     '</strong><span>'+t('模拟刷卡','Try the card')+' →</span>','go(4)','case-link card-link'))
+if(page===5)renderCatalogue()
+if(page===0)m.querySelector('.copy').insertAdjacentHTML('beforeend',btn(t('浏览支付路径','Browse routes')+' →','go(5)','browse'))
 if(page===4){
   const panels=Array.from(m.querySelectorAll('.cardlab details[open]'),panel=>panel.id)
   m.innerHTML=cardPage()
