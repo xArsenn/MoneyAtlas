@@ -11,13 +11,13 @@ Each batch answers one reader question. Numbers indicate sequence, not published
 | II · Business | 03 Host-to-host banking | Implemented. [Supplier batch](cases/suppliers.md) covers three channels, five roles and stages, and three outcomes. |
 | II · Personal | 04 Card purchase | Implemented. [Card purchase](cases/card.md) covers three paths, three amounts and four balance measures. |
 | III · Atlas | 05 Payment routes | Implemented. [Routes](docs/routes.md) supports bilingual search and four combined filters, with sources and review dates. |
-| III · Atlas | 06 Ledger lab | Compare same-bank and interbank transfers. Balance debits and credits per institution and state assumptions. |
+| III · Atlas | 06 Ledger lab | Implemented. [Ledger lab](cases/ledger.md) compares two paths and checks five balance sheets. |
 | IV · Expansion | 07 Financial history | Explain a modern institution through one historical object and a primary document. Record image rights. |
 | IV · Expansion | 08 Open data | Export at least two transaction types with a schema, version, sources and validation examples. |
 
 ## Next case
 
-Compare the ledgers of a same-bank transfer and an interbank transfer for the same amount. Balance entries per institution and state settlement assumptions.
+Why do banks clear payments with one another? Examine a historical object and a contemporary primary source on clearing houses. Document image rights.
 
 ## Every batch
 

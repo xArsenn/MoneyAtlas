@@ -1,6 +1,6 @@
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
-const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-05.html' : '../index.html')).href
+const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-06.html' : '../index.html')).href
 
 async function test(){
   const browser=await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
@@ -54,7 +54,7 @@ async function test(){
         await click('.stage .row button:nth-child(2)')
         await click('.stage .row button:nth-child(2)')
         await click('.logo')
-        await click('.case-link:not(.card-link)')
+        await click('.case-link:not(.card-link):not(.lab-link)')
         await click('#items summary')
         await click('#matrix summary')
         await click('#systems summary')
@@ -117,7 +117,7 @@ async function test(){
         await click('.browse')
         const ids=async()=>p.locator('.enter').evaluateAll(list=>list.map(b=>b.dataset.route))
         const filter=(name,value)=>p.selectOption('#by-'+name,value)
-        assert.deepEqual(await ids(),['01','02A','02B','02C','03A','03B','03C'])
+        assert.deepEqual(await ids(),['01','02A','02B','02C','03A','03B','03C','04A','04B'])
         await noOverflow()
         await filter('region','US')
         await filter('currency','USD')
@@ -136,20 +136,52 @@ async function test(){
         assert.deepEqual(await ids(),['02C'])
         await click('.enter')
         assert.ok(await p.locator('.batch .choices').first().locator('button').nth(2).getAttribute('aria-pressed')==='true')
-        await click('nav button:last-child')
+        await click('nav button:nth-child(6)')
         assert.deepEqual(await ids(),['02C'])
         await click('#clearRoutes')
         for(const id of await ids()){
           await click('[data-route="'+id+'"]')
           if(id==='01')assert.equal(await p.locator('.active b').innerText(),'01')
+          else if(id.startsWith('04')){
+            assert.equal(await p.locator('#lab-cross-'+(id==='04A'?0:1)).getAttribute('aria-pressed'),'true')
+          }
           else {
             const active=id.startsWith('02')?'.batch .choices':'.cardsettings .choices'
             assert.equal(await p.locator(active).first().locator('button').nth('ABC'.indexOf(id[2])).getAttribute('aria-pressed'),'true')
           }
-          await click('nav button:last-child')
+          await click('nav button:nth-child(6)')
         }
         await noOverflow()
         if(process.env.PREVIEW)await p.screenshot({path:'../work/routes'+width+lang+'.png',fullPage:true})
+        await click('.logo')
+        await click('.lab-link')
+        await click('#allbooks summary')
+        for(const mode of [0,1]){
+          await click('#lab-cross-'+mode)
+          for(const dollars of [1,10000,30000]){
+            await p.fill('#labamount',String(dollars))
+            await click('#applylab')
+            assert.equal(await p.locator('#allbooks tbody tr').count(),5)
+            assert.deepEqual(await p.locator('#allbooks tbody td:last-child').allTextContents(),Array(5).fill('✓'))
+            const amounts=await p.locator('#allbooks tbody td:first-of-type').allTextContents()
+            assert.deepEqual(amounts.map(x=>Number(x.replaceAll(',',''))),[dollars,dollars,dollars,mode*dollars,mode*dollars])
+            await noOverflow()
+          }
+        }
+        await p.fill('#labamount','30001')
+        assert.ok(await p.locator('#labamount:invalid').count())
+        await p.fill('#labamount','10000')
+        await click('#applylab')
+        for(let i=0;i<5;i++){
+          await click('#lab-book-'+i)
+          await noOverflow()
+        }
+        await click('header>button:last-child')
+        await click('header>button:last-child')
+        assert.equal(await p.locator('#lab-book-4').getAttribute('aria-pressed'),'true')
+        await click('#lab-book-2')
+        await p.evaluate(()=>scrollTo(0,0))
+        if(process.env.PREVIEW)await p.screenshot({path:'../work/lab'+width+lang+'.png',fullPage:true})
         await click('.logo')
       }
       assert.deepEqual(errors,[])

@@ -36,12 +36,12 @@ const routeSources = [
     "中国银行 · 账户管理",
     "https://www.bankofchina.com/ebanking/service/cs2/201003/t20100323_989522.html"
   ]
-]
+,["BIS · 1259","https://www.bis.org/publ/work1259.htm"]]
 const routeFields = {
   region: [['案例地区','Region'],{CN:['中国大陆','Mainland China'],US:['美国','United States']}],
   currency: [['交易币种','Currency'],{CNY:['人民币 CNY','CNY'],USD:['美元 USD','USD']}],
   payer: [['原付款方','Original payer'],{company:['企业','Business'],person:['个人','Individual']}],
-  kind: [['交易类型','Transaction'],{wire:['跨境电汇','Cross-border wire'],batch:['供应商付款','Supplier batch'],card:['刷卡消费','Card purchase'],void:['授权撤销','Reversal'],refund:['信用卡退款','Card refund']}]
+  kind: [['交易类型','Transaction'],{wire:['跨境电汇','Cross-border wire'],batch:['供应商付款','Supplier batch'],card:['刷卡消费','Card purchase'],void:['授权撤销','Reversal'],refund:['信用卡退款','Card refund'],transfer:['境内转账','Domestic transfer']}]
 }
 const routeFilter={region:'',currency:'',payer:'',kind:'',query:''}
 const businessRoute={region:['CN'],currency:'CNY',payer:'company',kind:'batch',page:3}
@@ -62,7 +62,11 @@ const routeData=[
   {...cardRoute,id:'03B',kind:'void',variant:1,title:['请款前撤销授权','Reversal before capture'],
     note:['查看待入账占用何时释放。','See how the pending hold is released.'],tags:'信用卡 取消 reversal',sources:[4,6]},
   {...cardRoute,id:'03C',kind:'refund',variant:2,title:['出账后全额退款','Refund after statement close'],
-    note:['对照退款后的可用额度与历史账单。','Compare available credit after a refund with the issued statement.'],tags:'信用卡 退货 refund',sources:[5,7]}
+    note:['对照退款后的可用额度与历史账单。','Compare available credit after a refund with the issued statement.'],tags:'信用卡 退货 refund',sources:[5,7]},
+  {id:'04A',region:['US'],currency:'USD',payer:'company',kind:'transfer',page:6,variant:0,
+    title:['同行转账 · 行内划拨','Same-bank transfer'],note:['查看银行两笔存款负债的变化。','Compare the two deposit liabilities at one bank.'],tags:'ledger on-us 账簿 分录',sources:[9]},
+  {id:'04B',region:['US'],currency:'USD',payer:'company',kind:'transfer',page:6,variant:1,
+    title:['跨行转账 · 准备金结算','Interbank transfer'],note:['同步核对五个主体的分录。','Check entries across five sets of books.'],tags:'Fedwire reserves ledger 账簿 分录',sources:[1,9]}
 ].map(r=>({...r,checked:'2026-12-27',effective:null}))
 
 const routeLabel=pair=>pair[en?1:0]
@@ -82,6 +86,7 @@ function launchRoute(id){
   const r=routeData.find(x=>x.id===id)
   if(r.page===3)Object.assign(batch,{channel:r.variant,result:0,stage:0,warning:false})
   if(r.page===4)Object.assign(card,{path:r.variant,index:0,amount:24000})
+  if(r.page===6)Object.assign(lab,{cross:r.variant,amount:10000,book:2})
   go(r.page,0)
 }
 function filterRoutes(key,value){
@@ -118,7 +123,7 @@ function renderCatalogue(){
     <option value="">${t('全部','All')}</option>${Object.keys(opts).map(v=>'<option value="'+v+'" '+(routeFilter[key]===v?'selected':'')+'>'+fieldText(key,v)+'</option>').join('')}</select></label>`).join('')
   $('main').innerHTML=`<section class="catalog"><div class="plate"><div><small>MoneyAtlas　/　${t('图鉴索引','Atlas index')}</small>
   <h2>${t('支付路径目录','Payment routes')}</h2></div><div class="etch"></div></div>
-  <p>${t('从 3 个教学案例中查找路径。地区表示案例涉及的地点，信用卡以美国为示例。目录不代表银行服务覆盖范围。','Explore three teaching cases. Regions refer to the examples, with the US assumed for cards. Listings do not imply service availability.')}</p>
+  <p>${t('从 4 个教学案例中查找路径。地区表示案例涉及的地点，信用卡以美国为示例。目录不代表银行服务覆盖范围。','Explore four teaching cases. Regions refer to the examples, with the US assumed for cards. Listings do not imply service availability.')}</p>
   <div class="routefilters"><label>${t('中英文检索','Search both languages')}<input id="routequery" type="search" placeholder="${t('如 银企直联、SWIFT','Try H2H or SWIFT')}" oninput="filterRoutes('query',this.value)"></label>${selects}</div>
   <div class="row"><strong id="routecount" role="status"></strong><button id="clearRoutes" onclick="resetRoutes()">${t('重置筛选','Reset filters')} ↺</button></div>
   <div id="routes"></div></section>`
