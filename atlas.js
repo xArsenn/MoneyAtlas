@@ -8,13 +8,13 @@ function draw(){
 const keepLedger = Boolean($('#history')?.open)
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
-document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab'][page]
-let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab')]
+document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive'][page]
+let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History')]
 $('header').innerHTML=btn('<span class="seal" aria-hidden="true"></span>MoneyAtlas','go(0)','logo')
     +'<nav>'+tabs.map((s,i)=>btn(s,'go('+i+')',i==page?'on':'')).join('')
     +'</nav>'
     +btn(en?'EN　/　中文':'中文　/　EN','en=!en;draw()')
-$('footer').innerHTML='<span>MoneyAtlas　/　06</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
+$('footer').innerHTML='<span>MoneyAtlas　/　07</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
     t('© 2026 xArsenn 与 MoneyAtlas 贡献者。代码采用 MIT。原创文章与词条采用 ','© 2026 xArsenn and MoneyAtlas contributors. Code uses MIT. Original articles and entries use ')+
     '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+
@@ -49,6 +49,11 @@ if(page===0)m.querySelector('.index').insertAdjacentHTML('beforebegin',
     '</strong><span>'+t('模拟刷卡','Try the card')+' →</span>','go(4)','case-link card-link'))
 if(page===5)renderCatalogue()
 if(page===6)renderLedger()
+if(page===7)renderHistory()
+if(page===0)m.querySelector('.index').insertAdjacentHTML('beforebegin',
+  btn('<small>1853　/　'+t('金融文明','Financial history')+'</small><strong>'+
+    t('纽约清算所为什么要传递一张空白小票？','Why pass a blank ticket at the New York Clearing House?')+
+    '</strong><span>'+t('走进清算所','Explore clearing')+' →</span>','go(7)','archive-link'))
 if(page===0)m.querySelector('.index').insertAdjacentHTML('beforebegin',
   btn('<small>04　/　'+t('账簿实验室','Ledger lab')+'</small><strong>'+
     t('同行和跨行转账，谁的账变了？','Whose books change when a payment crosses banks?')+

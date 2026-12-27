@@ -12,12 +12,12 @@ Each batch answers one reader question. Numbers indicate sequence, not published
 | II · Personal | 04 Card purchase | Implemented. [Card purchase](cases/card.md) covers three paths, three amounts and four balance measures. |
 | III · Atlas | 05 Payment routes | Implemented. [Routes](docs/routes.md) supports bilingual search and four combined filters, with sources and review dates. |
 | III · Atlas | 06 Ledger lab | Implemented. [Ledger lab](cases/ledger.md) compares two paths and checks five balance sheets. |
-| IV · Expansion | 07 Financial history | Explain a modern institution through one historical object and a primary document. Record image rights. |
+| IV · Expansion | 07 Financial history | Implemented. [New York Clearing House](cases/clearing.md) links a resolution and a ticket to multilateral netting. |
 | IV · Expansion | 08 Open data | Export at least two transaction types with a schema, version, sources and validation examples. |
 
 ## Next case
 
-Why do banks clear payments with one another? Examine a historical object and a contemporary primary source on clearing houses. Document image rights.
+Export gross transfers and multilateral netting examples with units, roles, schema version and sources.
 
 ## Every batch
 

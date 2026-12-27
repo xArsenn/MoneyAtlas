@@ -1,6 +1,6 @@
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
-const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-06.html' : '../index.html')).href
+const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-07.html' : '../index.html')).href
 
 async function test(){
   const browser=await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
@@ -182,6 +182,29 @@ async function test(){
         await click('#lab-book-2')
         await p.evaluate(()=>scrollTo(0,0))
         if(process.env.PREVIEW)await p.screenshot({path:'../work/lab'+width+lang+'.png',fullPage:true})
+        await click('.logo')
+        await click('.archive-link')
+        await noOverflow()
+        const totals=async expected=>assert.deepEqual((await p.innerText('#netresult')).match(/\d+/g),expected)
+        await totals(['240','40'])
+        await click('[onclick="checkSlip(2)"]')
+        await click('[onclick="setClearing([100,100,100])"]')
+        await totals(['300','0'])
+        await p.press('#flow0','Home')
+        await totals(['200','100'])
+        await click('header>button:last-child')
+        await totals(['200','100'])
+        await click('header>button:last-child')
+        assert.match(await p.innerText('#slipresult'),/核对通过|Correct/)
+        await p.press('#flow1','Home')
+        await p.press('#flow2','Home')
+        await totals(['0','0'])
+        await click('[onclick="setClearing([100,80,60])"]')
+        await click('.clearing summary')
+        await noOverflow()
+        if(process.env.PREVIEW)await p.screenshot({path:'../work/history'+width+lang+'.png',fullPage:true})
+        await click('.backlab')
+        await p.waitForSelector('#labamount')
         await click('.logo')
       }
       assert.deepEqual(errors,[])
