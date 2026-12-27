@@ -8,20 +8,22 @@ function draw(){
 const keepLedger = Boolean($('#history')?.open)
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
-document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive'][page]
-let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History')]
+document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems'][page]
+let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems')]
 $('header').innerHTML=btn('<span class="seal" aria-hidden="true"></span>MoneyAtlas','go(0)','logo')
     +'<nav>'+tabs.map((s,i)=>btn(s,'go('+i+')',i==page?'on':'')).join('')
     +'</nav>'
     +btn(en?'EN　/　中文':'中文　/　EN','en=!en;draw()')
-$('footer').innerHTML='<span>MoneyAtlas　/　08</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
+$('footer').innerHTML='<span>MoneyAtlas　/　16</span>'+t('货币与金融运行图鉴','An atlas of money and finance')
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
     t('© 2026 xArsenn 与 MoneyAtlas 贡献者。代码采用 MIT。原创文章与词条采用 ','© 2026 xArsenn and MoneyAtlas contributors. Code uses MIT. Original articles and entries use ')+
     '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+
     t('。转载或改编请署名、链接许可证并说明改动。品牌、徽章、插图和第三方材料不在授权范围内。',' with credit, a licence link and change notices. Brand, emblem, artwork and third-party material are excluded.')+
     ' <a href="https://github.com/xArsenn/MoneyAtlas/blob/main/RIGHTS'+t('.zh-CN','')+'.md" target="_blank" rel="noopener">'+t('来源与署名示例','Source and credit example')+'</a>'+
     '<pre>'+document.querySelector('#mit').textContent+'</pre></div></details>'
-document.title = tabs[page] + ' · MoneyAtlas'
+const destination='#/'+(en?'en':'zh')+'/'+(page===8?'systems/'+(chapter+9):['home','wire','library','business','cards','routes','ledger','history'][page])
+if(location.hash!==destination)history.replaceState(null,'',destination)
+document.title = (page===8?t(...course[chapter]):tabs[page]) + ' · MoneyAtlas'
 let terms=[
 [t('银企直联','Host-to-host banking'),t('企业财务系统如何把付款交给银行？','How does a company send an order to its bank?'),t('企业财务系统通过约定的接口或文件通道，把付款指令交给开户行。银行按双方约定核对身份和权限，有的安排还要求在网银中复核。','A company sends an order from its treasury system to its bank through an agreed interface or file channel. The bank checks permissions and may require separate approval in online banking.'),t('接口返回“已受理”时，财务人员还要跟踪银行处理结果，再用流水核对实际扣款。此时尚不能凭受理回执判断纽约客户已收到钱。','An accepted order still needs a status check and reconciliation against the bank statement. Acceptance alone does not confirm that the New York recipient has been credited.'),0],
 [t('代理行','Correspondent bank'),t('为什么要请另一家银行帮忙？','Why involve another bank?'),t('假设深圳企业的开户行在美国一家银行存有美元。这家美国银行可以按指令从该账户扣款，并通过本地系统向纽约收款行付款。','Suppose the sending bank keeps dollars at a US bank. That correspondent can debit the account on instruction and pay the New York bank through a domestic system.'),t('同一个美元账户，从汇出行看是存放同业的资产，从代理行看则是应付给汇出行的负债。两家银行在各自账上记录同一笔关系。','The same dollar balance is an asset for the sending bank and a liability for the correspondent. Each bank records its side of one relationship.'),2],
@@ -50,6 +52,8 @@ if(page===0)m.querySelector('.index').insertAdjacentHTML('beforebegin',
 if(page===5)renderCatalogue()
 if(page===6)renderLedger()
 if(page===7)renderHistory()
+if(page===8)renderStudy()
+if(page===0)m.querySelector('.hero').insertAdjacentHTML('afterend','<div class="newseries">'+btn('<small>09 — 14　/　'+t('专题','STUDIES')+'</small><strong>'+t('银行放贷时，钱从哪里来？','Where does loan money come from?')+' →</strong>','lesson(0)')+btn('<small>15　/　'+t('地图','MAP')+'</small><strong>'+t('探索九个支付与结算系统','Explore nine payment systems')+' →</strong>','lesson(6)')+'</div>')
 if(page===0)m.querySelector('.index').insertAdjacentHTML('beforebegin',
   btn('<small>1853　/　'+t('金融文明','Financial history')+'</small><strong>'+
     t('纽约清算所为什么要传递一张空白小票？','Why pass a blank ticket at the New York Clearing House?')+
@@ -119,4 +123,12 @@ function restoreFocus(action){
 }
 
 function filterTerms(q){let count=0;document.querySelectorAll('aside button').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(q.trim().toLowerCase());if(!b.hidden)count++});$('aside p').hidden=count>0}
-draw()
+function readAddress(){
+ const [,lang,section,id]=location.hash.split('/')
+ const p=['home','wire','library','business','cards','routes','ledger','history','systems'].indexOf(section)
+ en=lang==='en'
+ chapter=/^(9|1[0-5])$/.test(id)?Number(id)-9:0
+ go(Math.max(0,p))
+}
+window.addEventListener('hashchange',readAddress)
+readAddress()

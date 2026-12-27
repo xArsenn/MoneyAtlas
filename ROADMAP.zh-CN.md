@@ -15,13 +15,22 @@
 | 四 · 扩展 | 07 金融文明 | 已实现。[纽约清算所](cases/clearing.zh-CN.md)串联会议决议、小票与多边轧差。 |
 | 四 · 扩展 | 08 开放数据 | 已实现。[开放数据](data/README.zh-CN.md)包含账簿与轧差导出、双语说明、结构定义与校验。 |
 
-## 阶段回顾
+## 第二轮
 
-01–08 批均已实现。后续选题待定。
+| 专题 | 体验与核验 |
+| --- | --- |
+| [9 · 信用创造](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/9) | 借入 10,000 后偿还 25%，查看贷款与存款如何同时减至 7,500。 |
+| [10 · 央行与银行](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/10) | 把已收到的准备金从 1,000 提到 3,000，观察等待中的 9,000 美元如何结算。 |
+| [11 · 支付系统](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/11) | 并排比较 Fedwire 与 T2，再切换到 Pix，辨认服务对象。 |
+| [12 · 外汇市场](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/12) | 10,000 美元按 7.2 加价 25 个基点，再付 80 元，合计 72,260 元。 |
+| [13 · 企业资金池](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/13) | 调拨 50,000 美元，比较 5% 借款利率与 2% 存款利率，年化净收益 1,500 美元。 |
+| [14 · 数字货币](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/14) | 比较零售央行数字货币、代币化存款和法币稳定币的发行与兑付。 |
+| [15 · 全球地图](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/15) | 筛选九个示例。地图为原创位置示意，不绘制国界。 |
+| [16 · 双语网站](https://xarsenn.github.io/MoneyAtlas/#/zh/home) | 按语言和章节分享链接，另可打包离线阅读。 |
 
 ## 每批验收
 
 - 中英文可独立阅读，参与方、金额方向、适用条件和来源一致。
 - 区分案例假设与已核实的制度。标记待核实的费用和时点。
 - 核验桌面与手机布局、语言切换和返回路径。提交测试记录。
-- 禁止使用真实账户或执行真实支付。托管上线另行安排。
+- 禁止使用真实账户或执行真实支付。上线后核对公开直达链接。
