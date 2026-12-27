@@ -25,3 +25,6 @@ Batch 03 checks the 20-item total, three channels, three outcomes, blocked resub
 Batch 04 tests each card snapshot for three amounts and three paths, replay, layout and language switching. 第四批检查三档金额与三条路径的逐步余额、重播、排版和语言切换。
 
 Batch 05 verifies four combined filters, zero results, reset, cross-language search, source links, retained filters and seven destinations. 第五批检查四项组合筛选、空结果、重置、跨语言检索、来源链接、筛选保留及七个演示入口。
+
+
+Batch 06 · Run `node tests/ledger.cjs` to check both paths for every whole dollar from 1 to 30,000 and six invalid inputs. Browser checks include 04A and 04B. 第六批覆盖两条路径的全部整数金额及六个无效输入，浏览器测试含 04A 与 04B。

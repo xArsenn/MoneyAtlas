@@ -303,3 +303,34 @@ nav{gap:5px}nav button{font-size:12px}
   .routeentry .enter{grid-column:2;justify-self:start;margin-top:8px}
   .browse{margin-left:10px;font-size:14px}
 }
+
+.labpage{max-width:1120px;margin:26px auto}
+.labpage>p,.labpage details p{max-width:86ch}
+.labcontrols,.spread{display:grid;align-items:start;gap:24px}
+.labcontrols{grid-template-columns:1.2fr 1fr .7fr;border-top:3px double var(--line);padding:18px 0}
+.labcontrols form{display:flex;align-items:center;margin-top:10px}
+.labcontrols label{color:var(--r);font-size:14px}
+.labcontrols input{max-width:145px;min-width:0;padding:9px;border:1px solid var(--line);font:18px Georgia}
+.labcontrols form button{padding:9px 17px;background:var(--r);color:white}
+.labcontrols strong{font:30px Georgia;margin-top:10px}
+.labflow{background:#f1e3cd;border-block:1px solid #bdab90;padding:12px 16px;color:#79321f;font-size:18px}
+.booktabs{margin:22px 0 10px}
+.spread{grid-template-columns:1.4fr 1fr;padding:12px 0 24px}
+.spread h3{margin:0 0 12px;font: bold 22px var(--book)}
+.labpage table{font-variant-numeric:tabular-nums}
+.labpage :is(td,th):not(:first-child){text-align:right}
+.labpage th:first-child{text-align:left}
+.labpage th small{display:block;letter-spacing:0;font-size:12px;color:#765e48}
+.posted{background:#f6ead8}
+.posted td:nth-child(3){color:var(--r);font-weight:bold}
+.equation{text-align:right}
+.equation b{font-size:21px}
+.journal{padding:22px;border:4px double #987654;background:#f8eddc}
+.journalrow{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dotted #a88b64}
+.journalrow b{margin-left:auto}
+.journalrow span{color:var(--r)}
+.journal small{display:block;margin-bottom:12px}
+.labpage details{margin-top:0}
+@media(max-width:1080px){header{flex-wrap:wrap}header nav{order:3;width:100%;justify-content:space-between}}
+@media(max-width:800px){.spread,.labcontrols{grid-template-columns:1fr;gap:12px}.labcontrols>div:last-child{display:flex;align-items:center;gap:12px}.labcontrols strong{margin:0;font-size:23px}.labflow{font-size:15px;padding:10px}.labpage td,.labpage th{font-size:13px}.journal{padding:14px}}
+@media(max-width:600px){header nav{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:start}header nav button{font-size:13px}.labpage h2{font-size:26px}.labpage th:first-child{width:33%}.labpage td,.labpage th{padding:7px 2px}.booktabs button{font-size:13px;padding:7px}}

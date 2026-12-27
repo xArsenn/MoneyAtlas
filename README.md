@@ -4,7 +4,7 @@
 
 An interactive atlas of how money moves through the global financial system, in English and Chinese.
 
-**[Payment routes](docs/routes.md) · 3 cases, 7 walkthroughs**
+**[Payment routes](docs/routes.md) · 4 cases, 9 walkthroughs**
 
 Open Routes to filter by region, currency, original payer and transaction type. Try “H2H” or “refund”.
 
@@ -19,6 +19,10 @@ Open Business to compare online entry, file upload and direct connectivity, then
 **Case 03 · [Why did my available credit fall before my bill changed?](cases/card.md)**
 
 Open Cards to vary the amount and compare a purchase, a reversal and a refund after statement close.
+
+**Case 04 · [Which bank’s reserves change when a buyer pays $10,000?](cases/ledger.md)**
+
+Open Ledger lab to switch between same-bank and interbank payments and inspect five sets of books.
 
 ## Run the interactive edition
 
@@ -49,4 +53,4 @@ Build a bilingual reference where a reader can travel from one line on a bank st
 
 [Code · MIT](LICENSE) · [Original articles · CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Scope and artwork](RIGHTS.md)
 
-Three exercises cover wires, supplier payments and card purchases. The masthead is an adaptation of the selected emblem.
+Four exercises cover wires, supplier payments, card purchases and transfer accounting. The masthead is an adaptation of the selected emblem.
