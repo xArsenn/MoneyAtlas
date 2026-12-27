@@ -14,4 +14,4 @@ if (!html.includes(read('LICENSE').trim()) || /(?:src|href)="(?!https:|data:)|ur
 }
 const out = path.join(root, 'dist')
 fs.mkdirSync(out, {recursive:true})
-fs.writeFileSync(path.join(out,'MoneyAtlas-02.html'), html)
+fs.writeFileSync(path.join(out,'MoneyAtlas-03.html'), html)

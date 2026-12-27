@@ -19,3 +19,5 @@ The first run passed in Chrome at 390 and 1280 CSS pixels. Both languages covere
 Batch 02 also checks the masthead image, footer credits and mobile layout with the licence expanded. 第二批增加了横版图像解码、页脚署名与许可展开后的移动端布局检查。
 
 After packaging, set OFFLINE=1 to repeat the checks against the single HTML file without network access. 打包后设置环境变量 OFFLINE=1，可在断网模式下复测离线版。
+
+Batch 03 checks the 20-item total, three channels, three outcomes, blocked resubmission and expanded panels across language changes. 第三批测试覆盖 20 笔明细、三种渠道、三种结果、重付拦截和语言切换时的面板状态。

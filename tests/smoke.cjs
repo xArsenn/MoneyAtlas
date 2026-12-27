@@ -1,6 +1,6 @@
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
-const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-02.html' : '../index.html')).href
+const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-03.html' : '../index.html')).href
 
 async function test(){
   const browser=await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
@@ -53,6 +53,32 @@ async function test(){
         }
         await click('.stage .row button:nth-child(2)')
         await click('.stage .row button:nth-child(2)')
+        await click('.logo')
+        await click('.case-link')
+        await click('#items summary')
+        await click('#matrix summary')
+        await click('#systems summary')
+        assert.equal(await p.locator('#items tbody tr').count(),20)
+        assert.equal(await p.locator('#matrix tbody tr').count(),5)
+        const pick=(group,i)=>p.locator('.choices').nth(group).locator('button').nth(i).click()
+        for(let i=0;i<3;i++){
+          await pick(0,i)
+          await pick(1,i)
+          await click('.retry')
+          assert.ok(await p.locator('.alert').isVisible())
+          await click('.actions .cta')
+          await click('header>button:last-child')
+          await click('header>button:last-child')
+          await pick(0,(i+1)%3)
+          await click('.actions .cta')
+          const total=await p.locator('.totals b').allTextContents()
+          assert.deepEqual(total,['¥202,800.00',i===0?'¥202,800.00':'¥190,000.00','¥12,800.00'])
+          const expected=lang==='zh'?['已执行','明确拒绝','待核实']:['Executed','Rejected','Unresolved']
+          assert.equal(await p.locator('#items tbody tr:last-child td:nth-child(2)').innerText(),expected[i])
+          await noOverflow()
+          await click('.actions .cta')
+        }
+        if(process.env.PREVIEW)await p.screenshot({path:'../work/batch'+width+lang+'.png',fullPage:true})
         await click('.logo')
       }
       assert.deepEqual(errors,[])

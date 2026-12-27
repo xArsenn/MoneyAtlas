@@ -8,6 +8,10 @@ An interactive atlas of how money moves through the global financial system, in 
 
 [Follow a $100,000 payment](cases/wire.md) through the books of the companies and banks involved. Look for three different events along the way — delivery of an instruction, settlement between banks and credit to the supplier.
 
+**New case · [Twenty suppliers and one missing receipt](cases/suppliers.md)**
+
+Open Business to compare online entry, file upload and direct connectivity, then check the order against the statement.
+
 ## Run the interactive edition
 
 Download the repository as a ZIP, extract it and open [index.html](index.html) in a browser. Keep the assets and scripts beside it. No installation, server or account is required. Select EN in the upper right.
@@ -37,4 +41,4 @@ Build a bilingual reference where a reader can travel from one line on a bank st
 
 [Code · MIT](LICENSE) · [Original articles · CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Scope and artwork](RIGHTS.md)
 
-The walkthrough illustrates one route. The masthead is an adaptation of the selected emblem.
+The two exercises cover a wire and a supplier batch. The masthead is an adaptation of the selected emblem.
