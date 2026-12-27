@@ -229,3 +229,43 @@ footer .rights[open] {flex-basis:100%;min-width:0}
   nav{gap:5px;flex-wrap:wrap}
   nav button{font-size:13px}
 }
+
+.cardlab{max-width:1120px;margin:32px auto}
+.cardlab h2{font-size:clamp(28px,3vw,48px)}
+.cardsettings,.cardbook,.cardnumbers{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cardsettings{grid-template-columns:1.35fr 1fr;border-top:1px solid var(--line);padding:18px 0}
+.cardtrack{display:flex;flex-wrap:wrap;border-block:3px double var(--line);margin:6px 0 24px}
+.cardstep{flex:1 1 auto;min-height:52px;text-align:center;padding:6px}
+.cardstep i{font:italic 17px Georgia;margin-right:6px}
+.cardstep.current{color:white;background:var(--r)}
+.cardstep.current i{color:white}
+.cardbook{align-items:center}
+.cardnote h3{font: bold clamp(22px,2vw,34px) var(--book);margin:10px 0}
+.cardnote p{font-size:17px;line-height:1.85;margin:8px 0}
+.cardnumbers{background:#f5e6cf;border:4px double #92704a;gap:0;padding:9px}
+.cardnumbers div{display:grid;padding:12px 16px}
+.cardnumbers div:nth-child(odd){border-right:1px solid var(--line)}
+.cardnumbers div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.cardnumbers b{font:normal clamp(25px,2.3vw,38px) Georgia;line-height:1.4}
+.cardnumbers div:first-child b{color:var(--r)}
+.cardnumbers small{letter-spacing:0;font-size:14px}
+.cardmoves{padding:14px 0;margin-top:18px;border-top:1px solid var(--line)}
+.cardmoves button{min-height:44px;margin:0}
+.cardlab details{margin:0}
+.cardlab details p{max-width:78ch}
+.cardtable{overflow-x:auto}
+.cardtable table{min-width:540px}
+.cardtable :is(th,td):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.cardfine{font-size:13px;color:#69513c;max-width:none}
+@media(max-width:900px){nav{gap:10px}nav button{font-size:14px}.cardsettings,.cardbook{grid-template-columns:1fr;gap:12px}}
+@media(max-width:600px){
+nav{gap:5px}nav button{font-size:12px}
+.cardlab{margin:18px auto}.cardlab h2{font-size:25px;margin:10px 0}
+.cardsettings{padding:12px 0}.cardsettings .choices{gap:5px;margin-top:4px}
+.cardsettings .choices button{font-size:13px;padding:8px 7px}
+.cardtrack{margin-bottom:14px}.cardstep{padding:6px 3px;font-size:13px;min-height:42px}
+.cardstep i{display:block;font-size:13px;margin:0}.cardnumbers div{padding:9px;font-size:14px}
+.cardnote p{font-size:15px}.cardmoves{font-size:13px;margin-top:8px}
+.cardmoves .cta{font-size:14px;padding:10px}.cardtable table{min-width:0;table-layout:fixed}
+.cardtable :is(td,th){font-size:12px;padding:7px 2px;overflow-wrap:anywhere}
+}
