@@ -15,13 +15,22 @@ Each batch answers one reader question. Numbers indicate sequence, not published
 | IV · Expansion | 07 Financial history | Implemented. [New York Clearing House](cases/clearing.md) links a resolution and a ticket to multilateral netting. |
 | IV · Expansion | 08 Open data | Implemented. [Open data](data/README.md) covers ledger and netting exports, bilingual guides, schema and checks. |
 
-## Phase review
+## Round two
 
-Batches 01–08 are implemented. Further topics remain open.
+| Study | What to check |
+| --- | --- |
+| [9 · Credit creation](https://xarsenn.github.io/MoneyAtlas/#/en/systems/9) | Repay 25% of 10,000 and observe both balances fall to 7,500. |
+| [10 · Central banking](https://xarsenn.github.io/MoneyAtlas/#/en/systems/10) | Raise prior inflows from 1,000 to 3,000 to settle the queued 9,000 payment. |
+| [11 · Payment systems](https://xarsenn.github.io/MoneyAtlas/#/en/systems/11) | Compare Fedwire and T2, then switch to Pix to contrast users. |
+| [12 · FX markets](https://xarsenn.github.io/MoneyAtlas/#/en/systems/12) | USD 10,000 at 7.2 plus 25 bp and CNY 80 costs CNY 72,260. |
+| [13 · Cash pooling](https://xarsenn.github.io/MoneyAtlas/#/en/systems/13) | Sweeping USD 50,000 at a 5% debt rate and 2% deposit rate saves USD 1,500 annually. |
+| [14 · Digital money](https://xarsenn.github.io/MoneyAtlas/#/en/systems/14) | Compare the issuers and redemption terms of retail CBDC, tokenised deposits and fiat stablecoins. |
+| [15 · World map](https://xarsenn.github.io/MoneyAtlas/#/en/systems/15) | Filter nine examples on an original schematic without national borders. |
+| [16 · Bilingual site](https://xarsenn.github.io/MoneyAtlas/#/en/home) | Share language and chapter links or build a standalone offline file. |
 
 ## Every batch
 
 - Both languages stand alone. Check participants, amount directions, conditions and sources.
 - Separate illustrative assumptions from verified rules. Flag unknown fees and timings.
 - Check desktop, mobile, language switching and return navigation. Record the results.
-- Use no live accounts or payment execution. Hosting is a separate decision.
+- Use no live accounts or payment execution. Verify public links after deployment.

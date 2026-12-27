@@ -33,3 +33,6 @@ Batch 07 · Run `node tests/clearing.cjs` to verify all 151³ input combinations
 
 
 Batch 08 · Run `node tests/data.cjs` for field, balance, sign and fixture checks. `node tests/data.cjs --generate` intentionally regenerates all three JSON samples. Browser checks read downloaded files in both formats. 第八批核对字段、借贷、净额与三份样例。加 --generate 会重写样例。浏览器测试实际下载并读取两种格式。
+
+
+Round two · Run `node tests/systems.cjs` in addition to the smoke suite. Repeat with OFFLINE=1 after packaging. Tests cover chapter URLs, both languages, calculator outputs, all nine markers and paired selectors. 第二轮在原有测试外新增专题测试。打包后设置 OFFLINE=1 复测深层链接、双语、计算结果、九个点位和系统对比。

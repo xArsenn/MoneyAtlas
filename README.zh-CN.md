@@ -2,6 +2,8 @@
 
 <h1 align="center"><img src="assets/masthead.webp" alt="MoneyAtlas" width="100%"></h1>
 
+**[打开网站](https://xarsenn.github.io/MoneyAtlas/#/zh/home) · [全球地图](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/15) · [第二轮专题](ROADMAP.zh-CN.md#第二轮)**
+
 一部中英双语的交互式金融图鉴，沿着资金流动的路径，讲清全球金融体系如何运转。
 
 **[支付路径目录](docs/routes.zh-CN.md) · 4 个案例，9 条演示路径**
