@@ -370,3 +370,12 @@ nav{gap:5px}nav button{font-size:12px}
 }
 
 @media(max-width:760px){.clearing>small{display:block;font-size:11px;letter-spacing:0;word-break:keep-all}.exhibit aside{margin:0}}
+
+.data-panel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;border-block:3px double #94795c;background:#f6eddd;padding:18px 20px;margin:24px 0}
+.data-panel strong{display:block;font-size:18px;margin:5px 0}
+.data-panel span,.data-panel a{font-size:14px}
+.data-panel a{display:inline-block;margin-inline-start:6px}
+.data-panel .choices{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.data-panel .choices button{font-size:14px;padding:8px 12px}
+.data-panel .choices button:first-child{color:#fff9ef;background:#902915}
+@media(max-width:480px){.data-panel{padding:14px 10px}.data-panel .choices button{padding:8px;font-size:13px}}

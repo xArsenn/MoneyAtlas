@@ -13,11 +13,11 @@ Each batch answers one reader question. Numbers indicate sequence, not published
 | III · Atlas | 05 Payment routes | Implemented. [Routes](docs/routes.md) supports bilingual search and four combined filters, with sources and review dates. |
 | III · Atlas | 06 Ledger lab | Implemented. [Ledger lab](cases/ledger.md) compares two paths and checks five balance sheets. |
 | IV · Expansion | 07 Financial history | Implemented. [New York Clearing House](cases/clearing.md) links a resolution and a ticket to multilateral netting. |
-| IV · Expansion | 08 Open data | Export at least two transaction types with a schema, version, sources and validation examples. |
+| IV · Expansion | 08 Open data | Implemented. [Open data](data/README.md) covers ledger and netting exports, bilingual guides, schema and checks. |
 
-## Next case
+## Phase review
 
-Export gross transfers and multilateral netting examples with units, roles, schema version and sources.
+Batches 01–08 are implemented. Further topics remain open.
 
 ## Every batch
 

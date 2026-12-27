@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoneyAtlas exports 1.0.0",
+  "oneOf": [
+    {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "currency",
+          "origin",
+          "source",
+          "dataset",
+          "scenario",
+          "payment",
+          "entity",
+          "entity_zh",
+          "entity_en",
+          "account_zh",
+          "account_en",
+          "category",
+          "opening",
+          "debit",
+          "credit",
+          "change",
+          "closing"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "1.0.0"
+          },
+          "currency": {
+            "const": "USD"
+          },
+          "origin": {
+            "const": "synthetic"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "dataset": {
+            "const": "ledger"
+          },
+          "scenario": {
+            "enum": [
+              "interbank",
+              "same_bank"
+            ]
+          },
+          "payment": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30000
+          },
+          "entity": {
+            "enum": [
+              "buyer",
+              "supplier",
+              "bank_a",
+              "bank_b",
+              "fed"
+            ]
+          },
+          "entity_zh": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entity_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "account_zh": {
+            "type": "string",
+            "minLength": 1
+          },
+          "account_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "A",
+              "L",
+              "E"
+            ]
+          },
+          "opening": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "debit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "credit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "change": {
+            "type": "integer"
+          },
+          "closing": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "currency",
+          "origin",
+          "source",
+          "dataset",
+          "bank",
+          "creditor",
+          "due",
+          "incoming",
+          "net",
+          "gross_total",
+          "net_payable_total"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "1.0.0"
+          },
+          "currency": {
+            "const": "USD"
+          },
+          "origin": {
+            "const": "synthetic"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "dataset": {
+            "const": "netting"
+          },
+          "bank": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "creditor": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "due": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 150
+          },
+          "incoming": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 150
+          },
+          "net": {
+            "type": "integer",
+            "minimum": -150,
+            "maximum": 150
+          },
+          "gross_total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 450
+          },
+          "net_payable_total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 150
+          }
+        }
+      }
+    }
+  ]
+}

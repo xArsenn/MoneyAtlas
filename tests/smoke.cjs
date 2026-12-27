@@ -1,6 +1,6 @@
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
-const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-07.html' : '../index.html')).href
+const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-08.html' : '../index.html')).href
 
 async function test(){
   const browser=await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
@@ -20,6 +20,11 @@ async function test(){
       }))
       const click=s=>p.locator(s).click()
       const noOverflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      async function download(fmt){
+        const [item]=await Promise.all([p.waitForEvent('download'),click('#save-'+fmt)])
+        assert.ok(item.suggestedFilename().endsWith('-v1.'+fmt))
+        return require('node:fs').readFileSync(await item.path(),'utf8')
+      }
       for(const lang of ['zh','en']){
         if(lang==='en')await click('header>button:last-child')
         await noOverflow()
@@ -169,6 +174,10 @@ async function test(){
           }
         }
         await p.fill('#labamount','30001')
+        const ledgers=JSON.parse(await download('json'))
+        assert.ok(ledgers.every(row=>row.payment===30000&&row.scenario==='interbank'))
+        assert.equal(new Set(ledgers.map(r=>r.entity)).size,5)
+        assert.match(await download('csv'),/^\uFEFFschema_version,.*[\s\S]*付款企业/)
         assert.ok(await p.locator('#labamount:invalid').count())
         await p.fill('#labamount','10000')
         await click('#applylab')
@@ -192,6 +201,8 @@ async function test(){
         await totals(['300','0'])
         await p.press('#flow0','Home')
         await totals(['200','100'])
+        assert.deepEqual(JSON.parse(await download('json')).map(r=>r.net),[100,-100,0])
+        assert.match(await download('csv'),/,-100,200,100,/)
         await click('header>button:last-child')
         await totals(['200','100'])
         await click('header>button:last-child')

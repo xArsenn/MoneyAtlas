@@ -53,6 +53,7 @@ function renderHistory(){
     <div class="choices">${btn(t('等额循环','Equal cycle'),'setClearing([100,100,100])')}${btn(t('重置金额','Reset amounts'),'setClearing([100,80,60])')}</div></div>
     <div><table><thead><tr>${(en?['Bank','Due','Incoming','Net']:['银行','应付','应收','净额']).map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody id="netrows"></tbody></table>
     <strong id="netresult" role="status"></strong><div id="netnote"></div></div></div>
+    ${dataPanel('netting')}
     <h3>${t('从纸质小票到电子结算文件','From paper tickets to settlement files')}</h3>
     <p>${t('清算算出谁欠多少，结算才履行付款义务。今天，美国的全国结算服务（NSS）允许结算代理提交电子文件，由联储银行在相关机构的主账户上记借贷。这里假设所有净付款方均能履约，未模拟违约处理。首日差额占比也不能用来推算流动性节省比例。','Clearing determines who owes what. Settlement discharges the obligations. Today, a settlement agent can submit an electronic file to the US National Settlement Service (NSS) for posting to institutions’ Federal Reserve master accounts. This model assumes all net payers perform. The historical ratio alone cannot measure liquidity savings.')}</p>
     ${btn(t('对照逐笔结算的账簿 →','Compare gross settlement in Ledger lab →'),'lab.cross=1;go(6)','backlab')}
