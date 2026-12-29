@@ -1,6 +1,6 @@
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
-const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-16.html' : '../index.html')).href
+const url = require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE ? '../dist/MoneyAtlas-17.html' : '../index.html')).href
 
 async function test(){
   const browser=await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
@@ -141,7 +141,7 @@ async function test(){
         assert.deepEqual(await ids(),['02C'])
         await click('.enter')
         assert.ok(await p.locator('.batch .choices').first().locator('button').nth(2).getAttribute('aria-pressed')==='true')
-        await click('nav button:nth-child(6)')
+        await click('header nav button:nth-child(2)')
         assert.deepEqual(await ids(),['02C'])
         await click('#clearRoutes')
         for(const id of await ids()){
@@ -154,7 +154,7 @@ async function test(){
             const active=id.startsWith('02')?'.batch .choices':'.cardsettings .choices'
             assert.equal(await p.locator(active).first().locator('button').nth('ABC'.indexOf(id[2])).getAttribute('aria-pressed'),'true')
           }
-          await click('nav button:nth-child(6)')
+          await click('header nav button:nth-child(2)')
         }
         await noOverflow()
         if(process.env.PREVIEW)await p.screenshot({path:'../work/routes'+width+lang+'.png',fullPage:true})

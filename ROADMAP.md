@@ -28,6 +28,10 @@ Each batch answers one reader question. Numbers indicate sequence, not published
 | [15 · World map](https://xarsenn.github.io/MoneyAtlas/#/en/systems/15) | Filter nine examples on an original schematic without national borders. |
 | [16 · Bilingual site](https://xarsenn.github.io/MoneyAtlas/#/en/home) | Share language and chapter links or build a standalone offline file. |
 
+## Round three
+
+**[17 · Reading and discovery](https://xarsenn.github.io/MoneyAtlas/#/en/explore)** — Implemented. Browse five categories, search across languages, link to individual steps or map markers and return to the last selected result. Text enlargement is available offline.
+
 ## Every batch
 
 - Both languages stand alone. Check participants, amount directions, conditions and sources.

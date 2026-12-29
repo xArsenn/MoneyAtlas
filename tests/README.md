@@ -36,3 +36,10 @@ Batch 08 · Run `node tests/data.cjs` for field, balance, sign and fixture check
 
 
 Round two · Run `node tests/systems.cjs` in addition to the smoke suite. Repeat with OFFLINE=1 after packaging. Tests cover chapter URLs, both languages, calculator outputs, all nine markers and paired selectors. 第二轮在原有测试外新增专题测试。打包后设置 OFFLINE=1 复测深层链接、双语、计算结果、九个点位和系统对比。
+
+
+## Batch 17 · 阅读与检索
+
+Run `node tests/discover.cjs` with the smoke and systems suites. Repeat with OFFLINE=1 after packaging. Check 38 targets, Chinese and English aliases, mixed-language queries, filters, keyboard navigation, browser Back, saved font size and the empty state. When extending the index, update the group counts and navigation checks together.
+
+在原有测试之外运行 `node tests/discover.cjs`，打包后设置 OFFLINE=1 复测。覆盖 38 个入口、中英文别名、组合关键词、分类、键盘、浏览器返回、字号记忆与空结果。扩展目录时一并更新分类计数和跳转检查。

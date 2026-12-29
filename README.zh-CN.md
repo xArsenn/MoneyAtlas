@@ -2,13 +2,15 @@
 
 <h1 align="center"><img src="assets/masthead.webp" alt="MoneyAtlas" width="100%"></h1>
 
-**[打开网站](https://xarsenn.github.io/MoneyAtlas/#/zh/home) · [全球地图](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/15) · [第二轮专题](ROADMAP.zh-CN.md#第二轮)**
+**[打开网站](https://xarsenn.github.io/MoneyAtlas/#/zh/home) · [全站目录](https://xarsenn.github.io/MoneyAtlas/#/zh/explore) · [全球地图](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/15) · [第二轮专题](ROADMAP.zh-CN.md#第二轮)**
 
 一部中英双语的交互式金融图鉴，沿着资金流动的路径，讲清全球金融体系如何运转。
 
+按 `/` 或 `Ctrl/⌘ + K` 打开搜索。试试“银企直连”“H2H”或“Fedwire”。可按专题、支付路径、汇款步骤、金融词条、基础设施筛选，按上下键选择，回车打开。阅读时点击 Aa 放大正文。搜索在本地进行，刷新后不保留关键词。
+
 **[支付路径目录](docs/routes.zh-CN.md) · 4 个案例，9 条演示路径**
 
-在交互版中打开“路径目录”，按地区、币种、原付款方和交易类型筛选。试试搜索“银企直联”或“退款”。
+在交互版中打开“支付路径”，按地区、币种、原付款方和交易类型筛选。试试搜索“银企直联”或“退款”。
 
 **深圳的银行说“已汇出”，纽约的供应商说“还没到账”。双方说的都可能是真的吗？**
 
@@ -16,11 +18,11 @@
 
 **案例 02 · [20 笔供应商付款，1 笔状态未知](cases/suppliers.zh-CN.md)**
 
-进入“企业支付”，比较网银、批量文件和银企直联，查证原单并核对流水。
+打开首页的“企业付款”案例，比较网银、批量文件和银企直联，查证原单并核对流水。
 
 **案例 03 · [刷卡后额度已降，为什么账单没变？](cases/card.zh-CN.md)**
 
-打开“银行卡”，改变消费金额，比较正常入账、授权撤销与出账后退款。
+打开首页的“银行卡”案例，改变消费金额，比较正常入账、授权撤销与出账后退款。
 
 **案例 04 · [付给供应商 1 万美元，哪家银行的准备金会变？](cases/ledger.zh-CN.md)**
 
@@ -38,7 +40,7 @@
 
 从 GitHub 下载仓库 ZIP 并解压，保留完整目录，双击 [index.html](index.html)。无须安装软件、启动服务器或注册账户。右上角可以切换语言。
 
-试着在第 04 步展开账簿，比较两条记录，点开 Fedwire 词条再返回。此时，要确认供应商已收款，你还缺哪份凭证？
+试着在[汇款第 04 步](https://xarsenn.github.io/MoneyAtlas/#/zh/wire/4)展开账簿，比较两条记录，点开 Fedwire 词条再返回。此时，要确认供应商已收款，你还缺哪份凭证？
 
 [分批计划](ROADMAP.zh-CN.md) · [测试方法](tests/README.md) · [离线打包与发布检查](docs/release.md)
 

@@ -28,6 +28,10 @@
 | [15 · 全球地图](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/15) | 筛选九个示例。地图为原创位置示意，不绘制国界。 |
 | [16 · 双语网站](https://xarsenn.github.io/MoneyAtlas/#/zh/home) | 按语言和章节分享链接，另可打包离线阅读。 |
 
+## 第三轮
+
+**[17 · 首页与全站检索](https://xarsenn.github.io/MoneyAtlas/#/zh/explore)** 已实现。五类内容支持双语检索，可直达汇款步骤和地图点位，返回时恢复选中的结果。离线版也支持放大正文。
+
 ## 每批验收
 
 - 中英文可独立阅读，参与方、金额方向、适用条件和来源一致。

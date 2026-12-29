@@ -52,6 +52,7 @@ function buildBooks(cross,n){
 function changeLab(key,value){
   if(key==='amount'&&(!Number.isInteger(value)||value<1||value>30000))return
   lab[key]=value
+  if(key==='cross')syncAddress()
   const focused=document.activeElement.id
   renderLedger()
   if(focused)document.getElementById(focused)?.focus({preventScroll:true})
