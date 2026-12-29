@@ -18,7 +18,7 @@ async function test(){
   p.setDefaultTimeout(3500)
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
-  const base=require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE?'../dist/MoneyAtlas-16.html':'../index.html')).href
+  const base=require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE?'../dist/MoneyAtlas-17.html':'../index.html')).href
   if(process.env.OFFLINE)await p.context().setOffline(true)
   await p.goto(base+'#/en/systems/15')
   await p.waitForSelector('.world')
@@ -27,7 +27,7 @@ async function test(){
    if(lang==='zh')await p.click('header>button:last-child')
    for(let i=0;i<7;i++){
     await p.locator('.chapters button').nth(i).click()
-    assert.ok(p.url().endsWith('/'+lang+'/systems/'+(9+i)))
+    assert.ok(p.url().split('#')[1].split('/').slice(1,4).join('/')===lang+'/systems/'+(9+i))
     if([0,1,3,4].includes(i)){
      const slider=p.locator('input').first()
      await slider.press('End')

@@ -2,9 +2,11 @@
 
 <h1 align="center"><img src="assets/masthead.webp" alt="MoneyAtlas" width="100%"></h1>
 
-**[Visit MoneyAtlas](https://xarsenn.github.io/MoneyAtlas/#/en/home) · [World map](https://xarsenn.github.io/MoneyAtlas/#/en/systems/15) · [Round two](ROADMAP.md#round-two)**
+**[Visit MoneyAtlas](https://xarsenn.github.io/MoneyAtlas/#/en/home) · [Explore](https://xarsenn.github.io/MoneyAtlas/#/en/explore) · [World map](https://xarsenn.github.io/MoneyAtlas/#/en/systems/15) · [Round two](ROADMAP.md#round-two)**
 
 An interactive atlas of how money moves through the global financial system, in English and Chinese.
+
+Press `/` or `Ctrl/⌘ + K` to search the bilingual index. Try “H2H”, “银企直连” or “Fedwire”. Filter by studies, routes, wire steps, glossary or infrastructure. Move with the arrow keys and press Enter to open a result. Use Aa to enlarge text. Queries stay in memory until reload.
 
 **[Payment routes](docs/routes.md) · 4 cases, 9 walkthroughs**
 
@@ -16,11 +18,11 @@ Open Routes to filter by region, currency, original payer and transaction type. 
 
 **Case 02 · [Twenty suppliers and one missing receipt](cases/suppliers.md)**
 
-Open Business to compare online entry, file upload and direct connectivity, then check the order against the statement.
+Open the Business case on the homepage to compare online entry, file upload and direct connectivity, then check the order against the statement.
 
 **Case 03 · [Why did my available credit fall before my bill changed?](cases/card.md)**
 
-Open Cards to vary the amount and compare a purchase, a reversal and a refund after statement close.
+Open the Cards case on the homepage to vary the amount and compare a purchase, a reversal and a refund after statement close.
 
 **Case 04 · [Which bank’s reserves change when a buyer pays $10,000?](cases/ledger.md)**
 
