@@ -44,21 +44,37 @@ function ranked(){
 const langPath=path=>'#/'+(en?'en':'zh')+'/'+path
 function drawResults(){
  const list=ranked()
+ $('#reset-query').hidden=!findText
+ $('#ideas').hidden=!!findText||group!==0
+ $('#reset-all').hidden=!findText&&!group
  $('#found').textContent=t('找到 '+list.length+' 项',list.length+(list.length===1?' entry':' entries'))
  $('#matches').innerHTML=list.length?list.map(r=>`<a href="${langPath(r.target)}" class="match">
-  <small>${choose(groups[r.kind])}</small><span><strong>${choose(r.names)}</strong>${choose(r.note)}</span><b aria-hidden="true">↗</b></a>`).join(''):
+  <small>${choose(groups[r.kind])}</small><span><strong>${markedTitle(choose(r.names))}</strong><span class="abstract">${choose(r.note)}</span></span><b aria-hidden="true">→</b></a>`).join(''):
  '<div class="nothing">'+t('没有匹配项。试试减少关键词或切换分类。','No matches. Try fewer words or a different category.')+btn(t('清除筛选','Reset filters'),'clearIndex()')+'</div>'
+}
+function markedTitle(title){
+ const query=findText.trim().toLowerCase()
+ const at=query?title.toLowerCase().indexOf(query):-1
+ if(at<0)return title
+ return title.slice(0,at)+'<mark>'+title.slice(at,at+query.length)+'</mark>'+title.slice(at+query.length)
+}
+function tryTopic(value){
+ findText=value
+ $('#lookup').value=value
+ drawResults()
+ $('#lookup').focus()
 }
 function clearIndex(){findText='';group=0;renderIndex();$('#lookup').focus()}
 function setGroup(i){group=i;renderIndex();$('#filter'+i).focus({preventScroll:true})}
 function renderIndex(){
  if(!entries.length)entries=createIndex()
  $('main').innerHTML=`<section class="readerindex"><small>MONEYATLAS　 /　 ${t('分类索引','INDEX')}</small>
- <h1>${t('全站目录','Explore the atlas')}</h1>
+ <h1>${t('搜索与目录','Explore the atlas')}</h1>
  <form role="search" onsubmit="event.preventDefault();document.querySelector('.match')?.click()">
- ${magnifier()}<input id="lookup" type="search" autocomplete="off" aria-label="${t('全站搜索','Search the atlas')}" placeholder="${t('试试利率平价、支付欺诈、SEPA','Try CIP, Fedwire or SEPA')}" oninput="findText=this.value;drawResults()">
- <button type="button" onclick="clearIndex()">${t('重置','Reset')}</button></form>
- <div class="filters">${groups.map((names,i)=>`<button id="filter${i}" aria-pressed="${i===group}" onclick="setGroup(${i})">${choose(names)}</button>`).join('')}<span role="status" id="found"></span></div><div id="matches"></div></section>`
+ ${magnifier()}<input id="lookup" type="search" autocomplete="off" aria-label="${t('全站搜索','Search the atlas')}" placeholder="${t('搜索主题、支付路径或金融术语','Search topics, routes or terms')}" oninput="findText=this.value;drawResults()" aria-controls="matches">
+ <button type="button" id="reset-query" onclick="tryTopic('')" aria-label="${t('清除关键词','Clear search')}">×</button></form>
+ <div id="ideas"><span>${t('试试','Try')}</span>${[t('跨境汇款','Wire'), 'Fedwire',t('现金池','Cash pooling'),t('银行卡','Card')].map(v=>btn(v,'tryTopic(this.textContent)')).join('')}</div>
+ <div class="filters">${groups.map((names,i)=>`<button id="filter${i}" aria-pressed="${i===group}" onclick="setGroup(${i})">${choose(names)}</button>`).join('')}</div><div class="result-line"><span role="status" id="found"></span><button id="reset-all" onclick="clearIndex()">${t('重置筛选','Reset filters')}</button></div><div id="matches"></div></section>`
  $('#lookup').value=findText
  drawResults()
 }
@@ -80,6 +96,7 @@ function returnToIndex(){
  }
 }
 function openIndex(focus=false,kind=-1){
+ if(focus&&page!==9){group=0;findText=''}
  if(kind!==-1){group=kind;findText=''}
  go(9)
  if(focus){$('#lookup').focus();$('#lookup').select()}
@@ -95,7 +112,7 @@ function topbar(){
  const nav=[['openIndex(false,0)','目录','Explore',page===9],['go(5)','支付路径','Routes',page===5],['go(6)','账簿实验室','Ledger lab',page===6],['lesson(6)','全球地图','World map',page===8&&chapter===6]]
  return btn('<span class="seal" aria-hidden="true"></span>MoneyAtlas','go(0)','logo')+
  '<nav>'+nav.map(([fn,cn,eng,active])=>btn(t(cn,eng),fn,active?'on':'')).join('')+'</nav>'+
- '<div class="tools"><button id="find" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="openIndex(true)">'+magnifier()+'<span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+
+ '<div class="tools"><button id="find" aria-keyshortcuts="/ Control+k Meta+k" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="openIndex(true)">'+magnifier()+'<span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+
  '<button id="my-reading" aria-expanded="false" aria-controls="reading-shelf" aria-label="'+t('我的阅读','My reading')+'" title="'+t('我的阅读','My reading')+'" onclick="toggleReadingPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h14v18l-7-4.5L5 21Z"/></svg></button><button id="type-size" title="'+t('放大正文','Enlarge text')+'" aria-label="'+t('放大正文','Enlarge text')+'" aria-pressed="'+readingLarge+'" onclick="setReading()">A<span>a</span></button></div>'+
  btn(en?'EN　/　中文':'中文　/　EN','en=!en;draw()','language')
 }
