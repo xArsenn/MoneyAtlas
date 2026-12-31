@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoneyAtlas · Transfer costs</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f1;color:#142f36;margin:auto;width:89%;max-width:1280px;font:15px Arial,"Microsoft YaHei",sans-serif}header,nav,section,footer,.row,.bar{display:flex;align-items:center;justify-content:space-between}header{height:82px;border-bottom:1px solid #bac2bb}strong{font:700 28px Georgia;letter-spacing:-1px}strong svg{vertical-align:middle;margin-right:9px}nav{gap:32px}button,a,select,input{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:none}button:hover,a:hover{color:#d74718}button{padding:10px 15px;border:1px solid #a7afa6;border-radius:30px}section{position:relative;min-height:490px;padding:44px 0}article{width:51%;z-index:1}small,aside{font:12px monospace;letter-spacing:2px;color:#ac421c}h1{font-size:clamp(46px,5.1vw,78px);letter-spacing:-.05em;line-height:1.18;margin:24px 0}em{color:#e65522;font-style:normal}p{line-height:1.85;color:#57676a;margin:15px 0 27px}#globe{width:50%;position:absolute;right:0;max-height:100%}.cta{display:inline-block;background:#14353a;color:white;border-radius:30px;padding:16px 25px}.cta:hover{background:#db5122;color:white}main{border-top:2px solid;padding:22px 0 55px}h2{margin:4px 0;font-size:26px}.bar{margin-bottom:20px}form{display:grid;grid-template-columns:1fr auto 1fr 1.15fr;align-items:center;gap:16px;background:#e9ece4;padding:20px;border-radius:12px}label{font-size:13px;color:#546569}select,input{background:#fffef9;display:block;padding:13px;width:100%;border-radius:6px;margin-top:7px;color:#132f36;font-weight:bold}input{cursor:text}form button{margin-top:22px;padding:8px 12px}.row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;padding:21px 8px;border-bottom:1px solid #ccd1c7;gap:8px}.row:first-child,footer{font-size:13px;color:#647370}.row>*:last-child{text-align:right}footer{padding:24px 0;border-top:1px solid #ccd1c7}dialog{border:none;border-radius:16px;background:#f8f7f1;max-width:min(460px,90%);padding:32px}dialog::backdrop{background:#09283388}
+@media(max-width:760px){nav{gap:8px}nav a{display:none}strong{font-size:23px}section{display:block;padding:36px 0 8px}article,#globe{width:100%;position:static}#globe{margin-top:8px}form{grid-template-columns:1fr auto 1fr;padding:12px;gap:5px}label:last-child{grid-column:1/4}select{padding:10px 3px;font-size:14px}.row{font-size:12px;padding:16px 0}h2{font-size:21px}small{letter-spacing:1px}}
+</style>
+<header><a href="./#/en/home" aria-label="Back to atlas"><strong><svg width="34" height="34" viewBox="-18 -18 36 36" fill="none" stroke="#e65522" stroke-width="2" transform="rotate(32)"><circle r="16"/><ellipse rx="8" ry="16"/><ellipse rx="16" ry="7"/></svg>MoneyAtlas</strong></a><nav><a style="display:inline" href="compare.html">中文</a><a href="#compare">Compare</a><button onclick="info.showModal()">Method ↗</button></nav></header>
+<section><article><small>01 / GLOBAL PAYMENT ATLAS</small><h1>Send money.<br><em>See the cost.</em></h1><p>Compare fees, exchange rates and arrival times for the same budget.</p><a class="cta" href="#compare">Compare now　 ↓</a></article>
+<svg id="globe" viewBox="0 0 580 460" aria-label="Payment network illustration"></svg></section>
+<main id="compare"><div class="bar"><h2>Compare</h2><small>Sample data only</small></div>
+<form onsubmit="return false"><label>From<select id="src"></select></label><button type="button" onclick="[src.value,dst.value]=[dst.value,src.value];render()" aria-label="Swap currencies">⇄</button><label>To<select id="dst"></select></label><label id="budget">Total budget<input id="amt" type="number" value="10000" min="1" max="100000000" step="any"></label></form>
+<p id="rate" role="status"></p><div id="results" aria-live="polite"></div></main>
+<footer>MoneyAtlas　© 2026 <a href="#">Top ↑</a></footer>
+<dialog id="info"><h2>Method</h2><p>Amount received = (budget − fee) × sample reference rate × (1 − FX markup). Results are sorted by amount received.</p><p>Standard, Wire and Express charge 0.5%, the equivalent of USD 15 and 1% respectively. FX markups are 0.4%, 0.6% and 0.2%. Times are illustrative. Intermediary fees are excluded.</p><button onclick="info.close()">Close</button></dialog>
+<script>
+const [src,dst,amt,rate,results,globe]=['src','dst','amt','rate','results','globe'].map(id=>document.getElementById(id))
+let g='<g transform="translate(292 229)" fill="none" stroke="#23494a"><circle r="210" stroke-dasharray="1 5"/><circle r="187" fill="#e2e9dc"/><g transform="rotate(25)" stroke-width=".7">'
+for(let i=-18;i<=18;i++){
+let t=i*Math.PI/36
+g+='<ellipse rx="'+Math.abs(187*Math.sin(t))+'" ry="187" opacity=".39"/><ellipse cy="'+174*Math.sin(t)+'" rx="'+187*Math.cos(t)+'" ry="'+68*Math.cos(t)+'" opacity=".57"/>'
+}
+g+='</g><ellipse rx="264" ry="98" transform="rotate(-28)" stroke="#ed5622" stroke-width="2"/><ellipse rx="253" ry="114" transform="rotate(31)" stroke-dasharray="4 4"/>'
+for(let [x,y,n] of [[-171,-110,'LON'],[159,-147,'HKG'],[-199,156,'NYC'],[186,119,'SGP']])g+='<circle cx="'+x+'" cy="'+y+'" r="8" stroke="#f8f7f1" stroke-width="3" fill="#ed5622"/><text x="'+(x+12)+'" y="'+(y-8)+'" stroke="none" fill="#14353a" font-family="monospace">'+n+'</text>'
+globe.innerHTML=g+'</g>'
+let fx={USD:1,CNY:7.2,HKD:7.8,EUR:.93,GBP:.8,SGD:1.35,JPY:150}
+src.innerHTML=dst.innerHTML=Object.keys(fx).map(k=>'<option>'+k+'</option>').join('')
+dst.value='CNY'
+function render(){
+let a=src.value,b=dst.value,v=+amt.value,r=fx[b]/fx[a],fmt=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+results.innerHTML=''
+if(a===b||v<1||v>1e8||!isFinite(v)){rate.textContent=a===b?'Choose two different currencies.':'Enter 1 to 100,000,000.';return}
+rate.textContent='Sample rate: 1 '+a+' = '+r.toFixed(5)+' '+b
+results.innerHTML=[['Option','Fee '+a,'Time','Net '+b],...[['Standard',v*.005,'1–2 days',.004],['Wire',15*fx[a],'2–4 days',.006],['Express',v*.01,'2 hours',.002]].map(([n,f,t,m])=>[n,fmt(f),t,(v-f)*r*(1-m)]).sort((x,y)=>y[3]-x[3]).map(([n,f,t,z],i)=>[n,f,t,z<=0?'Too low':i?fmt(z):'<em>'+fmt(z)+'</em>'])].map(row=>'<div class="row">'+row.map(x=>'<span>'+x+'</span>').join('')+'</div>').join('')
+}
+document.oninput=render;render()
+</script></html>
