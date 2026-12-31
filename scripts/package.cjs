@@ -4,7 +4,7 @@ const path = require('node:path')
 const root = path.resolve(__dirname, '..')
 const read = (name, encoding = 'utf8') => fs.readFileSync(path.join(root,name),encoding)
 function inline(name){
-  return read(name)
+  return read(name).replaceAll('?v=1902','')
     .replace(/<link rel="stylesheet" href="(src\/styles\/[\w-]+\.css)">/g, (_,file)=>{
       const css=read(file).replace(/url\(\.\.\/\.\.\/(assets\/[\w-]+\.webp)\)/g,
         (_,asset)=>'url(data:image/webp;base64,'+read(asset,'base64')+')')
