@@ -16,7 +16,8 @@ async function test(){
         const img=new Image()
         img.src=getComputedStyle(el).backgroundImage.slice(5,-2)
         await img.decode()
-        return img.naturalWidth===2172 && el.clientWidth>=36
+        return img.naturalWidth===2172 && el.clientWidth===el.clientHeight &&
+          (matchMedia("(max-width:390px)").matches ? el.clientWidth===24 : el.clientWidth>=36)
       }))
       const click=s=>p.locator(s).click()
       const noOverflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
@@ -56,8 +57,8 @@ async function test(){
           }
           await click('.stage .cta')
         }
-        await click('.stage .row button:nth-child(2)')
-        await click('.stage .row button:nth-child(2)')
+        assert.equal(await p.locator('.stage .row button').count(),2)
+        assert.equal(await p.innerText('.route .active b'),'01')
         await click('.logo')
         await click('.case-link:not(.card-link):not(.lab-link)')
         await click('#items summary')

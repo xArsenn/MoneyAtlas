@@ -46,33 +46,15 @@ const scenes=[
   ['下午收款','Afternoon','日终余额','Close','3,000','若中午可融资，下午收到 5,000 元后归还 2,000 元，忽略利息。','Assume interim funding at noon. An afternoon inflow of 5,000 repays 2,000, leaving 3,000 before interest.']
  ]}
 ]
-let sceneId=2, sceneStep=0, sceneTimer=null, sceneSpeed=1
+let sceneId=2, sceneStep=0
 const sceneLength=()=>scenes[sceneId].steps.length
-function scenePause(){clearTimeout(sceneTimer);sceneTimer=null}
-function sceneSchedule(){
- scenePause()
- if(sceneStep+1>=sceneLength())return
- sceneTimer=setTimeout(()=>{sceneStep++;sceneSchedule();paintScene()},4800/sceneSpeed)
-}
-function sceneToggle(){
- if(sceneTimer!==null)scenePause()
- else{if(sceneStep===sceneLength()-1)sceneStep=0;sceneSchedule()}
- paintScene()
-}
 function sceneSeek(step){
- scenePause()
  sceneStep=Math.max(0,Math.min(sceneLength()-1,step))
- paintScene()
-}
-function sceneRate(value){
- sceneSpeed=value
- if(sceneTimer!==null)sceneSchedule()
  paintScene()
 }
 function scenePanel(){
  const s=scenes[sceneId].steps[sceneStep]
- const showMotion=sceneTimer!==null
- return `<div class="ma-projection ${showMotion?'running':''}" style="--duration:${4.8/sceneSpeed}s"><small>${t('流程示意 · 箭头表示步骤顺序','Walkthrough · arrows show sequence')}　/　0${sceneStep+1} — 0${sceneLength()}</small>
+ return `<div class="ma-projection"><small>${t('流程示意 · 箭头表示步骤顺序','Walkthrough · arrows show sequence')}　/　0${sceneStep+1} — 0${sceneLength()}</small>
  <div class="ma-projectors"><strong>${t(s[0],s[1])}</strong><div><b>${s[4]}</b><i class="ma-wire"></i></div><strong>${t(s[2],s[3])}</strong></div>
  <p>${t(s[5],s[6])}</p></div>`
 }
@@ -82,23 +64,21 @@ function paintScene(){
  $('#film-time').value=sceneStep
  $('#film-back').disabled=sceneStep===0
  $('#film-next').disabled=sceneStep===sceneLength()-1
- $('#film-play').textContent=sceneTimer!==null?t('暂停','Pause'):sceneStep===sceneLength()-1?t('重播','Replay'):t('播放','Play')
  document.querySelectorAll('.ma-cue').forEach((el,i)=>el.setAttribute('aria-current',String(i===sceneStep)))
 }
 function renderCinema(){
  const entry=scenes[sceneId]
- $('main').innerHTML=`<div class="g-wrap">${guideStrip()}<div class="g-title"><small>MONEYATLAS　/　${t('动态演示','ANIMATIONS')}</small><h1>${guideT(entry.name)}</h1></div>
+ $('main').innerHTML=`<div class="g-wrap">${guideStrip()}<div class="g-title"><small>MONEYATLAS　/　${t('分步图解','STEP BY STEP')}</small><h1>${guideT(entry.name)}</h1></div>
  ${filmModes(sceneId,true)}<div class="ma-cinema"><div class="ma-films">${scenes.map((c,i)=>`<a href="${langPath('walk/'+(i+1))}" aria-current="${sceneId===i?'page':'false'}"><i>0${i+1}</i> ${guideT(c.name)}</a>`).join('')}</div><div><div id="ma-project" aria-live="polite"></div>
  <input id="film-time" aria-label="${t('步骤','Step')}" type="range" min="0" max="${sceneLength()-1}" step="1" oninput="sceneSeek(+this.value)">
  <div class="ma-controls"><button id="film-back" onclick="sceneSeek(sceneStep-1)" aria-label="${t('上一步','Previous step')}">←</button>
- <button id="film-play" onclick="sceneToggle()"></button><button id="film-next" onclick="sceneSeek(sceneStep+1)" aria-label="${t('下一步','Next step')}">→</button>
- <button onclick="sceneSeek(0)">↺ ${t('重置','Reset')}</button><select aria-label="${t('播放速度','Playback speed')}" onchange="sceneRate(+this.value)">${[0.5,1,1.5,2].map(v=>`<option value="${v}" ${sceneSpeed===v?'selected':''}>${v}×</option>`).join('')}</select></div>
+ <button id="film-next" onclick="sceneSeek(sceneStep+1)" aria-label="${t('下一步','Next step')}">→</button>
+ <button onclick="sceneSeek(0)">↺ ${t('重置','Reset')}</button></div>
  <div class="ma-cues">${entry.steps.map((s,j)=>`<button class="ma-cue" onclick="sceneSeek(${j})">0${j+1}　${s[4]}</button>`).join('')}</div>
  </div></div><div class="g-more">${evidence(...entry.refs)}${maNext(entry.path,'打开关联案例','Open related case')}</div></div>`
  positionGuide()
  paintScene()
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&page===12){scenePause();paintScene()}})
 
 function filmModes(i,walk){
  const modes=[['motion','数值变化','Balances'],['walk','业务流程','Walkthrough']]

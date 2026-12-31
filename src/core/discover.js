@@ -1,6 +1,6 @@
 // Titles, aliases and navigation targets are local. No search requests leave the browser.
 const sections=['home','wire','library','business','cards','routes','ledger','history','systems','explore','guide','motion','walk']
-const groups=[['全部','All'],['专题','Studies'],['支付路径','Routes'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['动态演示','Animations']]
+const groups=[['全部','All'],['专题','Studies'],['支付路径','Routes'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['分步图解','Step by step']]
 let lastHit=null
 let findText='',group=0,entries=[],readingLarge=false,fromIndex=false
 const paired=(a,b)=>[a,b]
@@ -197,7 +197,7 @@ function frontPage(){
  <h1>${t('一笔钱，如何从<br><span>深圳汇到纽约？</span>','How does money<br>travel from China<br><span>to the US?</span>')}</h1>
  <p>${t('跟随一笔 10 万美元的企业汇款，逐步查看付款指令、银行间结算和收款入账。','Trace a $100,000 wire from Shenzhen to New York, from the first instruction to the final account credit.')}</p>
  <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the payment')+'　→','go(1)','cta')}
- <a class="cost-link ma-watch" href="${langPath('motion/3')}">▶ ${t('动态演示 · 8 个场景','Animations · 8 scenes')}</a>
+ <a class="cost-link ma-watch" href="${langPath('motion/3')}">${t('分步图解 · 8 个案例','8 walkthroughs')} ↗</a>
  <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
   <figure><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div></div>
  <figcaption>SHENZHEN <span></span> USD 100,000 <span></span> NEW YORK</figcaption></figure></section>

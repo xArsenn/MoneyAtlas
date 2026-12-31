@@ -13,10 +13,10 @@
 .g-wrap .ma-dark p{color:#dfebe5;margin:20px 0 0}
 .ma-switch,.ma-actions,.ma-controls,.ma-cues{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ma-switch{margin:16px 0 22px;gap:0}
-.ma-switch button,.ma-controls button,.ma-controls select,.ma-actions button{font:15px/1.45 Arial,sans-serif;padding:10px 15px;border:1px solid #9aafa8;background:transparent;color:inherit;text-align:center}
+.ma-switch button,.ma-controls button,.ma-actions button{font:15px/1.45 Arial,sans-serif;padding:10px 15px;border:1px solid #9aafa8;background:transparent;color:inherit;text-align:center}
 .ma-switch button{flex:1;white-space:nowrap;padding-inline:7px}
 .ma-switch button+button{border-left:0}
-.ma-switch button[aria-pressed=true],.ma-controls #film-play,.ma-controls button:hover,.ma-cue[aria-current=true],.ma-films a[aria-current=page],.ma-decide button[aria-pressed=true]{color:#fffcf3;background:var(--deep);border-color:var(--deep)}
+.ma-switch button[aria-pressed=true],.ma-controls button:hover,.ma-cue[aria-current=true],.ma-films a[aria-current=page],.ma-decide button[aria-pressed=true]{color:#fffcf3;background:var(--deep);border-color:var(--deep)}
 .ma-dark .ma-switch button[aria-pressed=true]{background:#f2cc93;color:var(--deep);border-color:#f2cc93}
 .ma-line,.ma-edge,.ma-fields,.ma-net-controls,.ma-decide,.ma-exchange,.ma-cue,.ma-trail,.ma-projectors{font:16px/1.55 Arial,"Microsoft YaHei",sans-serif}
 .ma-line,.ma-edge{padding:13px 0;border-bottom:1px solid #8ca9a575}
@@ -76,12 +76,9 @@
 .ma-projectors strong{color:#fff9ea}
 .ma-projectors b{color:var(--gold);font-size:clamp(15px,1.5vw,22px);display:block}
 .ma-projectors .ma-wire{color:var(--gold);margin-top:17px}
-.running .ma-wire::before{animation:ma-track var(--duration) linear both;box-shadow:0 0 12px 2px var(--gold)}
 .ma-projection p{color:#e9f0e8;text-align:center;max-width:47em;margin:0 auto;line-height:1.6}
 #film-time{accent-color:var(--r);width:100%;padding:10px 0;cursor:pointer;display:block}
 .ma-controls{margin-bottom:20px}
-#film-play{min-width:88px}
-.ma-controls select{margin-left:auto}
 .ma-cue{font-size:13px;padding:7px 10px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
 @media(max-width:920px){
  .g-strip a{gap:3px;font-size:14px}
@@ -113,15 +110,14 @@
  .ma-films{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ma-projectors{gap:6px;font-size:16px}
  .ma-controls{gap:6px}
- .ma-controls :is(button,select){font-size:14px;padding:9px}
- .ma-controls #film-play{min-width:64px}
+ .ma-controls button{font-size:14px;padding:9px}
  .ma-projectors b{font-size:14px}
  .ma-projection{min-height:285px;padding:18px 12px}
 }
 @media(max-width:370px){
  .ma-compass .ma-node small{display:none}
  .ma-compass .ma-node,.ma-hub{font-size:11px}
- .ma-controls :is(button,select){padding:8px 6px}
+ .ma-controls button{padding:8px 6px}
  .ma-switch button{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -136,6 +132,7 @@
 #cinema .ma-cells strong{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #cinema .ma-controls{margin-top:0}
 .ma-cinema .ma-controls{justify-content:flex-start}
+.ma-cinema .ma-controls button:last-child{margin-left:auto}
 @media(max-width:480px){#cinema button,#cinema select{padding:8px;font-size:14px}}
 body .g-wrap :is(.g-title span,p,.g-prompt,.ma-line,.ma-edge,.ma-decide,.ma-controls button,.ma-fields,.ma-trail){font-family:var(--text-face)}
 body .g-wrap :is(p:not(.g-caption),.g-prompt){font-size:var(--reading-size);line-height:1.78}

@@ -178,8 +178,8 @@ function guideSearch(add){
    ]
    add(6,'guide/'+n+'/'+(i+1),r.name,guideChapters[n-18].slice(0,2),r.title||r.heading||r.keywords,tags[j][i]||'',n)
  }))
- films.forEach((f,i)=>add(7,'motion/'+(i+1),bilingual(f[0]),['动态演示 · 数值变化','Animation · Balance changes'],f.slice(1,4),'动画 animation'))
- scenes.forEach((s,i)=>add(7,'walk/'+(i+1),s.name,['动态演示 · 业务流程','Animation · Walkthrough'],'动画 资金流转 playback timeline'))
+ films.forEach((f,i)=>add(7,'motion/'+(i+1),bilingual(f[0]),['分步图解 · 数值变化','Step by step · Balances'],f.slice(1,4),'分步图解 balances'))
+ scenes.forEach((s,i)=>add(7,'walk/'+(i+1),s.name,['分步图解 · 业务流程','Step by step · Process'],'分步图解 资金流转 walkthrough process'))
  const groups=[moneyEras,bankPaths,paymentLayers,...payGuides]
  groups.forEach((list,k)=>list.forEach((entry,i)=>{
   const name=[entry[1],entry,[entry[0],entry[0]],entry[0],entry[0]][k]
@@ -188,7 +188,7 @@ function guideSearch(add){
  }))
 }
 function guideStrip(){
- return '<div class="g-strip">'+guideChapters.map((row,k)=>guideLink(18+k,0,'<i>'+(18+k)+'</i>'+guideT(row),page===10&&guideNo===k+18?'chosen':'')).join('')+'<a class="'+(page>=11?'chosen':'')+'" href="'+langPath('motion/3')+'"><i>▶</i>'+t('动态演示','Animations')+'</a></div>'
+ return '<div class="g-strip">'+guideChapters.map((row,k)=>guideLink(18+k,0,'<i>'+(18+k)+'</i>'+guideT(row),page===10&&guideNo===k+18?'chosen':'')).join('')+'<a class="'+(page>=11?'chosen':'')+'" href="'+langPath('motion/3')+'"><i>↗</i>'+t('分步图解','Step by step')+'</a></div>'
 }
 function renderGuide(){
  const k=guideNo-18, item=guideChapters[k]

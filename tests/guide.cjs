@@ -10,7 +10,7 @@ function el(s){
 const ctx=vm.createContext({location:{hash:'#/zh/home'},document:{
   documentElement:{classList:{toggle(){}}},body:{},querySelector:el,querySelectorAll:()=>[],getElementById:id=>el('#'+id),addEventListener(){},
  },matchMedia:()=>({matches:false}),window:{addEventListener(){}},history:{replaceState(a,b,hash){ctx.location.hash=hash},pushState(a,b,hash){ctx.location.hash=hash}},
- scrollTo(){},clearInterval(){},clearTimeout(){},console})
+ scrollTo(){},console})
 const run=str=>vm.runInContext(str,ctx)
 for(const [,src] of html.matchAll(/<script defer src="([^"]+)"/g)){
  run(src.startsWith('data:')?Buffer.from(src.split(',')[1],'base64').toString():read(src))
@@ -59,7 +59,7 @@ for(const [q,count] of [['cips 人民币',2],['Ｈ２Ｈ',2],['银企直联',3],
 }
 console.log('51 guide targets, bilingual content, 50 markets, 9 ledger scenarios, filters and decision branches passed.')
 
-// Extended checks. The timers are deterministic and no browser storage is touched.
+// Extended checks. Manual steps must never schedule an advance.
 const array=expression=>Array.from(run(expression))
 for(let i=0;i<4;i++)for(const n of [10000,100000,1000000]){
  const a=array(`flowBalance(${i},0,${n})`),b=array(`flowBalance(${i},1,${n})`)
@@ -87,9 +87,7 @@ for(let a=0;a<16;a++)for(let b=0;b<16;b++){
  for(let k=1;k<path.length;k++)assert.ok(run(`neighbours(${path[k-1]}).includes(${path[k]})`))
 }
 const goto=p=>{ctx.location.hash='#/'+p;run('readAddress()')}
-let ticks=0,job=null
-ctx.setTimeout=(cb,ms)=>{job={cb,ms};return ++ticks}
-ctx.clearTimeout=id=>{if(id!==null)job=null}
+ctx.setTimeout=ctx.setInterval=()=>assert.fail('Unrequested automatic step')
 for(const lang of ['zh','en']){
  for(let i=0;i<5;i++){
   goto(lang+'/guide/25/'+(i+1))
@@ -113,18 +111,13 @@ for(const lang of ['zh','en']){
     assert.ok(contents.includes(run(base?'wordsFor(decodeShot(films[film][frameNo+4]).body)':'scenes[sceneId].steps[sceneStep][en?6:5]'))&&!/undefined|NaN/.test(contents),path+" "+i+" "+contents)
     count++
    }
-   run(base?'toggleFilm()':'sceneToggle()')
-   assert.ok(job)
-   run(base?'toggleFilm()':'sceneToggle()')
-   assert.equal(job,null)
-   run(base?'toggleFilm()':'sceneRate(2);sceneToggle()')
-   if(!base)assert.equal(job.ms,2400)
-   for(let i=1;i<max;i++)job.cb()
-   assert.equal(run(base?'frameNo':'sceneStep'),max-1)
-   assert.equal(run(base?'clock':'sceneTimer'),null)
-   run(base?'toggleFilm()':'sceneToggle()')
+   assert.doesNotMatch(el('main').innerHTML,/ma-play|film-play|Playback speed|播放速度/)
+   const seek=base?'seekFilm':'sceneSeek', current=base?'frameNo':'sceneStep'
+   run(seek+'(99)')
+   assert.equal(run(current),max-1)
+   run(seek+'(-1)')
+   assert.equal(run(current),0)
    goto(lang+'/home')
-   assert.equal(job,null)
   }
   assert.equal(count,29)
  }
@@ -143,4 +136,4 @@ for(const invalid of ['guide/26/17','guide/24/08','walk/99','motion/0','guide/18
  assert.ok(run('createIndex().some(r=>r.target===sectionPath())'))
 }
 assert.deepEqual(array("groups.map((g,i)=>i===0?entries.length:entries.filter(r=>r.kind===i).length)"),[105,10,9,5,5,9,51,16])
-console.log('Flows, maths, 256 graph paths, 5 risk exercises, 58 animation steps per language and reading state passed.')
+console.log('Flows, maths, 256 graph paths, 5 risk exercises, 58 manual steps per language and reading state passed.')

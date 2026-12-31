@@ -10,7 +10,8 @@ let count=0
 for(en of [false,true])for(film=0;film<8;film++){
  frameNo=0;filmPage()
  for(let i=0;i<films[film].length-4;i++){seekFilm(i);assert(!$('.ma-caption').innerHTML.includes('undefined'));count++}
- toggleFilm();assert(clock);toggleFilm();assert(!clock)
+ assert.doesNotMatch($('main').innerHTML,/ma-play|toggleFilm|Playback speed/)
+ seekFilm(0);assert.equal(frameNo,0);assert($('#ma-prev').disabled)
 }
 console.log(count,createIndex().filter(r=>r.target.startsWith('motion/')).length)
 assert.equal(count,58);assert.equal(createIndex().filter(r=>r.target.startsWith('motion/')).length,8)

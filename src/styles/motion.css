@@ -4,7 +4,6 @@
 .ma-menu strong{font:600 12px Georgia;letter-spacing:.16em}
 #cinema select,#cinema button{font:inherit;max-width:100%;border:1px solid #a1afa4;border-radius:6px;padding:10px;background:transparent;color:inherit;cursor:pointer}
 #cinema button:disabled{opacity:.45}
-#cinema #ma-play{background:#143e36;color:white;min-width:110px}
 .ma-board{background:radial-gradient(ellipse at top,#285849,#10342f);color:#fffaf0;border-radius:14px;padding:16px 2% 24px}
 .ma-board svg{display:block;width:100%;height:auto}
 .ma-cells{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-variant-numeric:tabular-nums}

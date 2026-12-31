@@ -1,9 +1,7 @@
-let en=false,page=0,step=0,term=0,timer=null
+let en=false,page=0,step=0,term=0
 const $=s=>document.querySelector(s),t=(a,b)=>en?b:a,btn=(s,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+s
     +'</button>'
-function stop(){haltFilm();scenePause();clearInterval(timer);timer=null}
 function go(p,n=0){
- stop()
  const push=p!==page||p===8
  fromIndex=resolving&&page===9&&p!==9&&p!==0
  page=p
@@ -13,7 +11,6 @@ function go(p,n=0){
  draw()
  scrollTo(0,0)
 }
-function play(){if(timer)stop();else{if(step==4)step=0;timer=setInterval(()=>{if(++step==4)stop();draw()},8000)}draw()}
 function draw(){
 const keepLedger = Boolean($('#history')?.open)
 const active = document.activeElement
@@ -82,7 +79,7 @@ m.innerHTML='<section class="stage"><div class="plate"><div><small>'+t('跨境�
     +'</div><div class="ledger"><small>'+t('本步余额变化','Balance changes')+' · USD</small>'+wire.changes[step].map(entry=>'<div>'+labels[entry.account]
     +'</div><em>'+formatDelta(entry)
     +'</em>').join('')
-    +'</div></div><div class="row">'+(step?btn('← '+t('上一步','Back'),'go(1,'+(step-1)+')'):btn('← '+tabs[0],'go(0)'))+btn(timer?t('Ⅱ 暂停','Ⅱ Pause'):t('▶ 自动播放','▶ Play'),'play()')+btn((step==4?t('重新演示','Replay'):t('下一步','Next'))+' →','go(1,'+((step+1)%5)+')','cta')
+    +'</div></div><div class="row">'+(step?btn('← '+t('上一步','Back'),'go(1,'+(step-1)+')'):btn('← '+tabs[0],'go(0)'))+btn((step==4?t('回到第一步','First step'):t('下一步','Next'))+' →','go(1,'+((step+1)%5)+')','cta')
     +'</div>'+ledgerAt(step,labels,t)+(step===3?'<details><summary>'+t('此时能确认纽约企业已收到钱吗？','Can we confirm the supplier has been credited?')
     +'</summary><p>'+t('还不能。银行间结算已完成，企业账户入账需要收款行另行确认。','Not yet. Interbank settlement is final. The receiving bank still needs to confirm the customer credit.')
     +'</p></details>':'')

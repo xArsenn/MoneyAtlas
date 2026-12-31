@@ -65,7 +65,7 @@ function cardPage(){
     <div class="row cardmoves">
       ${card.index?stepButton(card.index-1,'← '+t('上一步','Back'),'card-prev',''):'<span></span>'}
       <span>${t('信用额度','Credit limit')}　$2,000</span>
-      ${stepButton(end?0:card.index+1,(end?t('重新演练','Replay'):t('下一步','Next'))+' →','card-next','cta')}
+      ${stepButton(end?0:card.index+1,(end?t('回到第一步','First step'):t('下一步','Next'))+' →','card-next','cta')}
     </div>
     <details id="cardhistory"><summary>${t('逐步核对四项余额','Compare balances through this step')}</summary>
     <p>${t('本例可用额度 = 信用额度 − 已入账余额 − 待入账占用。账单金额已反映在相应交易中，不再另减。','In this model, available credit equals the limit less the current balance and pending holds. Do not subtract the statement again.')}</p>
