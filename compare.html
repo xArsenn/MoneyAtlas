@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoneyAtlas · 全球支付地图</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f1;color:#142f36;margin:auto;width:89%;max-width:1280px;font:15px Arial,"Microsoft YaHei",sans-serif}header,nav,section,footer,.row,.bar{display:flex;align-items:center;justify-content:space-between}header{height:82px;border-bottom:1px solid #bac2bb}strong{font:700 28px Georgia;letter-spacing:-1px}strong svg{vertical-align:middle;margin-right:9px}nav{gap:32px}button,a,select,input{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:none}button:hover,a:hover{color:#d74718}button{padding:10px 15px;border:1px solid #a7afa6;border-radius:30px}section{position:relative;min-height:490px;padding:44px 0}article{width:51%;z-index:1}small,aside{font:12px monospace;letter-spacing:2px;color:#ac421c}h1{font-size:clamp(46px,5.1vw,78px);letter-spacing:-.05em;line-height:1.18;margin:24px 0}em{color:#e65522;font-style:normal}p{line-height:1.85;color:#57676a;margin:15px 0 27px}#globe{width:50%;position:absolute;right:0;max-height:100%}.cta{display:inline-block;background:#14353a;color:white;border-radius:30px;padding:16px 25px}.cta:hover{background:#db5122;color:white}main{border-top:2px solid;padding:22px 0 55px}h2{margin:4px 0;font-size:26px}.bar{margin-bottom:20px}form{display:grid;grid-template-columns:1fr auto 1fr 1.15fr;align-items:center;gap:16px;background:#e9ece4;padding:20px;border-radius:12px}label{font-size:13px;color:#546569}select,input{background:#fffef9;display:block;padding:13px;width:100%;border-radius:6px;margin-top:7px;color:#132f36;font-weight:bold}input{cursor:text}form button{margin-top:22px;padding:8px 12px}.row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;padding:21px 8px;border-bottom:1px solid #ccd1c7;gap:8px}.row:first-child,footer{font-size:13px;color:#647370}.row>*:last-child{text-align:right}footer{padding:24px 0;border-top:1px solid #ccd1c7}dialog{border:none;border-radius:16px;background:#f8f7f1;max-width:min(460px,90%);padding:32px}dialog::backdrop{background:#09283388}
+@media(max-width:760px){nav{gap:8px}nav a{display:none}strong{font-size:23px}section{display:block;padding:36px 0 8px}article,#globe{width:100%;position:static}#globe{margin-top:8px}form{grid-template-columns:1fr auto 1fr;padding:12px;gap:5px}label:last-child{grid-column:1/4}select{padding:10px 3px;font-size:14px}.row{font-size:12px;padding:16px 0}h2{font-size:21px}small{letter-spacing:1px}}
+</style>
+<header><a href="./#/zh/home" aria-label="返回首页"><strong><svg width="34" height="34" viewBox="-18 -18 36 36" fill="none" stroke="#e65522" stroke-width="2" transform="rotate(32)"><circle r="16"/><ellipse rx="8" ry="16"/><ellipse rx="16" ry="7"/></svg>MoneyAtlas</strong></a><nav><a style="display:inline" href="compare-en.html">EN</a><a href="#compare">路线比较</a><button onclick="info.showModal()">计算说明 ↗</button></nav></header>
+<section><article><small>01 / GLOBAL PAYMENT ATLAS</small><h1>跨境汇款，<br>看清<em>每一笔成本。</em></h1><p>选好汇出和收款币种，输入同一笔预算。<br>把手续费和汇率差算在一起，比较到账金额与时间。</p><a class="cta" href="#compare">开始比较　 ↓</a></article>
+<svg id="globe" viewBox="0 0 580 460" aria-label="全球支付网络示意图"></svg></section>
+<main id="compare"><div class="bar"><h2>路线比较</h2><small>演示数据 · 非实时报价</small></div>
+<form onsubmit="return false"><label>汇出币种<select id="src"></select></label><button type="button" onclick="[src.value,dst.value]=[dst.value,src.value];render()" aria-label="交换币种">⇄</button><label>到账币种<select id="dst"></select></label><label id="budget">汇出预算<input id="amt" type="number" value="10000" min="1" max="100000000" step="any"></label></form>
+<p id="rate" role="status"></p><div id="results" aria-live="polite"></div></main>
+<footer>MoneyAtlas　© 2026 <a href="#">返回顶部 ↑</a></footer>
+<dialog id="info"><h2>计算说明</h2><p>到账金额 =（汇出预算 − 手续费）× 模拟参考汇率 ×（1 − 汇率加价率）。结果按到账金额从高到低排列。</p><p>标准、电汇、加急三种假设方案的手续费分别为预算的 0.5%、等值 15 美元、预算的 1%，汇率加价率分别为 0.4%、0.6%、0.2%。时间均为模拟值，未计中转行扣费。</p><button onclick="info.close()">知道了</button></dialog>
+<script>
+const [src,dst,amt,rate,results,globe]=['src','dst','amt','rate','results','globe'].map(id=>document.getElementById(id))
+let g='<g transform="translate(292 229)" fill="none" stroke="#23494a"><circle r="210" stroke-dasharray="1 5"/><circle r="187" fill="#e2e9dc"/><g transform="rotate(25)" stroke-width=".7">'
+for(let i=-18;i<=18;i++){
+let t=i*Math.PI/36
+g+='<ellipse rx="'+Math.abs(187*Math.sin(t))+'" ry="187" opacity=".39"/><ellipse cy="'+174*Math.sin(t)+'" rx="'+187*Math.cos(t)+'" ry="'+68*Math.cos(t)+'" opacity=".57"/>'
+}
+g+='</g><ellipse rx="264" ry="98" transform="rotate(-28)" stroke="#ed5622" stroke-width="2"/><ellipse rx="253" ry="114" transform="rotate(31)" stroke-dasharray="4 4"/>'
+for(let [x,y,n] of [[-171,-110,'LON'],[159,-147,'HKG'],[-199,156,'NYC'],[186,119,'SGP']])g+='<circle cx="'+x+'" cy="'+y+'" r="8" stroke="#f8f7f1" stroke-width="3" fill="#ed5622"/><text x="'+(x+12)+'" y="'+(y-8)+'" stroke="none" fill="#14353a" font-family="monospace">'+n+'</text>'
+globe.innerHTML=g+'</g>'
+let fx={USD:1,CNY:7.2,HKD:7.8,EUR:.93,GBP:.8,SGD:1.35,JPY:150}
+src.innerHTML=dst.innerHTML=Object.keys(fx).map(k=>'<option>'+k+'</option>').join('')
+dst.value='CNY'
+function render(){
+let a=src.value,b=dst.value,v=+amt.value,r=fx[b]/fx[a],fmt=x=>x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+results.innerHTML=''
+if(a===b||v<1||v>1e8||!isFinite(v)){rate.textContent=a===b?'请选择两种不同的货币。':'预算范围为 1 至 100,000,000。';return}
+rate.textContent='模拟参考汇率　1 '+a+' = '+r.toFixed(5)+' '+b
+results.innerHTML=[['方案','手续费 '+a,'预计时间','到账 '+b],...[['标准',v*.005,'1–2 天',.004],['电汇',15*fx[a],'2–4 天',.006],['加急',v*.01,'2 小时',.002]].map(([n,f,t,m])=>[n,fmt(f),t,(v-f)*r*(1-m)]).sort((x,y)=>y[3]-x[3]).map(([n,f,t,z],i)=>[n,f,t,z<=0?'预算不足':i?fmt(z):'<em>'+fmt(z)+'</em>'])].map(row=>'<div class="row">'+row.map(x=>'<span>'+x+'</span>').join('')+'</div>').join('')
+}
+document.oninput=render;render()
+</script></html>
