@@ -38,11 +38,11 @@ Apply an amount in Ledger lab or move the sliders in History. Download the curre
 
 ## Run the interactive edition
 
-Download the repository as a ZIP, extract it and open [index.html](index.html) in a browser. Keep the assets and scripts beside it. No installation, server or account is required. Select EN in the upper right.
+Download the repository as a ZIP, extract it and open [index.html](index.html) in a browser. Keep the full directory structure. No installation, server or account is required. Select EN in the upper right.
 
 Open the ledger at step 04. Compare the two entries, then visit the Fedwire entry and return to the walkthrough. What evidence would you still need before marking the invoice paid?
 
-[Release plan](ROADMAP.md) · [Test instructions](tests/README.md) · [Offline packaging and release checks](docs/release.md)
+[Project structure](docs/architecture.md) · [Transfer calculator](compare-en.html) · [Release plan](ROADMAP.md) · [Test instructions](tests/README.md) · [Offline packaging and release checks](docs/release.md)
 
 ## Mission
 

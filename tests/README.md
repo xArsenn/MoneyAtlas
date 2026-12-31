@@ -43,3 +43,13 @@ Round two · Run `node tests/systems.cjs` in addition to the smoke suite. Repeat
 Run `node tests/discover.cjs` with the smoke and systems suites. Repeat with OFFLINE=1 after packaging. Check 38 targets, Chinese and English aliases, mixed-language queries, filters, keyboard navigation, browser Back, saved font size and the empty state. When extending the index, update the group counts and navigation checks together.
 
 在原有测试之外运行 `node tests/discover.cjs`，打包后设置 OFFLINE=1 复测。覆盖 38 个入口、中英文别名、组合关键词、分类、键盘、浏览器返回、字号记忆与空结果。扩展目录时一并更新分类计数和跳转检查。
+
+## Node checks · 无浏览器测试
+
+```sh
+node tests/ledger.cjs
+node tests/clearing.cjs
+node tests/data.cjs
+node tests/compare.cjs
+node scripts/package.cjs
+```

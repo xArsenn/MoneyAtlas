@@ -2,7 +2,7 @@ const assert=require('node:assert/strict')
 const vm=require('node:vm')
 const fs=require('node:fs')
 const ctx={}
-vm.runInNewContext(fs.readFileSync(require.resolve('../ledger.js'),'utf8'),ctx)
+vm.runInNewContext(fs.readFileSync(require.resolve('../src/accounting/ledger.js'),'utf8'),ctx)
 for(const n of [-1,0,1.5,30001,Infinity,NaN])assert.throws(()=>ctx.buildBooks(1,n))
 for(const cross of [0,1]){
   for(let n=1;n<=30000;n++){

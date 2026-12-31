@@ -1,0 +1,49 @@
+
+*{box-sizing:border-box}
+body{background:#f8f7f1;color:#142f36;margin:auto;width:89%;max-width:1280px;font:15px Arial,"Microsoft YaHei",sans-serif}
+header,nav,section,footer,.row,.bar{display:flex;align-items:center;justify-content:space-between}
+header{height:82px;border-bottom:1px solid #bac2bb}
+strong{font:700 28px Georgia;letter-spacing:-1px}
+strong svg{vertical-align:middle;margin-right:9px}
+nav{gap:32px}
+button,a,select,input{font:inherit;color:inherit;cursor:pointer;text-decoration:none;background:none;border:none}
+button:hover,a:hover{color:#d74718}
+button{padding:10px 15px;border:1px solid #a7afa6;border-radius:30px}
+section{position:relative;min-height:490px;padding:44px 0}
+article{width:51%;z-index:1}
+small,aside{font:12px monospace;letter-spacing:2px;color:#ac421c}
+h1{font-size:clamp(46px,5.1vw,78px);letter-spacing:-.05em;line-height:1.18;margin:24px 0}
+em{color:#e65522;font-style:normal}
+p{line-height:1.85;color:#57676a;margin:15px 0 27px}
+#globe{width:50%;position:absolute;right:0;max-height:100%}
+.cta{display:inline-block;background:#14353a;color:white;border-radius:30px;padding:16px 25px}
+.cta:hover{background:#db5122;color:white}
+main{border-top:2px solid;padding:22px 0 55px}
+h2{margin:4px 0;font-size:26px}
+.bar{margin-bottom:20px}
+form{display:grid;grid-template-columns:1fr auto 1fr 1.15fr;align-items:center;gap:16px;background:#e9ece4;padding:20px;border-radius:12px}
+label{font-size:13px;color:#546569}
+select,input{background:#fffef9;display:block;padding:13px;width:100%;border-radius:6px;margin-top:7px;color:#132f36;font-weight:bold}
+input{cursor:text}
+form button{margin-top:22px;padding:8px 12px}
+.row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;padding:21px 8px;border-bottom:1px solid #ccd1c7;gap:8px}
+.row:first-child,footer{font-size:13px;color:#647370}
+.row>*:last-child{text-align:right}
+footer{padding:24px 0;border-top:1px solid #ccd1c7}
+dialog{border:none;border-radius:16px;background:#f8f7f1;max-width:min(460px,90%);padding:32px}
+dialog::backdrop{background:#09283388}
+
+@media(max-width:760px){nav{gap:8px}
+nav a{display:none}
+strong{font-size:23px}
+section{display:block;padding:36px 0 8px}
+article,#globe{width:100%;position:static}
+#globe{margin-top:8px}
+form{grid-template-columns:1fr auto 1fr;padding:12px;gap:5px}
+label:last-child{grid-column:1/4}
+select{padding:10px 3px;font-size:14px}
+.row{font-size:12px;padding:16px 0}
+h2{font-size:21px}
+small{letter-spacing:1px}
+}
+

@@ -2,7 +2,7 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const vm=require('node:vm'),fs=require('node:fs')
 const ctx={}
-vm.runInNewContext(fs.readFileSync(require.resolve('../systems.js'),'utf8'),ctx)
+vm.runInNewContext(fs.readFileSync(require.resolve('../src/systems/systems.js'),'utf8'),ctx)
 const run=(k,x)=>Array.from(ctx.simulate(k,x))
 assert.deepEqual(run(0,[10000,100]),[10000,0])
 assert.deepEqual(run(1,[6000,9000,1000]),[2000,7000,0])

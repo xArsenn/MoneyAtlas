@@ -3,7 +3,7 @@ const vm=require('node:vm')
 const assert=require('node:assert/strict')
 const ctx=vm.createContext({})
 for(const file of ['ledger','clearing','data'])
-  vm.runInContext(fs.readFileSync(require.resolve('../'+file+'.js'),'utf8'),ctx)
+  vm.runInContext(fs.readFileSync(require.resolve('../src/accounting/'+file+'.js'),'utf8'),ctx)
 function sample(kind,values){
   const key=kind==='ledger'?'lab':'clearing'
   vm.runInContext('Object.assign('+key+','+JSON.stringify(values)+')',ctx)

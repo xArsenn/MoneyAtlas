@@ -38,6 +38,8 @@
 
 ## 运行交互版
 
+[项目结构](docs/architecture.md) · [汇款成本比较](compare.html)
+
 从 GitHub 下载仓库 ZIP 并解压，保留完整目录，双击 [index.html](index.html)。无须安装软件、启动服务器或注册账户。右上角可以切换语言。
 
 试着在[汇款第 04 步](https://xarsenn.github.io/MoneyAtlas/#/zh/wire/4)展开账簿，比较两条记录，点开 Fedwire 词条再返回。此时，要确认供应商已收款，你还缺哪份凭证？
