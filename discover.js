@@ -171,7 +171,8 @@ function frontPage(){
  <div class="feature"><small>${t('图鉴选读','Case 01')}<em></em>${t('跨境支付','Cross-border payments')}</small>
  <h1>${t('一笔钱，如何从<br>深圳汇到纽约？','How does money<br>travel from China<br>to the US?')}</h1>
  <p>${t('跟随一笔 10 万美元的企业汇款，逐步查看付款指令、银行间结算和收款入账。','Trace a $100,000 wire from Shenzhen to New York, from the first instruction to the final account credit.')}</p>
- <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the payment')+'　→','go(1)','cta')}${btn(t('浏览支付路径','Browse routes')+' ↗','go(5)','browse')}</div></div>
+ <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the payment')+'　→','go(1)','cta')}${btn(t('浏览支付路径','Browse routes')+' ↗','go(5)','browse')}</div>
+ <a style="display:inline-block;margin-top:16px;color:inherit;text-underline-offset:4px" href="${en?'compare-en.html':'compare.html'}">${t('比较跨境汇款成本','Compare transfer costs')} →</a></div>
  <figure><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div>
  <figcaption>SHENZHEN <span></span> USD 100,000 <span></span> NEW YORK</figcaption></figure></section>
  <div class="folio">${highlights.map(([zh,eng,cn,title,action],i)=>btn(printMark(i)+'<span><small>'+t(zh,eng)+'</small><strong>'+t(cn,title)+' ↗</strong></span>',action,i===2?'archive-link':'')).join('')}</div>
