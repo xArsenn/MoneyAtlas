@@ -34,6 +34,8 @@ Each batch answers one reader question. Numbers indicate sequence, not published
 
 **18 · My reading / 我的阅读** — Save locations, mark items read and resume in either language on this browser. Simulation inputs are excluded.
 
+**19 · [Animations](https://xarsenn.github.io/MoneyAtlas/#/en/motion/1) · 动态演示** — Eight bilingual simulations with scrubbing, speed controls, reduced motion and scene bookmarks.
+
 ## Every batch
 
 - Both languages stand alone. Check participants, amount directions, conditions and sources.
