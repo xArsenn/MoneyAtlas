@@ -8,6 +8,7 @@ g+='<ellipse rx="'+Math.abs(187*Math.sin(t))+'" ry="187" opacity=".39"/><ellipse
 g+='</g><ellipse rx="264" ry="98" transform="rotate(-28)" stroke="#ed5622" stroke-width="2"/><ellipse rx="253" ry="114" transform="rotate(31)" stroke-dasharray="4 4"/>'
 for(let [x,y,n] of [[-171,-110,'LON'],[159,-147,'HKG'],[-199,156,'NYC'],[186,119,'SGP']])g+='<circle cx="'+x+'" cy="'+y+'" r="8" stroke="#f8f7f1" stroke-width="3" fill="#ed5622"/><text x="'+(x+12)+'" y="'+(y-8)+'" stroke="none" fill="#14353a" font-family="monospace">'+n+'</text>'
 globe.innerHTML=g+'</g>'
+let fxSource=''
 let fx={USD:1,CNY:7.2,HKD:7.8,EUR:.93,GBP:.8,SGD:1.35,JPY:150}
 src.innerHTML=dst.innerHTML=Object.keys(fx).map(k=>'<option>'+k+'</option>').join('')
 dst.value='CNY'
@@ -38,7 +39,7 @@ function render(){
     rate.textContent=english?'Enter 1 to 100,000,000.':'预算范围为 1 至 100,000,000。'
     return
   }
-  rate.textContent=(english?'Sample rate: ':'模拟参考汇率　')+'1 '+a+' = '+(fx[b]/fx[a]).toFixed(5)+' '+b
+  rate.textContent=(fxSource||(english?'Sample rate: ':'模拟参考汇率　'))+'1 '+a+' = '+(fx[b]/fx[a]).toFixed(5)+' '+b
   const header=[labels[0],labels[1]+' '+a,labels[2],labels[3]+' '+b]
   const rows=quotes(a,b,v).map(({name,fee,time,net},i)=>[
     name, fmt(fee), time, net<=0?labels[10]:i?fmt(net):'<em>'+fmt(net)+'</em>'

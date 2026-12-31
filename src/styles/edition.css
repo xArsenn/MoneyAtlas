@@ -105,3 +105,18 @@ body>header:has(+ main .lead),.calculator>header{border:0}
  body>header .seal{width:26px}
  body>header .logo{font-size:17px}
 }
+
+#orbit{display:grid;grid-template-columns:56% 44%;background:radial-gradient(ellipse at 28% 52%,#21575e,#092933 70%);color:#fff9ed;margin:22px 0;align-items:center;border-radius:8px}
+#orbit canvas{width:100%;touch-action:none;cursor:grab}
+#orbit canvas:active{cursor:grabbing}
+#orbit :focus-visible{outline:2px solid var(--gold)}
+.orbitside{padding:24px 8% 24px 0;min-width:0}
+#orbit small{display:block;color:#cedbd8;line-height:1.6;font-size:13px;margin:12px 0}
+#orbit small:first-child,#orbit h3{color:var(--gold);letter-spacing:.1em}
+#orbit label{display:block;font-size:14px;margin:10px 0}
+#orbit select{display:block;width:100%;padding:8px;background:#143d45;color:white;font:16px Arial;border:1px solid #759594}
+#orbit h3{margin:16px 0 6px;font-size:25px}
+#orbit p{color:white;font-size:16px;line-height:1.6;margin:8px 0 16px}
+#orbit button,.fxbar button{padding:8px 14px;background:var(--gold);color:var(--deep);border:0;border-radius:4px}
+.fxbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;font:14px/1.6 Arial,sans-serif}
+@media(max-width:760px){#orbit{grid-template-columns:100%}.orbitside{padding:0 20px 12px}}

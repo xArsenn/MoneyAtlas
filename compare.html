@@ -4,9 +4,9 @@
 <body class="calculator"><header><a href="./index.html#/zh/home" aria-label="返回首页"><strong><span class="seal"></span>MoneyAtlas</strong></a><nav><a style="display:inline" href="compare-en.html">EN</a><a href="#compare">路线比较</a><button onclick="info.showModal()">计算说明 ↗</button></nav></header>
 <section><article><small>汇款工具　 /　 成本模拟</small><h1>跨境汇款，<br>看清<em>每一笔成本。</em></h1><p>选好汇出和收款币种，输入同一笔预算。<br>把手续费和汇率差算在一起，比较到账金额与时间。</p><a class="cta" href="#compare">开始比较　 ↓</a></article>
 <svg id="globe" viewBox="0 0 580 460" aria-label="全球支付网络示意图"></svg></section>
-<main id="compare"><div class="bar"><h2>路线比较</h2><small>演示数据 · 非实时报价</small></div>
+<main id="compare"><div class="bar"><h2>路线比较</h2><small>费用与时效为模拟值</small></div>
 <form onsubmit="return false"><label>汇出币种<select id="src"></select></label><button type="button" onclick="[src.value,dst.value]=[dst.value,src.value];render()" aria-label="交换币种">⇄</button><label>到账币种<select id="dst"></select></label><label id="budget">汇出预算<input id="amt" type="number" value="10000" min="1" max="100000000" step="any"></label></form>
-<p id="rate" role="status"></p><div id="results" aria-live="polite"></div></main>
+<div class="fxbar"><button id="fetchFX">获取最新参考汇率</button><button id="resetFX">恢复模拟汇率</button><span role="status" id="fxState">模拟汇率</span></div><p id="rate" role="status"></p><div id="results" aria-live="polite"></div></main>
 <footer>MoneyAtlas　© 2026 <a href="#">返回顶部 ↑</a></footer>
-<dialog id="info"><h2>计算说明</h2><p>到账金额 =（汇出预算 − 手续费）× 模拟参考汇率 ×（1 − 汇率加价率）。结果按到账金额从高到低排列。</p><p>标准、电汇、加急三种假设方案的手续费分别为预算的 0.5%、等值 15 美元、预算的 1%，汇率加价率分别为 0.4%、0.6%、0.2%。时间均为模拟值，未计中转行扣费。</p><button onclick="info.close()">知道了</button></dialog>
-<script src="src/compare/calculator.js"></script></body></html>
+<dialog id="info"><h2>计算说明</h2><p>到账金额 =（汇出预算 − 手续费）× 所选参考汇率 ×（1 − 汇率加价率）。结果按到账金额从高到低排列。</p><p>标准、电汇、加急三种假设方案的手续费分别为预算的 0.5%、等值 15 美元、预算的 1%，汇率加价率分别为 0.4%、0.6%、0.2%。时间均为模拟值，未计中转行扣费。</p><button onclick="info.close()">知道了</button></dialog>
+<script src="src/compare/calculator.js"></script><script src="src/compare/rates.js"></script></body></html>

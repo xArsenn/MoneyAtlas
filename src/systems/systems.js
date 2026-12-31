@@ -113,7 +113,7 @@ function atlasMap(){
  const pin=i=>'<button class="pin" aria-label="'+railName(i)+'" style="left:'+((rails[i][4]+180)/3.6)+'%;top:'+((90-rails[i][5])/1.8)+'%" aria-pressed="'+(rail===i)+'" onclick="rail='+i+';draw()">'+(i+1)+'</button>'
  return '<p>'+t('选择编号或下方系统名，查看功能与机构资料。示意位置代表相关市场，不代表服务覆盖范围或机房所在地。','Choose a marker or name for details and sources. Approximate locations indicate markets, not coverage or data centres.')+'</p><div class="choices">'+
  (en?['All','Wholesale & interbank','Instant retail','Cross-border RMB']:['全部','大额与银行间','零售即时','跨境人民币']).map((name,i)=>switcher(name,'chooseFilter('+(i-1)+')',filter===i-1)).join('')+'</div>'+
- `<div class="world"><svg viewBox="0 0 720 360" aria-hidden="true">
+ `<section id="orbit"></section><div class="world"><svg viewBox="0 0 720 360" aria-hidden="true">
  <path d="M22 46L55 37 78 48 124 34 166 47 203 30 229 56 196 70 205 85 177 98 170 112 157 129 143 119 128 128 142 143 163 151 184 163 178 171 157 160 128 151 113 132 100 122 89 104 70 82 57 61 23 67Z
  M240 28L291 16 312 33 273 61 252 59Z M181 162L203 155 224 164 242 179 269 194 250 224 239 229 227 254 213 268 220 290 202 281 198 240 189 219 171 196 168 179Z
  M326 116L344 104 377 107 395 115 416 115 439 154 459 155 442 178 441 203 430 209 416 239 393 250 378 220 375 193 362 173 341 171 328 157 323 138Z
@@ -131,5 +131,6 @@ function renderStudy(){
  $('main').innerHTML='<article class="study"><small>MONEYATLAS　 /　 '+t('货币与金融体系','MONEY & FINANCIAL SYSTEMS')+'</small><div class="choices chapters">'+course.map((a,j)=>switcher(String(9+j).padStart(2,'0')+'　'+t(a[2],a[3]),'lesson('+j+')',j===i)).join('')+'</div><h2>'+t(...course[i])+'</h2>'+body+
  '<div class="notes">'+t('教学模拟 · 资料核验 2026-12-27','Illustrative models · Sources reviewed 2026-12-27')+'　'+links.map((a,j)=>j%2?'':linkOut(a,links[j+1])).join('　')+'</div>'+
  '<div class="nextstudy">'+btn('← '+t('首页','Home'),'go(0)')+btn(t(...course[(i+1)%7].slice(2))+' →','lesson('+((i+1)%7)+')')+'</div></article>'
+ if(i===6) mountGlobe()
  if(nums[i].length)refreshStudy()
 }
