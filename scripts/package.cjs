@@ -53,4 +53,4 @@ if(!html.includes(read('LICENSE').trim()) || !html.includes(Buffer.from(payload)
 }
 const out=path.join(root,'dist')
 fs.mkdirSync(out,{recursive:true})
-fs.writeFileSync(path.join(out,'MoneyAtlas-17.html'),html)
+fs.writeFileSync(path.join(out,'MoneyAtlas-18.html'),html)

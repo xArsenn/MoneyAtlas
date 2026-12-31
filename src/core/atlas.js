@@ -21,7 +21,7 @@ const action = active?.getAttribute('onclick')
 document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore'][page]
 let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore')]
 $('header').innerHTML=topbar()
-$('footer').innerHTML='<span>MoneyAtlas　/　17</span>'+t('货币与金融运行图鉴','An atlas of money and finance')+'<a href="https://github.com/xArsenn/MoneyAtlas" target="_blank" rel="noopener">GitHub ↗</a>'
+$('footer').innerHTML='<span>MoneyAtlas　/　18</span>'+t('货币与金融运行图鉴','An atlas of money and finance')+'<a href="https://github.com/xArsenn/MoneyAtlas" target="_blank" rel="noopener">GitHub ↗</a>'
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
     t('© 2026 xArsenn 与 MoneyAtlas 贡献者。代码采用 MIT。原创文章与词条采用 ','© 2026 xArsenn and MoneyAtlas contributors. Code uses MIT. Original articles and entries use ')+
     '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+

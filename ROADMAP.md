@@ -32,6 +32,8 @@ Each batch answers one reader question. Numbers indicate sequence, not published
 
 **[17 · Reading and discovery](https://xarsenn.github.io/MoneyAtlas/#/en/explore)** — Implemented. Browse five categories, search across languages, link to individual steps or map markers and return to the last selected result. Text enlargement is available offline.
 
+**18 · My reading / 我的阅读** — Save locations, mark items read and resume in either language on this browser. Simulation inputs are excluded.
+
 ## Every batch
 
 - Both languages stand alone. Check participants, amount directions, conditions and sources.

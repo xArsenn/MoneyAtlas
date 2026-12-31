@@ -126,6 +126,7 @@ function sectionPath(){
 }
 let resolving=false
 function syncAddress(push=false){
+ readingShelf()
  const hash=langPath(sectionPath())
  if(location.hash!==hash)history[push&&!resolving?'pushState':'replaceState'](null,'',hash)
 }
@@ -181,4 +182,46 @@ function frontPage(){
  <section><div class="shelf-title"><h2>${t('专题研读','Further reading')}</h2>${btn(t('全站目录','Full index')+' →','openIndex(false,0)')}</div>
  ${[1,2,3,4,5].map(i=>btn('<span>'+t(...course[i].slice(2))+'</span><b>↗</b>','lesson('+i+')','studyline')).join('')}
  ${btn(t('金融词条','Glossary')+'<b>↗</b>','openIndex(false,4)','studyline')}</section></div>`
+}
+
+// Reading state uses language-neutral paths. Never render stored strings.
+let readingState={}, volatileReading=false
+try { readingState=JSON.parse(localStorage.getItem('ma-reading-v1')||'{}')||{} }
+catch { volatileReading=true }
+function readingShelf(action){
+ const items=createIndex().filter(r=>r.target!=='ledger'&&r.target!=='systems/15')
+ for(const [section,count,zh,eng] of [['business',3,'企业付款渠道','Business channel'],['cards',3,'银行卡路径','Card path'],['ledger',2,'账簿实验','Ledger exercise']]){
+  for(let i=1;i<=count;i++) items.push({target:section+'/'+i,names:[zh+' '+i,eng+' '+i]})
+ }
+ const valid=k=>items.some(r=>r.target===k)
+ const clean=a=>new Set(Array.isArray(a)?a.filter(valid):[])
+ const saved=clean(readingState.saved), done=clean(readingState.done)
+ const key=sectionPath(), active=valid(key)
+ const last=active?key:valid(readingState.last)?readingState.last:null
+ if(active&&action){
+  const set=action==='save'?saved:done
+  if(set.has(key))set.delete(key)
+  else set.add(key)
+ }
+ readingState={last,saved:[...saved],done:[...done]}
+ try{localStorage.setItem('ma-reading-v1',JSON.stringify(readingState))}catch{volatileReading=true}
+ let box=document.getElementById('reading-shelf')
+ if(!box){
+  box=document.createElement('aside')
+  box.id='reading-shelf'
+  $('header').after(box)
+ }
+ const expanded=box.querySelector('details')?.open
+ const link=k=>'<a href="'+langPath(k)+'">'+choose(items.find(r=>r.target===k).names)+'</a>'
+ const control=(id,on,label)=>'<button type="button" id="read-'+id+'" aria-pressed="'+on+'" onclick="readingShelf(\''+id+'\')">'+label+'</button>'
+ const list=set=>[...set].reverse().map(k=>'<li>'+link(k)+'</li>').join('')
+ box.innerHTML='<div>'+(active?control('save',saved.has(key),saved.has(key)?t('★ 已收藏','★ Saved'):t('☆ 收藏','☆ Save'))+
+ control('done',done.has(key),done.has(key)?t('✓ 已读','✓ Read'):t('标为已读','Mark read')):last?t('继续阅读 · ','Resume · ')+link(last):'')+
+ '<details '+(expanded?'open':'')+'><summary>'+t('我的阅读','My reading')+' · '+done.size+' / '+items.length+'</summary><section>'+
+ '<progress max="'+items.length+'" value="'+done.size+'"></progress><h3>'+t('收藏','Saved')+' · '+saved.size+'</h3>'+
+ (saved.size?'<ul>'+list(saved)+'</ul>':t('在章节或步骤上方点 ☆ 收藏。','Select ☆ Save above a chapter or step.'))+
+ (done.size?'<h3>'+t('已读','Read')+'</h3><ul>'+list(done)+'</ul>':'')+
+ '<p>'+t('仅保存本浏览器的阅读位置，不保存模拟金额。','Positions stay in this browser. Simulation amounts are excluded.')+'</p></section></details></div>'+
+ (volatileReading?t('浏览器存储不可用，记录可能在刷新后丢失。','Storage unavailable. Reloading may clear progress.'):'')
+ if(action)document.getElementById('read-'+action)?.focus()
 }
