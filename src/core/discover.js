@@ -168,15 +168,15 @@ function frontPage(){
   ['04','账簿实验室','Ledger lab','同一笔货款，跨行会改变谁的账簿？','Whose books change when a payment crosses banks?','go(6)','case-link lab-link']
  ]
  return `<section class="lead">
- <div class="feature"><small>${t('图鉴选读','Case 01')}<em></em>${t('跨境支付','Cross-border payments')}</small>
- <h1>${t('一笔钱，如何从<br>深圳汇到纽约？','How does money<br>travel from China<br>to the US?')}</h1>
+ <div class="feature"><small>${t('案例 01','Case 01')}<em></em>${t('跨境支付','Cross-border payments')}</small>
+ <h1>${t('一笔钱，如何从<br><span>深圳汇到纽约？</span>','How does money<br>travel from China<br><span>to the US?</span>')}</h1>
  <p>${t('跟随一笔 10 万美元的企业汇款，逐步查看付款指令、银行间结算和收款入账。','Trace a $100,000 wire from Shenzhen to New York, from the first instruction to the final account credit.')}</p>
- <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the payment')+'　→','go(1)','cta')}${btn(t('浏览支付路径','Browse routes')+' ↗','go(5)','browse')}</div>
- <a style="display:inline-block;margin-top:16px;color:inherit;text-underline-offset:4px" href="${en?'compare-en.html':'compare.html'}">${t('比较跨境汇款成本','Compare transfer costs')} →</a></div>
- <figure><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div>
+ <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the payment')+'　→','go(1)','cta')}
+ <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
+  <figure><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div></div>
  <figcaption>SHENZHEN <span></span> USD 100,000 <span></span> NEW YORK</figcaption></figure></section>
  <div class="folio">${highlights.map(([zh,eng,cn,title,action],i)=>btn(printMark(i)+'<span><small>'+t(zh,eng)+'</small><strong>'+t(cn,title)+' ↗</strong></span>',action,i===2?'archive-link':'')).join('')}</div>
- <div class="shelves"><section><div class="shelf-title"><h2>${t('支付案例','Payment cases')}</h2>${btn(t('查看全部路径','All routes')+' →','go(5)')}</div>
+ <div class="shelves"><section><div class="shelf-title"><h2>${t('支付案例','Payment cases')}</h2>${btn(t('查看全部路径','All routes')+' →','go(5)','browse')}</div>
  ${cases.map(([id,cn,eng,title,name,fn,cls])=>btn('<i>'+id+'</i><span><small>'+t(cn,eng)+'</small><strong>'+t(title,name)+'</strong></span><b>→</b>',fn,cls)).join('')}</section>
  <section><div class="shelf-title"><h2>${t('专题研读','Further reading')}</h2>${btn(t('全站目录','Full index')+' →','openIndex(false,0)')}</div>
  ${[1,2,3,4,5].map(i=>btn('<span>'+t(...course[i].slice(2))+'</span><b>↗</b>','lesson('+i+')','studyline')).join('')}

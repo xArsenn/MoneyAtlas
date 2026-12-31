@@ -1,11 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoneyAtlas · Transfer costs</title>
 <link rel="stylesheet" href="src/styles/compare.css">
-<header><a href="./index.html#/en/home" aria-label="Back to atlas"><strong><svg width="34" height="34" viewBox="-18 -18 36 36" fill="none" stroke="#e65522" stroke-width="2" transform="rotate(32)"><circle r="16"/><ellipse rx="8" ry="16"/><ellipse rx="16" ry="7"/></svg>MoneyAtlas</strong></a><nav><a style="display:inline" href="compare.html">中文</a><a href="#compare">Compare</a><button onclick="info.showModal()">Method ↗</button></nav></header>
-<section><article><small>01 / GLOBAL PAYMENT ATLAS</small><h1>Send money.<br><em>See the cost.</em></h1><p>Compare fees, exchange rates and arrival times for the same budget.</p><a class="cta" href="#compare">Compare now　 ↓</a></article>
+<link rel="stylesheet" href="src/styles/edition.css">
+<body class="calculator"><header><a href="./index.html#/en/home" aria-label="Back to atlas"><strong><span class="seal"></span>MoneyAtlas</strong></a><nav><a style="display:inline" href="compare.html">中文</a><a href="#compare">Compare</a><button onclick="info.showModal()">Method ↗</button></nav></header>
+<section><article><small>TRANSFER TOOLS　 /　 SIMULATOR</small><h1>Send money.<br><em>See the cost.</em></h1><p>Compare fees, exchange rates and arrival times for the same budget.</p><a class="cta" href="#compare">Compare now　 ↓</a></article>
 <svg id="globe" viewBox="0 0 580 460" aria-label="Payment network illustration"></svg></section>
 <main id="compare"><div class="bar"><h2>Compare</h2><small>Sample data only</small></div>
 <form onsubmit="return false"><label>From<select id="src"></select></label><button type="button" onclick="[src.value,dst.value]=[dst.value,src.value];render()" aria-label="Swap currencies">⇄</button><label>To<select id="dst"></select></label><label id="budget">Total budget<input id="amt" type="number" value="10000" min="1" max="100000000" step="any"></label></form>
 <p id="rate" role="status"></p><div id="results" aria-live="polite"></div></main>
 <footer>MoneyAtlas　© 2026 <a href="#">Top ↑</a></footer>
 <dialog id="info"><h2>Method</h2><p>Amount received = (budget − fee) × sample reference rate × (1 − FX markup). Results are sorted by amount received.</p><p>Standard, Wire and Express charge 0.5%, the equivalent of USD 15 and 1% respectively. FX markups are 0.4%, 0.6% and 0.2%. Times are illustrative. Intermediary fees are excluded.</p><button onclick="info.close()">Close</button></dialog>
-<script src="src/compare/calculator.js"></script></html>
+<script src="src/compare/calculator.js"></script></body></html>
