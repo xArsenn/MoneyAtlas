@@ -41,3 +41,11 @@ body.explore #lookup{font-size:16px}
 #matches .match small{grid-column:1/-1}
 #matches .match strong{font-size:1.2rem}
 }
+
+@media(max-width:600px){
+ html:lang(zh) .readerindex .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ html:lang(zh) .readerindex .filters button{text-align:center;padding:8px 1px;font-size:clamp(12px,3.7vw,15px)}
+ .readerindex .filters{padding:16px 0 10px}
+ .readerindex .result-line{justify-content:space-between}
+ #found{margin:0}
+}
