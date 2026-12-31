@@ -7,6 +7,7 @@ The three root HTML files are stable entry points. No bundler or server is requi
 
 | Directory | 职责 | Responsibility |
 | --- | --- | --- |
+| src/field | 双语专题、市场目录和情境练习 | Bilingual guides, market directory and exercises |
 | src/core | 首页、搜索、路由、语言切换 | Home, search, hash navigation and language |
 | src/payments | 汇款、企业支付、银行卡和支付路径 | Payment walkthroughs and route catalogue |
 | src/accounting | 账簿、清算、导出 | Ledger, netting and exports |

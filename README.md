@@ -6,7 +6,15 @@
 
 An interactive atlas of how money moves through the global financial system, in English and Chinese.
 
-Press `/` or `Ctrl/⌘ + K` to search the bilingual index. Try “H2H”, “银企直连” or “Fedwire”. Filter by studies, routes, wire steps, glossary or infrastructure. Move with the arrow keys and press Enter to open a result. Use Aa to enlarge text. Queries stay in memory until reload.
+Press `/` or `Ctrl/⌘ + K` to search the bilingual index. Try “H2H”, “银企直连” or “Fedwire”. Filter by studies, routes, wire steps, glossary, infrastructure or guides. Move with the arrow keys and press Enter to open a result. Use Aa to enlarge text. Queries stay in memory until reload.
+
+Edition 26 brings nine chapters into one bilingual edition. Open the chapter strip on the home page or search the 105 entries. Each of the eight animations offers a balance view and a separate process walkthrough. Saved places work in both languages on this browser. Amounts are excluded.
+
+Use the [offline build instructions](docs/release.md) to package the atlas, including the transfer calculator, as a single HTML file. Sources and optional rate refreshes need a connection.
+
+Chapters 23–26 cover international accounts, four calculators, five treasury decisions and a 16-node network. Try reducing the morning inflow in the liquidity calculator. The projected closing balance can stay positive even when a noon payment needs funding.
+
+Chapters 18–22 include a monetary timeline, bank balance changes, a 50-market directory and eight business and personal payment cases. Search for “Bretton Woods”, “Nostro” or “ACH”.
 
 **[Payment routes](docs/routes.md) · 4 cases, 9 walkthroughs**
 

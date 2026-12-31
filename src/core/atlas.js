@@ -1,9 +1,8 @@
 let en=false,page=0,step=0,term=0,timer=null
 const $=s=>document.querySelector(s),t=(a,b)=>en?b:a,btn=(s,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+s
     +'</button>'
-function stop(){clearInterval(timer);timer=null}
+function stop(){haltFilm();scenePause();clearInterval(timer);timer=null}
 function go(p,n=0){
- haltFilm()
  stop()
  const push=p!==page||p===8
  fromIndex=resolving&&page===9&&p!==9&&p!==0
@@ -19,10 +18,10 @@ function draw(){
 const keepLedger = Boolean($('#history')?.open)
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
-document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','motion'][page]
-let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore'),t('动态演示','Animations')]
+document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','guide','motion','cinema'][page]
+let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore'),guideT(guideChapters[guideNo-18]),wordsFor(films[film][0]),guideT(scenes[sceneId].name)]
 $('header').innerHTML=topbar()
-$('footer').innerHTML='<span>MoneyAtlas　/　19</span>'+t('货币与金融运行图鉴','An atlas of money and finance')+'<a href="https://github.com/xArsenn/MoneyAtlas" target="_blank" rel="noopener">GitHub ↗</a>'
+$('footer').innerHTML='<span>MoneyAtlas　/　26</span>'+t('货币与金融运行图鉴','An atlas of money and finance')+'<a href="https://github.com/xArsenn/MoneyAtlas" target="_blank" rel="noopener">GitHub ↗</a>'
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
     t('© 2026 xArsenn 与 MoneyAtlas 贡献者。代码采用 MIT。原创文章与词条采用 ','© 2026 xArsenn and MoneyAtlas contributors. Code uses MIT. Original articles and entries use ')+
     '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+
@@ -36,8 +35,10 @@ let m=$('main')
 $('#return-reader')?.remove()
 if(fromIndex)m.insertAdjacentHTML('beforebegin','<div id="return-reader">'+btn('← '+t('返回搜索结果','Back to results'),'returnToIndex()')+'</div>')
 if(page===0)m.innerHTML=frontPage()
-if(page===10)filmPage()
 if(page===9)renderIndex()
+if(page===10)renderGuide()
+if(page===11)filmPage()
+if(page===12)renderCinema()
 if(page===5)renderCatalogue()
 if(page===6)renderLedger()
 if(page===7)renderHistory()
@@ -96,7 +97,7 @@ function restoreFocus(action){
   ;(target || $('main')).focus({preventScroll:true})
 }
 
-function filterTerms(q){let count=0;document.querySelectorAll('aside button').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(q.trim().toLowerCase());if(!b.hidden)count++});$('aside p').hidden=count>0}
+function filterTerms(q){let count=0;document.querySelectorAll('.library aside button').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(q.trim().toLowerCase());if(!b.hidden)count++});$('.library aside p').hidden=count>0}
 function termsFor(t){return [
 [t('银企直联','Host-to-host banking'),t('企业财务系统如何把付款交给银行？','How does a company send an order to its bank?'),t('企业财务系统通过约定的接口或文件通道，把付款指令交给开户行。银行按双方约定核对身份和权限，有的安排还要求在网银中复核。','A company sends an order from its treasury system to its bank through an agreed interface or file channel. The bank checks permissions and may require separate approval in online banking.'),t('接口返回“已受理”时，财务人员还要跟踪银行处理结果，再用流水核对实际扣款。此时尚不能凭受理回执判断纽约客户已收到钱。','An accepted order still needs a status check and reconciliation against the bank statement. Acceptance alone does not confirm that the New York recipient has been credited.'),0],
 [t('代理行','Correspondent bank'),t('为什么要请另一家银行帮忙？','Why involve another bank?'),t('假设深圳企业的开户行在美国一家银行存有美元。这家美国银行可以按指令从该账户扣款，并通过本地系统向纽约收款行付款。','Suppose the sending bank keeps dollars at a US bank. That correspondent can debit the account on instruction and pay the New York bank through a domestic system.'),t('同一个美元账户，从汇出行看是存放同业的资产，从代理行看则是应付给汇出行的负债。两家银行在各自账上记录同一笔关系。','The same dollar balance is an asset for the sending bank and a liability for the correspondent. Each bank records its side of one relationship.'),2],

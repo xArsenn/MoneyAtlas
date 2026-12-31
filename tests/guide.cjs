@@ -1,0 +1,146 @@
+// No dependency test. Use the same ordered scripts as the browser build.
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const read=path=>fs.readFileSync(require('node:path').join(__dirname,'..',path),'utf8')
+const html=read(process.env.OFFLINE?'dist/MoneyAtlas-26.html':'index.html').replace(/\?v=\d+(?=\x22)/g,'')
+const locations=new Map()
+function el(s){
+ if(!locations.has(s))locations.set(s,{innerHTML:'',textContent:'',querySelector:()=>null,focus(){},scrollIntoView(){},querySelectorAll:()=>[],remove(){},insertAdjacentHTML(){}})
+ return locations.get(s)
+}
+const ctx=vm.createContext({location:{hash:'#/zh/home'},document:{
+  documentElement:{classList:{toggle(){}}},body:{},querySelector:el,querySelectorAll:()=>[],getElementById:id=>el('#'+id),addEventListener(){},
+ },matchMedia:()=>({matches:false}),window:{addEventListener(){}},history:{replaceState(a,b,hash){ctx.location.hash=hash},pushState(a,b,hash){ctx.location.hash=hash}},
+ scrollTo(){},clearInterval(){},clearTimeout(){},console})
+const run=str=>vm.runInContext(str,ctx)
+for(const [,src] of html.matchAll(/<script defer src="([^"]+)"/g)){
+ run(src.startsWith('data:')?Buffer.from(src.split(',')[1],'base64').toString():read(src))
+}
+assert.match(el('main').innerHTML,/guide\/20\/1/)
+assert.equal(run('new Set(createIndex().map(row=>row.target)).size'),105)
+assert.equal(run('new Set(markets.map(row=>row[0])).size'),50)
+assert.equal(run("markets.filter(row=>row[4]==='SEPA').length"),41)
+for(const lang of ['zh','en']){
+ for(const path of run('createIndex().filter(row=>row.kind===6).map(r=>r.target)')){
+  ctx.location.hash='#/'+lang+'/'+path
+  run('readAddress()')
+  const body=el('main').innerHTML
+  assert.equal(run('sectionPath()'),path)
+  assert.ok(!body.includes('undefined')&&!body.includes('NaN'),path)
+  assert.ok(body.includes('g-title'))
+  if([21,22].includes(+path.split('/')[1]))for(const obs of [0,1]){
+    const answer=run('observed='+obs+';renderGuide();guideT(payGuides[guideNo-21][guideItem][3+observed][1])')
+    assert.ok(el('main').innerHTML.includes(answer))
+  }
+ }
+ for(const id of run('markets.map(m=>m[0])')){
+  run('displayMarket("'+id+'")')
+  assert.match(el('#g-market').innerHTML,/https:\/\//)
+  assert.ok(!el('#g-market').innerHTML.includes('undefined'))
+ }
+}
+for (const [q,result] of [['新加坡','SG'],['雇主x',null],['英格兰银行','GB'],['Lynx','CA'],['香港','HK'],['SEPA',41],['人民币','CN'],['US',1],['UK',1],['ACH','US']]){
+ ctx.q=q
+ const matches=run('directoryQuery=q;marketMatches().map(m=>m[0])')
+ if(typeof result==='number')assert.equal(matches.length,result)
+ else if(result)assert.ok(matches.includes(result),q)
+ else assert.equal(matches.length,0)
+}
+for(const [n,signs] of [[0,'−+'],[1,'−−−+++'],[2,'−−−−−+++']]){
+ for(const value of [1000,10000,100000]){
+  const book=run('bookSize='+value+';bankView('+n+')')
+  const deltas=[...book.matchAll(/<b>([−+])([\d,]+)<\/b>/g)]
+  assert.equal(deltas.map(x=>x[1]).join(''),signs)
+  assert.ok(deltas.every(x=>Number(x[2].replaceAll(',',''))===value))
+ }
+}
+for(const [q,count] of [['cips 人民币',2],['Ｈ２Ｈ',2],['银企直联',3],['金本位',1],['Lydia',1],['Nostro',1]]){
+ ctx.q=q
+ assert.equal(run('entries=createIndex();findText=q;ranked().length'),count,q)
+}
+console.log('51 guide targets, bilingual content, 50 markets, 9 ledger scenarios, filters and decision branches passed.')
+
+// Extended checks. The timers are deterministic and no browser storage is touched.
+const array=expression=>Array.from(run(expression))
+for(let i=0;i<4;i++)for(const n of [10000,100000,1000000]){
+ const a=array(`flowBalance(${i},0,${n})`),b=array(`flowBalance(${i},1,${n})`)
+ assert.equal(a[4],0);assert.equal(b[4],0)
+ assert.equal(a[0]+b[0],0);assert.equal(a[3]+b[3],0)
+}
+assert.deepEqual(array('labCompute(0,[100000,25])'),[75000,25000,75000])
+assert.deepEqual(array('labCompute(0,[900,100])'),[0,900,0])
+assert.ok(Math.abs(run('labCompute(1,[1.11,4,2,360])[0]')-1.131764705882353)<1e-12)
+assert.equal(run('labCompute(1,[1.25,3,3,90])[2]'),0)
+assert.ok(run('labCompute(1,[1.11,-1,3,180])[0]')<1.11)
+assert.deepEqual(array('labCompute(2,[10000,7.2,25,80])'),[72260,180,7.226])
+assert.deepEqual(array('labCompute(3,[6000,1000,9000,5000])'),[2000,-2000,3000])
+assert.deepEqual(array('labCompute(3,[6000,3000,9000,3000])'),[0,0,3000])
+for(const invalid of ['0,[1,-1]','1,[0,4,2,360]','1,[1,2,3,1.5]','2,[0,8,2,0]','3,[0,0,0,NaN]','3,[0,1,2]'])assert.equal(run('labCompute('+invalid+')'),null)
+for(let i=0;i<4;i++)for(const bound of ['min','max','initial']){
+ const v=array(`labCompute(${i},labCases[${i}].fields.map(f=>f.${bound}))`)
+ assert.ok(v.length===3&&v.every(Number.isFinite))
+}
+assert.equal(run('atlasEdges.length'),20)
+for(let a=0;a<16;a++)for(let b=0;b<16;b++){
+ const path=array(`relationPath(${a},${b})`)
+ assert.equal(path[0],a);assert.equal(path.at(-1),b)
+ assert.equal(path.length,new Set(path).size)
+ for(let k=1;k<path.length;k++)assert.ok(run(`neighbours(${path[k-1]}).includes(${path[k]})`))
+}
+const goto=p=>{ctx.location.hash='#/'+p;run('readAddress()')}
+let ticks=0,job=null
+ctx.setTimeout=(cb,ms)=>{job={cb,ms};return ++ticks}
+ctx.clearTimeout=id=>{if(id!==null)job=null}
+for(const lang of ['zh','en']){
+ for(let i=0;i<5;i++){
+  goto(lang+'/guide/25/'+(i+1))
+  for(const choice of [0,1,2]){
+   run('answerRisk('+choice+')')
+   assert.ok(el('main').innerHTML.includes(run('guideT(riskCases[guideItem].reason)')))
+  }
+  run('answerRisk(null)')
+  assert.equal(run('riskAnswers[guideItem]'),null)
+ }
+ for(const type of ['motion','walk']){
+  let count=0
+  for(let n=1;n<=8;n++){
+   const path=type+'/'+n
+   goto(lang+'/'+path)
+   assert.equal(run('sectionPath()'),path)
+   const base=type==='motion',max=run(base?'films[film].length-4':'sceneLength()')
+   for(let i=0;i<max;i++){
+    run((base?'seekFilm':'sceneSeek')+'('+i+')')
+    const contents=el(base?'.ma-caption':'#ma-project').innerHTML
+    assert.ok(contents.includes(run(base?'wordsFor(decodeShot(films[film][frameNo+4]).body)':'scenes[sceneId].steps[sceneStep][en?6:5]'))&&!/undefined|NaN/.test(contents),path+" "+i+" "+contents)
+    count++
+   }
+   run(base?'toggleFilm()':'sceneToggle()')
+   assert.ok(job)
+   run(base?'toggleFilm()':'sceneToggle()')
+   assert.equal(job,null)
+   run(base?'toggleFilm()':'sceneRate(2);sceneToggle()')
+   if(!base)assert.equal(job.ms,2400)
+   for(let i=1;i<max;i++)job.cb()
+   assert.equal(run(base?'frameNo':'sceneStep'),max-1)
+   assert.equal(run(base?'clock':'sceneTimer'),null)
+   run(base?'toggleFilm()':'sceneToggle()')
+   goto(lang+'/home')
+   assert.equal(job,null)
+  }
+  assert.equal(count,29)
+ }
+}
+const storage=new Map()
+ctx.localStorage={setItem:(key,value)=>storage.set(key,value)}
+run("readingState={saved:['bad-url'],done:[]}")
+goto('zh/guide/26/16')
+run("readingShelf('save');readingShelf('done')")
+goto('en/home')
+const shelf=el('#reading-shelf').innerHTML
+assert.ok(shelf.includes('#/en/guide/26/16')&&!shelf.includes('bad-url'))
+assert.deepEqual(JSON.parse(storage.get('ma-reading-v1')),{last:'guide/26/16',saved:['guide/26/16'],done:['guide/26/16']})
+for(const invalid of ['guide/26/17','guide/24/08','walk/99','motion/0','guide/18/-1']){
+ goto('zh/'+invalid)
+ assert.ok(run('createIndex().some(r=>r.target===sectionPath())'))
+}
+assert.deepEqual(array("groups.map((g,i)=>i===0?entries.length:entries.filter(r=>r.kind===i).length)"),[105,10,9,5,5,9,51,16])
+console.log('Flows, maths, 256 graph paths, 5 risk exercises, 58 animation steps per language and reading state passed.')

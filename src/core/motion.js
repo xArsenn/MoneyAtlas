@@ -42,7 +42,7 @@ const bilingual=s=>s.split('|')
 const wordsFor=s=>bilingual(s)[+en]
 function decodeShot(s){
  const [a,b,c,edge,...copy]=s.split(' ')
- const [title,...body]=copy.join(' ').split(' ')
+
  // Separate the English title from the following Chinese caption.
  const parts=copy.join(' ').match(/^(.+?\|.*?) ([\u3400-\u9fff].*)$/)
  return {values:[+a,+b,+c],edge,title:parts[1],body:parts[2]}
@@ -50,14 +50,14 @@ function decodeShot(s){
 function haltFilm(){clearTimeout(clock);clock=null}
 function filmPage(){
  const f=films[film]
- $('main').innerHTML=`<article id="cinema"><div class="ma-menu"><strong>◉　MONEYATLAS　 /　19</strong><select aria-label="${t('切换场景','Scene')}" onchange="location.hash=langPath('motion/'+this.value)">${films.map((v,i)=>'<option value="'+(i+1)+'" '+(i===film?'selected':'')+'>'+String(i+1).padStart(2,'0')+'　'+wordsFor(v[0])+'</option>').join('')}</select></div>
- <h1>${wordsFor(f[0])}</h1>
+ $('main').innerHTML=`<article id="cinema"><div class="ma-menu"><strong>◉　MONEYATLAS　 /　26</strong><select aria-label="${t('切换场景','Scene')}" onchange="location.hash=langPath('motion/'+this.value)">${films.map((v,i)=>'<option value="'+(i+1)+'" '+(i===film?'selected':'')+'>'+String(i+1).padStart(2,'0')+'　'+wordsFor(v[0])+'</option>').join('')}</select></div>
+ <h1>${wordsFor(f[0])}</h1>${filmModes(film,false)}
  <div class="ma-board"><svg viewBox="0 0 600 86" aria-hidden="true"><path d="M100 66 Q300 -35 500 66 M100 66 H500" stroke="#91b5a4" opacity=".45" fill="none"/><g id="ma-track"></g></svg>
  <div class="ma-cells">${f.slice(1,4).map(v=>'<div><span>'+wordsFor(v)+'</span><strong></strong><i></i><small></small></div>').join('')}</div></div>
  <div class="ma-caption" aria-live="polite"></div>
  <input aria-label="${t('步骤','Step')}" type="range" min="0" max="${f.length-5}" oninput="seekFilm(+this.value)">
  <div class="ma-controls"><button onclick="seekFilm(0)">↺ ${t('重置','Reset')}</button><button id="ma-prev" onclick="seekFilm(frameNo-1)">← ${t('上一步','Back')}</button><button id="ma-play" onclick="toggleFilm()"></button><button id="ma-next" onclick="seekFilm(frameNo+1)">${t('下一步','Next')} →</button><select aria-label="${t('速度','Speed')}" onchange="rate=+this.value;if(clock)runFilm()">${[0.5,1,1.5,2].map(n=>'<option '+(rate===n?'selected':'')+' value="'+n+'">'+n+'×</option>').join('')}</select></div>
- <p>${t('教学示例 · 金色轨迹表示记账或状态变化，数字下方显示相对上一步的变化。','Illustration · Gold traces show accounting or status changes. Deltas compare with the previous step.')} <a href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy">${t('延伸阅读 · 英格兰银行货币创造','Further reading · Bank of England on money creation')} ↗</a></p></article>`
+ <p>${t('教学示例 · 金色轨迹表示记账或状态变化，数字下方显示相对上一步的变化。','Illustration · Gold traces show accounting or status changes. Deltas compare with the previous step.')}</p><div class="g-more">${evidence(...scenes[film].refs)}${maNext(scenes[film].path,'打开关联案例','Open related case')}</div></article>`
  paintFilm()
 }
 function paintFilm(){
@@ -88,7 +88,7 @@ function runFilm(){
  haltFilm()
  clock=setTimeout(()=>{
   haltFilm()
-  if(page!==10)return
+  if(page!==11)return
   frameNo++
   if(frameNo<films[film].length-5)runFilm()
   paintFilm()

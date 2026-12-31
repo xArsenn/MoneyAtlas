@@ -1,6 +1,6 @@
 // Titles, aliases and navigation targets are local. No search requests leave the browser.
-const sections=['home','wire','library','business','cards','routes','ledger','history','systems','explore','motion']
-const groups=[['全部','All'],['专题','Studies'],['支付路径','Routes'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure']]
+const sections=['home','wire','library','business','cards','routes','ledger','history','systems','explore','guide','motion','walk']
+const groups=[['全部','All'],['专题','Studies'],['支付路径','Routes'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['动态演示','Animations']]
 let lastHit=null
 let findText='',group=0,entries=[],readingLarge=false,fromIndex=false
 const paired=(a,b)=>[a,b]
@@ -27,8 +27,8 @@ function createIndex(){
  })
  wireFor(paired).forEach(([title,note],i)=>add(3,'wire/'+(i+1),title,note,'深圳 纽约 汇款 Shenzhen New York wire USD'))
  termsFor(paired).forEach(([title,note,body,more],i)=>add(4,'library/'+(i+1),title,note,body,more,i===0?'H2H ERP':''))
+ guideSearch(add)
  rails.forEach(([name,ccy,zh,eng,x,y,type,cn,desc],i)=>add(5,'systems/15/'+(i+1),[name+' · '+zh,name+' · '+eng],[cn,desc],ccy,'地图 map',type===0?'大额 银行间 wholesale interbank':'',i===5?'人民币跨境 CIPS RMB China':''))
- films.forEach((v,i)=>add(1,'motion/'+(i+1),bilingual(v[0]),['动态演示 · 逐步查看变化','Animation · Follow each change'],v.slice(1,4),'动画 animation'))
  return records
 }
 function ranked(){
@@ -56,7 +56,7 @@ function renderIndex(){
  $('main').innerHTML=`<section class="readerindex"><small>MONEYATLAS　 /　 ${t('分类索引','INDEX')}</small>
  <h1>${t('全站目录','Explore the atlas')}</h1>
  <form role="search" onsubmit="event.preventDefault();document.querySelector('.match')?.click()">
- ${magnifier()}<input id="lookup" type="search" autocomplete="off" aria-label="${t('全站搜索','Search the atlas')}" placeholder="${t('试试银企直联、Fedwire、现金池','Try H2H, Fedwire or cash pooling')}" oninput="findText=this.value;drawResults()">
+ ${magnifier()}<input id="lookup" type="search" autocomplete="off" aria-label="${t('全站搜索','Search the atlas')}" placeholder="${t('试试利率平价、支付欺诈、SEPA','Try CIP, Fedwire or SEPA')}" oninput="findText=this.value;drawResults()">
  <button type="button" onclick="clearIndex()">${t('重置','Reset')}</button></form>
  <div class="filters">${groups.map((names,i)=>`<button id="filter${i}" aria-pressed="${i===group}" onclick="setGroup(${i})">${choose(names)}</button>`).join('')}<span role="status" id="found"></span></div><div id="matches"></div></section>`
  $('#lookup').value=findText
@@ -117,7 +117,9 @@ document.addEventListener('keydown',e=>{
  if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openIndex(true)}
 })
 function sectionPath(){
- if(page===10)return 'motion/'+(film+1)
+ if(page===11)return 'motion/'+(film+1)
+ if(page===12)return 'walk/'+(sceneId+1)
+ if(page===10)return 'guide/'+guideNo+'/'+(guideItem+1)
  if(page===1)return 'wire/'+(step+1)
  if(page===2)return 'library/'+(term+1)
  if(page===8)return 'systems/'+(chapter+9)+(chapter===6?'/'+(rail+1):'')
@@ -135,10 +137,12 @@ function syncAddress(push=false){
 function readAddress(){
  const [,lang,section,id,point]=location.hash.split('/')
  const p=sections.indexOf(section)
- if(p===10){film=/^[1-8]$/.test(id)?Number(id)-1:0;frameNo=0}
  resolving=true
  en=lang==='en'
  chapter=/^(9|1[0-5])$/.test(id)?Number(id)-9:0
+ if(p===11){film=/^[1-8]$/.test(id)?Number(id)-1:0;frameNo=0}
+ if(p===12){sceneId=/^[1-8]$/.test(id)?Number(id)-1:2;sceneStep=0}
+ if(p===10)guideRead(id,point)
  if(p===8&&chapter===6){filter=-1;rail=/^[1-9]$/.test(point)?Number(point)-1:0}
  if(p===3&&/^[123]$/.test(id))Object.assign(batch,{channel:+id-1,stage:0,result:0,warning:false})
  if(p===4&&/^[123]$/.test(id))Object.assign(card,{path:+id-1,index:0})
@@ -176,9 +180,11 @@ function frontPage(){
  <h1>${t('一笔钱，如何从<br><span>深圳汇到纽约？</span>','How does money<br>travel from China<br><span>to the US?</span>')}</h1>
  <p>${t('跟随一笔 10 万美元的企业汇款，逐步查看付款指令、银行间结算和收款入账。','Trace a $100,000 wire from Shenzhen to New York, from the first instruction to the final account credit.')}</p>
  <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the payment')+'　→','go(1)','cta')}
- <a class="cost-link" href="${langPath('motion/1')}">▶ ${t('动态演示 · 8 个场景','Animations · 8 scenes')}</a> <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
+ <a class="cost-link ma-watch" href="${langPath('motion/3')}">▶ ${t('动态演示 · 8 个场景','Animations · 8 scenes')}</a>
+ <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
   <figure><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div></div>
  <figcaption>SHENZHEN <span></span> USD 100,000 <span></span> NEW YORK</figcaption></figure></section>
+ ${guideStrip()}
  <div class="folio">${highlights.map(([zh,eng,cn,title,action],i)=>btn(printMark(i)+'<span><small>'+t(zh,eng)+'</small><strong>'+t(cn,title)+' ↗</strong></span>',action,i===2?'archive-link':'')).join('')}</div>
  <div class="shelves"><section><div class="shelf-title"><h2>${t('支付案例','Payment cases')}</h2>${btn(t('查看全部路径','All routes')+' →','go(5)','browse')}</div>
  ${cases.map(([id,cn,eng,title,name,fn,cls])=>btn('<i>'+id+'</i><span><small>'+t(cn,eng)+'</small><strong>'+t(title,name)+'</strong></span><b>→</b>',fn,cls)).join('')}</section>
@@ -192,7 +198,8 @@ let readingState={}, volatileReading=false
 try { readingState=JSON.parse(localStorage.getItem('ma-reading-v1')||'{}')||{} }
 catch { volatileReading=true }
 function readingShelf(action){
- const items=createIndex().filter(r=>r.target!=='ledger'&&r.target!=='systems/15')
+ if(!entries.length)entries=createIndex()
+ const items=entries.filter(r=>r.target!=='ledger'&&r.target!=='systems/15')
  for(const [section,count,zh,eng] of [['business',3,'企业付款渠道','Business channel'],['cards',3,'银行卡路径','Card path'],['ledger',2,'账簿实验','Ledger exercise']]){
   for(let i=1;i<=count;i++) items.push({target:section+'/'+i,names:[zh+' '+i,eng+' '+i]})
  }

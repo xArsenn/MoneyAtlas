@@ -32,6 +32,20 @@ Each batch answers one reader question. Numbers indicate sequence, not published
 
 **[17 · Reading and discovery](https://xarsenn.github.io/MoneyAtlas/#/en/explore)** — Implemented. Browse five categories, search across languages, link to individual steps or map markers and return to the last selected result. Text enlargement is available offline.
 
+| Chapter | What to check |
+| --- | --- |
+| 18 · History of money | Compare the 1944 framework and the suspension of dollar convertibility in 1971. |
+| 19 · Global banking | Track the same USD transfer across three banking arrangements. |
+| 20 · Payment directory | Search 41 SEPA markets and nine more markets. Compare Swift, CIPS, SEPA and ACH. |
+| 21 · Business payments | Investigate a missing supplier receipt, payroll, a wire and a euro invoice. |
+| 22 · Personal payments | Change a fee or a statement status and review the next check. |
+| 23 · Global flows | Switch the reporting economy and reconcile the two sides of each example. |
+| 24 · Financial maths | Calculate deposit balances, covered parity, all-in FX cost and a noon shortfall. |
+| 25 · Financial risk | Compare decisions in five situations, including changed supplier bank details. |
+| 26 · Financial network | Explore 16 nodes, 20 links and the shortest conceptual chain between any two nodes. |
+
+The earlier reading and animation editions remain available across these chapters. The edition numbers below describe feature releases.
+
 **18 · My reading / 我的阅读** — Save locations, mark items read and resume in either language on this browser. Simulation inputs are excluded.
 
 **19 · [Animations](https://xarsenn.github.io/MoneyAtlas/#/en/motion/1) · 动态演示** — Eight bilingual simulations with scrubbing, speed controls, reduced motion and scene bookmarks.

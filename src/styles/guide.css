@@ -1,0 +1,99 @@
+/* Chapter links and the field guide use the same type and palette as the cover. */
+.g-strip,.g-time,.g-picks,.g-more,.g-refs,.g-source,.g-search,.g-entry>div,.g-choice button{display:flex;align-items:center}
+.g-strip{border-block:1px solid #9caea6;display:grid;grid-template-columns:repeat(5,1fr);background:#efeee3}
+.g-strip a,.g-time a,.g-picks a,.g-picks button,.g-wrap a{text-decoration:none}
+.g-strip a{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 6px;color:var(--deep);font-size:clamp(15px,1.25vw,20px)}
+.g-strip a+a{border-left:1px solid var(--line)}
+.g-strip i,.g-list i{font:italic 16px Georgia;color:var(--r)}
+.g-wrap{max-width:1240px;margin:auto;padding:18px 0 45px;overflow-wrap:anywhere}
+.g-wrap .g-strip{background:transparent}
+.g-strip a.chosen,.g-strip a:hover,.g-picks .chosen,.g-picks :is(a,button):hover,.g-time .chosen,.g-time a:hover,.g-choice button[aria-pressed=true]{background:var(--deep);color:#fffcf4}
+.g-strip :is(.chosen,:hover) i,.g-time :is(.chosen,:hover) small,.g-choice button[aria-pressed=true] b{color:var(--gold)}
+.g-title{padding:clamp(24px,3vw,42px) 0 23px}
+.g-wrap .g-title h1,html:lang(zh) .g-wrap .g-title h1{font-size:clamp(33px,4vw,58px);font-weight:500;line-height:1.25;letter-spacing:-.025em;margin:6px 0 9px}
+.g-title span,.g-wrap p,.g-prompt,.g-caption,.g-source,.g-choice,.g-search,.g-list,.g-books,.g-refs{font:16px/1.8 Arial,"Microsoft YaHei",sans-serif}
+.g-title span,.g-wrap .g-caption,.g-source{color:#526562}
+.g-wrap h2,.g-wrap h3{font-size:clamp(24px,2.25vw,36px);line-height:1.38;font-weight:500;margin:8px 0 15px;letter-spacing:-.012em}
+.g-wrap p{margin:8px 0 17px}
+.g-picks,.g-time{border-block:1px solid #acbbb2;flex-wrap:wrap;align-items:stretch}
+.g-picks a,.g-picks button,.g-time a{flex:1;padding:12px 9px;color:var(--deep);text-align:center;line-height:1.38}
+.g-time a{font-size:16px;display:flex;flex-direction:column;gap:5px;justify-content:flex-start}
+.g-time small{font-size:12px;letter-spacing:.06em}
+.g-picks>*+*,.g-time a+a{border-left:1px solid var(--line)}
+.g-period,.g-bank,.g-case,.g-catalogue,.g-layers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,68px);margin:28px 0;align-items:start}
+.g-period{grid-template-columns:32% 1fr;align-items:center}
+.g-coin,.g-books,#g-market{background:radial-gradient(ellipse at 25% 25%,#1d4a4d,var(--deep));color:var(--gold)}
+.g-coin{display:grid;place-items:center;padding:24px 0;background-size:cover}
+.g-coin svg{width:78%;height:auto;max-width:250px}
+.g-prompt{padding:13px 18px;border-left:3px solid #b47243;background:#ecece1}
+.g-source,.g-more,.g-refs{gap:10px 20px;flex-wrap:wrap}
+.g-wrap .g-caption,.g-source{font-size:14px;line-height:1.65}
+.g-wrap .g-caption,.g-source{margin:16px 0 0}
+.g-more{border-top:1px solid var(--line);justify-content:space-between;padding:18px 0;gap:16px}
+.g-more .g-source{margin:0}
+.g-wrap :is(.g-more,.g-source,.g-refs) a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b89478}
+.g-wrap a:focus-visible,.g-wrap button:focus-visible,.g-wrap select:focus-visible{outline:3px solid #c17d41;outline-offset:-3px}
+.g-books,#g-market,.g-choice,.g-layers section{padding:clamp(19px,2.2vw,36px)}
+.g-books,.g-choice{align-self:stretch}
+.g-books small,#g-market small,#g-market a{color:var(--gold)}
+.g-entry{border-top:1px solid #6b8d87;padding:12px 0 0;margin:14px 0 0;color:white}
+.g-entry strong{color:var(--gold);font-size:18px}
+.g-entry>div,.g-choice button{justify-content:space-between;gap:12px}
+.g-entry b{font:16px monospace}
+.g-catalogue{margin:6px 0 0;gap:2vw;align-items:stretch}
+.g-catalogue label{display:flex;justify-content:space-between;gap:10px}
+#g-total{font:15px/1.5 monospace;color:var(--r);flex:none}
+.g-search{border:1px solid #788e87;padding:9px 13px;gap:10px;margin-top:9px}
+.g-search:focus-within{outline:2px solid #59887e}
+.g-search input{min-width:0;width:100%;outline:0}
+.g-search button{color:var(--r);flex-shrink:0}
+.g-list{height:267px;overflow:auto;overscroll-behavior:contain}
+.g-list button{display:grid;align-items:center;grid-template-columns:32px 1fr auto;width:100%;border-bottom:1px solid var(--line);padding:8px;gap:6px}
+.g-list b{font:12px/1.5 monospace}
+.g-list button[aria-pressed=true],.g-list button:hover,.g-choice button:hover{background:#dee7df;color:var(--deep)}
+#g-market:empty{background:#e8ebe3}
+#g-market:empty::before{content:'—';font-size:32px;color:var(--ink)}
+#g-market{color:white}
+#g-market .g-source{color:#c4d4cd}
+.g-record+.g-record{margin-top:16px;padding-top:16px;border-top:1px solid #79908a}
+.g-record strong{font-size:21px}
+.g-refs{margin-top:12px;font-size:15px}
+.g-wrap .g-sub{border-top:1px solid #98a8a1;padding-top:28px;margin-top:29px}
+.g-layers{gap:2vw;align-items:stretch}
+.g-layers section,.g-choice{border:1px solid #a9b8ad;background:#f4f2e8}
+.g-layers select{width:100%;font:25px Georgia;border:none;border-bottom:1px solid #8d9e93;color:var(--deep);background:transparent;padding:5px 0 14px;margin-bottom:14px}
+.g-layers strong,.g-layers small{display:block;margin-bottom:8px}
+.g-layers strong{font-size:20px}
+.g-choice button{width:100%;border:1px solid #94a9a3;margin:12px 0;padding:11px 15px}
+.g-choice b{color:var(--r)}
+#g-answer{padding:10px 0 0}
+@media(max-width:920px){
+ .g-strip a{flex-direction:column;gap:4px;text-align:center;font-size:15px;padding:10px 5px}
+ .g-time{display:grid;grid-template-columns:repeat(4,1fr)}
+ .g-time a{font-size:14px}
+ .g-time a:nth-child(n+5){border-top:1px solid var(--line)}
+}
+@media(max-width:720px){
+ .g-wrap{padding-top:6px}
+ .g-strip{grid-template-columns:repeat(6,1fr)}
+ .g-strip a{grid-column:span 2;font-size:14px;gap:3px;line-height:1.45}
+ .g-strip a:nth-child(n+4){grid-column:span 3;flex-direction:row;border-top:1px solid var(--line);gap:8px}
+ .g-strip a:nth-child(4){border-left:0}
+ .g-strip i{font-size:13px}
+ .g-bank,.g-case,.g-catalogue,.g-layers,.g-period{grid-template-columns:100%;margin:18px 0;gap:18px}
+ .g-coin{padding:8px;background:var(--deep)}
+ .g-coin svg{width:104px}
+ .g-time a{font-size:13px;padding:9px 3px}
+ .g-time small{font-size:11px}
+ .g-picks a,.g-picks button{padding:11px 3px;font-size:14px}
+ .g-more{font-size:15px}
+ .g-list{height:181px}
+ .g-record p{margin-bottom:8px}
+ .g-catalogue label{font-size:15px}
+ .g-search input{font-size:16px}
+ .g-title{padding-top:20px}
+}
+.g-list{position:relative}
+.g-refs button{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.g-choice button[aria-pressed=true]:hover{background:var(--deep);color:#fffcf4}
+.g-wrap .g-sub{scroll-margin-top:24px}

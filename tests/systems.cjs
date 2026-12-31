@@ -18,7 +18,7 @@ async function test(){
   p.setDefaultTimeout(3500)
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
-  const base=require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE?'../dist/MoneyAtlas-17.html':'../index.html')).href
+  const base=require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE?'../dist/MoneyAtlas-26.html':'../index.html')).href
   if(process.env.OFFLINE)await p.context().setOffline(true)
   await p.goto(base+'#/en/systems/15')
   await p.waitForSelector('.world')

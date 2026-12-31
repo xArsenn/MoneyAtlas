@@ -27,7 +27,9 @@ Batch 04 tests each card snapshot for three amounts and three paths, replay, lay
 Batch 05 verifies four combined filters, zero results, reset, cross-language search, source links, retained filters and seven destinations. 第五批检查四项组合筛选、空结果、重置、跨语言检索、来源链接、筛选保留及七个演示入口。
 
 
-Batch 06 · Run `node tests/ledger.cjs` to check both paths for every whole dollar from 1 to 30,000 and six invalid inputs. Browser checks include 04A and 04B. 第六批覆盖两条路径的全部整数金额及六个无效输入，浏览器测试含 04A 与 04B。
+Batch 06 · Run `node tests/guide.cjs
+node tests/motion.cjs
+node tests/ledger.cjs` to check both paths for every whole dollar from 1 to 30,000 and six invalid inputs. Browser checks include 04A and 04B. 第六批覆盖两条路径的全部整数金额及六个无效输入，浏览器测试含 04A 与 04B。
 
 Batch 07 · Run `node tests/clearing.cjs` to verify all 151³ input combinations. Browser checks include the ticket, equal cycle, zero gross, language switching and ledger navigation. 第七批核对全部 3,442,951 种组合，浏览器检查核票、等额循环、零交易、语言切换和账簿跳转。
 
@@ -40,16 +42,24 @@ Round two · Run `node tests/systems.cjs` in addition to the smoke suite. Repeat
 
 ## Batch 17 · 阅读与检索
 
-Run `node tests/discover.cjs` with the smoke and systems suites. Repeat with OFFLINE=1 after packaging. Check 38 targets, Chinese and English aliases, mixed-language queries, filters, keyboard navigation, browser Back, saved font size and the empty state. When extending the index, update the group counts and navigation checks together.
+Run `node tests/discover.cjs` with the smoke and systems suites. Repeat with OFFLINE=1 after packaging. Check 105 targets, Chinese and English aliases, mixed-language queries, filters, keyboard navigation, browser Back, saved font size and the empty state. When extending the index, update the group counts and navigation checks together.
 
-在原有测试之外运行 `node tests/discover.cjs`，打包后设置 OFFLINE=1 复测。覆盖 38 个入口、中英文别名、组合关键词、分类、键盘、浏览器返回、字号记忆与空结果。扩展目录时一并更新分类计数和跳转检查。
+在原有测试之外运行 `node tests/discover.cjs`，打包后设置 OFFLINE=1 复测。覆盖 105 个入口、中英文别名、组合关键词、分类、键盘、浏览器返回、字号记忆与空结果。扩展目录时一并更新分类计数和跳转检查。
 
 ## Node checks · 无浏览器测试
 
 ```sh
+node tests/guide.cjs
+node tests/motion.cjs
 node tests/ledger.cjs
 node tests/clearing.cjs
 node tests/data.cjs
 node tests/compare.cjs
 node scripts/package.cjs
 ```
+
+## Edition 26 · 集成检查
+
+Run `node scripts/package.cjs` and `OFFLINE=1 node tests/guide.cjs`. The Node suite uses simulated DOM elements and a clock. It checks links, calculations, state and both animation modes. Browser tests are separate.
+
+执行离线打包后运行 `OFFLINE=1 node tests/guide.cjs`。该测试使用模拟页面元素和时钟，验证双语内容、计算、收藏和两种动画播放逻辑。另行在桌面和移动浏览器检查布局、表单、拖动进度和键盘导航。

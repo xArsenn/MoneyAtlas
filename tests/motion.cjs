@@ -3,7 +3,7 @@ const elements={},mock=s=>elements[s]??={style:{},querySelector:mock,addEventLis
 const document={querySelector:mock,querySelectorAll:()=>[1,2,3].map(mock),addEventListener(){},documentElement:mock('html'),body:mock('body'),getElementById:mock},window=mock('win'),matchMedia=()=>({matches:false}),scrollTo=()=>{},location={hash:'#/zh/motion/1'},history={replaceState(){},pushState(){}}
 const fs=require('node:fs'), root=require('node:path').resolve(__dirname,'..')
 const read=p=>fs.readFileSync(root+'/'+p,'utf8')
-const source=Array.from(read('index.html').replaceAll('?v=1902','').matchAll(/src="(src.*?js)"/g),m=>read(m[1])).join('\n')
+const source=Array.from(read('index.html').replace(/\?v=\d+(?=\x22)/g,'').matchAll(/src="(src.*?js)"/g),m=>read(m[1])).join('\n')
 eval(source+'\n'+run.toString()+'\nrun()')
 function run(){
 let count=0

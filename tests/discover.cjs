@@ -1,6 +1,6 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
-const url=require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE?'../dist/MoneyAtlas-17.html':'../index.html')).href
+const url=require('node:url').pathToFileURL(require('node:path').resolve(__dirname,process.env.OFFLINE?'../dist/MoneyAtlas-26.html':'../index.html')).href
 async function run(){
  const browser=await chromium.launch(process.env.CHROME_CHANNEL?{channel:process.env.CHROME_CHANNEL}:{})
  try{
@@ -16,8 +16,8 @@ async function run(){
    await p.keyboard.press('/')
    assert.equal(await p.evaluate(()=>document.activeElement.id),'lookup')
    const count=async n=>assert.equal(await p.locator('.match').count(),n)
-   await count(38)
-   for(const [i,n] of [38,10,9,5,5,9].entries()){
+   await count(105)
+   for(const [i,n] of [105,10,9,5,5,9,51,16].entries()){
     await p.click('#filter'+i)
     await count(n)
    }
@@ -39,11 +39,13 @@ async function run(){
    assert.ok(await p.evaluate(()=>document.activeElement.matches('.match')))
    await count(1)
    await p.keyboard.press('Escape')
-   await count(38)
+   await count(105)
    await p.fill('#lookup','<b>unknown</b>')
    await count(0)
    await p.click('.nothing button')
    await p.fill('#lookup','cips 人民币')
+   await count(2)
+   await p.click('#filter5')
    await count(1)
    await p.press('#lookup','ArrowDown')
    await p.keyboard.press('Enter')
@@ -52,6 +54,7 @@ async function run(){
    await p.goBack()
    await p.waitForSelector('#lookup')
    assert.equal(await p.inputValue('#lookup'),'cips 人民币')
+   await p.click('#filter0')
    await p.fill('#lookup','Fedwire')
    if(process.env.PREVIEW)await p.screenshot({path:'../work/find'+width+'.png'})
    await p.click('#filter3')
@@ -66,13 +69,13 @@ async function run(){
    assert.equal(await p.getAttribute('#type-size','aria-pressed'),'true')
    await p.keyboard.press('Control+k')
    await p.waitForSelector('#lookup')
-   await count(38)
+   await count(105)
    await p.locator('.match').last().click()
    await p.waitForSelector('.world')
    await p.click('#return-reader button')
    assert.ok(await p.evaluate(()=>document.activeElement===document.querySelector('.match:last-child')&&scrollY>0))
    const targets=await p.locator('.match').evaluateAll(links=>links.map(a=>a.hash))
-   assert.equal(new Set(targets).size,38)
+   assert.equal(new Set(targets).size,105)
    for(const hash of targets){
     await p.goto(url+hash)
     await p.waitForFunction(()=>!document.querySelector('.readerindex'))
