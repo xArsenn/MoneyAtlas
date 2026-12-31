@@ -1,0 +1,71 @@
+:root{
+ --text-face:system-ui,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ --title-face:Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif;
+ --reading-size:clamp(1.0625rem,1rem + .18vw,1.1875rem);
+ --measure:65ch;
+}
+html:lang(zh){--measure:36em}
+html{scroll-padding-top:1rem}
+body,body.paper,body.calculator{font-family:var(--text-face);line-height:1.65}
+body :is(h1,h2,h3,.logo,.match strong,.case-link strong,.folio strong){font-family:var(--title-face);text-wrap:balance;overflow-wrap:break-word}
+html:lang(zh) body :is(h1,h2,h3,.logo){letter-spacing:.015em}
+body :is(h2,h3){line-height:1.42}
+body :is(p,li){text-wrap:pretty;overflow-wrap:break-word}
+body main :is(article p,.explain p,.study p,.clearing p,.labpage p,.readerindex p,.batch p,.cardlab p,.notes,.decision,.journalrow,.labflow,#netnote,#slipresult),body.calculator :is(article,dialog) p,#cinema .ma-caption p{
+ font:400 var(--reading-size)/1.78 var(--text-face);max-width:var(--measure)
+}
+html:lang(zh) main :is(article p,.study p,.labpage p,.clearing p,.explain p){line-height:1.9}
+body main :is(.study,.library article,.clearing,.labpage)>p{margin-block:.75em 1.2em}
+body main :is(.study,.library article,.clearing,.labpage)>h2{margin-block:1.4em .45em}
+body .lead .feature p,html:lang(zh) body .lead .feature p{font:400 var(--reading-size)/1.8 var(--text-face);color:#e6efeb;max-width:min(43ch,95%)}
+body .lead .feature h1{line-height:1.2}
+body .lead-actions .cta{font:600 1rem/1.5 var(--text-face)}
+body .lead-actions .cost-link{font:500 1rem/1.65 var(--text-face);text-underline-offset:.28em}
+body .lead-actions{gap:14px 22px}
+body .lead-actions .cta{margin-right:20%}
+body .match span,body .studyline,body .case-link small,body .folio small{font-family:var(--text-face);line-height:1.6}
+body .match span{font-size:1rem}
+body .match strong{line-height:1.4}
+body main :is(.notes,.cardfine,.cardmoves,.cardstep,.filters button,.choices button,.booktabs button,.panel label,.readerindex small),body.calculator :is(label,.row,aside,footer),body>footer{font-family:var(--text-face);font-size:.9375rem;line-height:1.6;letter-spacing:normal}
+body :is(table,.ledger,.row,.ma-board,input,output,.panel){font-variant-numeric:tabular-nums lining-nums}
+body main :is(.labpage,.cardtable,#matrix,.study,.batch) :is(td,th){font:400 .9625rem/1.55 var(--text-face);padding-block:.7em}
+body main :is(.labpage,.cardtable,#matrix,.study,.batch) th{font-weight:600}
+body main tbody tr:hover{background-color:rgba(128,146,117,.12)}
+body.calculator main :is(input,select,button),body main :is(input:not([type=range]),select){font-size:1rem}
+body :is(a,button,input,select,summary):focus-visible{outline:3px solid #ba7832;outline-offset:3px}
+body>header .tools #my-reading{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:38px;padding:3px}
+#my-reading[aria-expanded=true] svg{fill:#ebcc91}
+#reading-shelf[hidden]{display:none}
+#reading-shelf{position:fixed;right:4vw;z-index:9999;width:min(390px,92vw);max-height:75dvh;overflow:auto;overscroll-behavior:contain;padding:20px;margin:0;background:#fffdf7;color:#153b39;border:1px solid #bcc9c0;border-radius:12px;box-shadow:0 14px 45px #092c3526;font:1rem/1.65 var(--text-face)}
+#reading-shelf section{background:none;max-height:none;width:100%;overflow:visible;padding:0}
+#reading-shelf :is(h2,h3,p){margin:6px 0 10px}
+#reading-shelf h2{font-size:1.42rem}
+#reading-shelf h3{font-size:1.13rem}
+#reading-shelf section p:last-child{font-size:.9rem;color:#48605e;border-top:1px solid var(--line);padding-top:12px}
+#reading-shelf button{border:1px solid var(--line)}
+#reading-shelf button[aria-pressed=true]:hover{background:#123832}
+#reading-shelf progress{height:8px}
+@media(min-width:1100px){
+ body:not(.calculator)>header :is(nav button,.language,#find){font-size:1rem}
+ body:not(.calculator)>header{gap:1vw}
+ body>header .tools{gap:14px}
+}
+@media(max-width:760px){
+ body:not(.calculator)>header nav{flex-wrap:wrap;gap:4px 8px}
+ body:not(.calculator)>header nav button{font-size:.875rem;line-height:1.5}
+ body>header .tools #my-reading{min-width:24px}
+ body .lead-actions .cta{margin-right:0}
+ body .lead-actions .cost-link{font-size:.94rem}
+ body main :is(.labpage,.cardtable,#matrix,.study,.batch) :is(td,th){font-size:.875rem;padding-inline:4px;overflow-wrap:anywhere}
+ body main :is(.library,.study,.labpage,.clearing,.batch,.cardlab,.match) > *{min-width:0}
+ body .lead .feature h1{font-size:clamp(2rem,8.5vw,3.5rem)}
+ body.calculator header{height:auto;min-height:72px;padding-block:10px;flex-wrap:wrap;gap:8px}
+ body.calculator nav{flex-wrap:wrap;gap:12px}
+ body.calculator .row{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:390px){
+ body:not(.calculator)>header .logo{font-size:17px;gap:4px}
+ body:not(.calculator)>header .seal{width:24px}
+ body:not(.calculator)>header .tools{gap:2px}
+ body:not(.calculator)>header nav button{font-size:.8125rem}
+}

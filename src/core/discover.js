@@ -96,7 +96,7 @@ function topbar(){
  return btn('<span class="seal" aria-hidden="true"></span>MoneyAtlas','go(0)','logo')+
  '<nav>'+nav.map(([fn,cn,eng,active])=>btn(t(cn,eng),fn,active?'on':'')).join('')+'</nav>'+
  '<div class="tools"><button id="find" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="openIndex(true)">'+magnifier()+'<span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+
- '<button id="type-size" title="'+t('放大正文','Enlarge text')+'" aria-label="'+t('放大正文','Enlarge text')+'" aria-pressed="'+readingLarge+'" onclick="setReading()">A<span>a</span></button></div>'+
+ '<button id="my-reading" aria-expanded="false" aria-controls="reading-shelf" aria-label="'+t('我的阅读','My reading')+'" title="'+t('我的阅读','My reading')+'" onclick="toggleReadingPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h14v18l-7-4.5L5 21Z"/></svg></button><button id="type-size" title="'+t('放大正文','Enlarge text')+'" aria-label="'+t('放大正文','Enlarge text')+'" aria-pressed="'+readingLarge+'" onclick="setReading()">A<span>a</span></button></div>'+
  btn(en?'EN　/　中文':'中文　/　EN','en=!en;draw()','language')
 }
 document.addEventListener('keydown',e=>{
@@ -175,8 +175,8 @@ function frontPage(){
  <div class="feature"><small>${t('案例 01','Case 01')}<em></em>${t('跨境支付','Cross-border payments')}</small>
  <h1>${t('一笔钱，如何从<br><span>深圳汇到纽约？</span>','How does money<br>travel from China<br><span>to the US?</span>')}</h1>
  <p>${t('跟随一笔 10 万美元的企业汇款，逐步查看付款指令、银行间结算和收款入账。','Trace a $100,000 wire from Shenzhen to New York, from the first instruction to the final account credit.')}</p>
- <div class="lead-actions"><a class="cost-link" href="${langPath('motion/1')}">▶ ${t('动态演示 · 8 个场景','Animations · 8 scenes')}</a>${btn(t('跟随这笔汇款','Trace the payment')+'　→','go(1)','cta')}
- <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
+ <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the payment')+'　→','go(1)','cta')}
+ <a class="cost-link" href="${langPath('motion/1')}">▶ ${t('动态演示 · 8 个场景','Animations · 8 scenes')}</a> <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
   <figure><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div></div>
  <figcaption>SHENZHEN <span></span> USD 100,000 <span></span> NEW YORK</figcaption></figure></section>
  <div class="folio">${highlights.map(([zh,eng,cn,title,action],i)=>btn(printMark(i)+'<span><small>'+t(zh,eng)+'</small><strong>'+t(cn,title)+' ↗</strong></span>',action,i===2?'archive-link':'')).join('')}</div>
@@ -210,21 +210,42 @@ function readingShelf(action){
  try{localStorage.setItem('ma-reading-v1',JSON.stringify(readingState))}catch{volatileReading=true}
  let box=document.getElementById('reading-shelf')
  if(!box){
-  box=document.createElement('aside')
+  box=document.createElement('div');box.hidden=true
   box.id='reading-shelf'
-  $('header').after(box)
+  document.body.append(box)
  }
- const expanded=box.querySelector('details')?.open
+ if(!action)box.hidden=true
  const link=k=>'<a href="'+langPath(k)+'">'+choose(items.find(r=>r.target===k).names)+'</a>'
  const control=(id,on,label)=>'<button type="button" id="read-'+id+'" aria-pressed="'+on+'" onclick="readingShelf(\''+id+'\')">'+label+'</button>'
  const list=set=>[...set].reverse().map(k=>'<li>'+link(k)+'</li>').join('')
  box.innerHTML='<div>'+(active?control('save',saved.has(key),saved.has(key)?t('★ 已收藏','★ Saved'):t('☆ 收藏','☆ Save'))+
- control('done',done.has(key),done.has(key)?t('✓ 已读','✓ Read'):t('标为已读','Mark read')):last?t('继续阅读 · ','Resume · ')+link(last):'')+
- '<details '+(expanded?'open':'')+'><summary>'+t('我的阅读','My reading')+' · '+done.size+' / '+items.length+'</summary><section>'+
+ control('done',done.has(key),done.has(key)?t('✓ 已读','✓ Read'):t('标为已读','Mark read')):'')+
+ '<section><h2>'+t('我的阅读','My reading')+'</h2>'+
+ (last?'<p>'+t('继续阅读 · ','Resume · ')+link(last)+'</p>':'')+
+ '<p>'+t('已标为已读','Marked as read')+' · '+done.size+' / '+items.length+'</p>'+
  '<progress max="'+items.length+'" value="'+done.size+'"></progress><h3>'+t('收藏','Saved')+' · '+saved.size+'</h3>'+
- (saved.size?'<ul>'+list(saved)+'</ul>':t('在章节或步骤上方点 ☆ 收藏。','Select ☆ Save above a chapter or step.'))+
+ (saved.size?'<ul>'+list(saved)+'</ul>':t('打开章节后，在此选择「收藏」。','Open a chapter and select Save here.'))+
  (done.size?'<h3>'+t('已读','Read')+'</h3><ul>'+list(done)+'</ul>':'')+
- '<p>'+t('仅保存本浏览器的阅读位置，不保存模拟金额。','Positions stay in this browser. Simulation amounts are excluded.')+'</p></section></details></div>'+
+ '<p>'+t('仅保存本浏览器的阅读位置，不保存模拟金额。','Positions stay in this browser. Simulation amounts are excluded.')+'</p></section></div>'+
  (volatileReading?t('浏览器存储不可用，记录可能在刷新后丢失。','Storage unavailable. Reloading may clear progress.'):'')
  if(action)document.getElementById('read-'+action)?.focus()
 }
+
+function toggleReadingPanel(close=false){
+ const box=$('#reading-shelf'),trigger=$('#my-reading')
+ if(!box||!trigger)return
+ box.hidden=close||!box.hidden
+ trigger.setAttribute('aria-expanded',String(!box.hidden))
+ if(!box.hidden){
+  box.style.top=Math.max(8,trigger.getBoundingClientRect().bottom+8)+'px'
+  box.querySelector("button,a")?.focus()
+ }
+}
+document.addEventListener('click',e=>{
+ if(!e.target.closest?.('#my-reading,#reading-shelf')||e.target.closest?.('#reading-shelf a'))toggleReadingPanel(true)
+},true)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#reading-shelf')&&!$('#reading-shelf').hidden){
+  e.stopImmediatePropagation();toggleReadingPanel(true);$('#my-reading')?.focus()
+ }
+},true)

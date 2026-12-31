@@ -121,11 +121,12 @@ body>header:has(+ main .lead),.calculator>header{border:0}
 .fxbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;font:14px/1.6 Arial,sans-serif}
 @media(max-width:760px){#orbit{grid-template-columns:100%}.orbitside{padding:0 20px 12px}}
 
-#reading-shelf{width:92%;max-width:1240px;margin:12px auto;color:#244f49;font: .94rem/1.6 Georgia,serif}
-#reading-shelf>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
-#reading-shelf button,#reading-shelf summary{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid #b6bdb1;border-radius:20px;padding:5px 14px}
+#reading-shelf{width:94%;max-width:1560px;margin:0 auto;padding:5px 0;border:0;color:#244f49;font:1rem/1.5 system-ui,sans-serif}
+#reading-shelf>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+#reading-shelf button,#reading-shelf summary{width:auto;margin:0;font:inherit;cursor:pointer;color:inherit;background:transparent;border:0;border-radius:6px;padding:5px 10px}
+#reading-shelf button:hover,#reading-shelf summary:hover{background:#e5ece6}
 #reading-shelf button[aria-pressed=true]{color:white;background:#244f49}
-#reading-shelf details{margin-left:auto}
+#reading-shelf details{margin:0 0 0 auto;padding:0;border:0}
 #reading-shelf details[open]{width:100%}
 #reading-shelf section{padding:16px;background:#f4f2e9;max-height:45vh;overflow:auto}
 #reading-shelf a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
