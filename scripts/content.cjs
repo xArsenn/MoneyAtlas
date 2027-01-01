@@ -5,7 +5,8 @@ const pair=z.tuple([z.string().min(1),z.string().min(1)])
 const sources=z.record(z.string(),z.object({name:z.string(),url:z.url().startsWith('https://'),checked:z.iso.date()})).parse(read('references'))
 const articles=z.record(z.string().regex(/^[a-z0-9-]+$/),z.object({
  title:pair,lead:pair,domain:z.number().int().min(0).max(12),tags:z.string(),code:z.string().optional(),
- refs:z.array(z.string().refine(k=>!!sources[k])).min(1),body:z.array(z.tuple([z.string(),z.string(),z.string(),z.string()])).min(2)
+ refs:z.array(z.string().refine(k=>!!sources[k])).min(1),body:z.array(z.tuple([z.string(),z.string(),z.string(),z.string()])).min(2),
+ table:z.array(z.tuple([pair,pair,pair])).min(2).optional()
 })).parse(read('practice'))
 const domains=z.array(pair).length(13).parse(read('domains'))
 const essays=read('essays')

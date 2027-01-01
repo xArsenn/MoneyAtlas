@@ -10,6 +10,7 @@ function renderField(slug,english,root=''){
  const related=({coffee:['reconcile','controls'],connect:['payroll','automation'],'de-cn':['cn-de','eu','cn'],'cn-us':['us-cn','us','cn'],'us-cn':['cn-us','us','reconcile'],'cn-de':['de-cn','eu','trade'],cn:['cn-us','de-cn'],us:['us-cn','cn-us'],eu:['cn-de','de-cn'],forecast:['hedge','trade'],reconcile:['coffee','automation'],trade:['de-cn','hedge']})[slug]||['connect','reconcile','forecast'].filter(k=>k!==slug)
  return `<article class="fieldbook"><small>MONEYATLAS　/　${domains[a.domain][at]}</small>
  <h1>${a.title[at]}</h1><p class="standfirst">${a.lead[at]}</p>
+ ${a.table?'<table class="case-summary"><thead><tr>'+a.table[0].map(c=>'<th scope="col">'+c[at]+'</th>').join('')+'</tr></thead><tbody>'+a.table.slice(1).map(row=>'<tr><th scope="row">'+row[0][at]+'</th>'+row.slice(1).map(c=>'<td>'+c[at]+'</td>').join('')+'</tr>').join('')+'</tbody></table>':''}
  ${body.map((r,i)=>`<section id="part-${i+1}"><h2>${r[at]}</h2><p>${r[at+2]}</p></section>`).join('')}
  <aside><h2>${pick('依据与适用范围','Sources and scope')}</h2>
  <p>${pick('案例、金额和控制流程为教学假设。下列链接支持相关机制，日期为公开资料查阅日。银行产品、法律和会计适用性仍需经办行及专业人员复核。','Illustrative cases, amounts and controls. Dates indicate public source consultation. Confirm product terms and obtain professional review for legal and accounting treatment.')}</p>
@@ -36,7 +37,7 @@ function practiceIndex(){
  return `<article class="fieldbook"><h1>${t('按业务场景阅读','Browse by task')}</h1>${domains.map((name,i)=>`<section><h2>${choose(name)}</h2>${Object.keys(handbook).filter(k=>handbook[k].domain===i).map(k=>fieldLink(k)).join('')}<a class="fieldlink" href="${langPath(paths[i])}">${t('图解与案例','Illustrated study')} →</a></section>`).join('')}</article>`
 }
 function updates(){
- return `<article class="fieldbook"><h1>${t('更新与校核','Changes and review')}</h1><h2>2027-01-01</h2><p>${t('新增四条跨境收付案例、门店收单、企业付款和十个市场指南。公开来源逐项记录，存量条目待复查。','New bilateral cases, retail, treasury and ten market guides. Public references are dated individually. Legacy records await review.')}</p>${Object.values(bookSources).map(s=>`<div>${s.checked} · <a href="${s.url}">${s.name} ↗</a></div>`).join('')}<p><a href="https://github.com/xArsenn/MoneyAtlas/issues">${t('提交勘误，请勿包含账户信息','Report an error without account information')} ↗</a></p></article>`
+ return `<article class="fieldbook"><h1>${t('更新与校核','Changes and review')}</h1><h2>2027-01-01</h2><p>${t('深化 24 篇双语案例与市场指南，补充银行记账、资金缺口、报文追踪和异常处理。公开来源逐项记录，存量条目待复查。','Expanded 24 bilingual cases and market guides covering bank ledgers, liquidity gaps, tracing and recovery. Public references are dated individually. Legacy records await review.')}</p>${Object.values(bookSources).map(s=>`<div>${s.checked} · <a href="${s.url}">${s.name} ↗</a></div>`).join('')}<p><a href="https://github.com/xArsenn/MoneyAtlas/issues">${t('提交勘误，请勿包含账户信息','Report an error without account information')} ↗</a></p></article>`
 }
 function treasuryTools(){
  return `<article class="fieldbook"><h1>${t('财务工具','Treasury tools')}</h1>
