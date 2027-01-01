@@ -193,7 +193,7 @@ function guideStrip(){
 function renderGuide(){
  const k=guideNo-18, item=guideChapters[k]
  const view=[eraView,bankView,directoryView,i=>situationView(21,i),i=>situationView(22,i),flowView,labView,riskView,networkView][k]
- $('main').innerHTML=`<div class="g-wrap">${guideStrip()}<div class="g-title"><small>MONEYATLAS   /   ${guideNo}</small><h1>${guideT(item)}</h1><span>${t(item[2],item[3])}</span></div>${view(guideItem)}</div>`
+ $('main').innerHTML=`<div class="g-wrap">${guideStrip()}<div class="g-title"><small>MONEYATLAS   /   ${guideNo}</small><h1>${guideT(item)}</h1><span>${t(item[2],item[3])}</span></div>${view(guideItem)}<div id="guide-reason">${insightBlock()}</div></div>`
  if(guideNo===20){$('#g-search').value=directoryQuery;listMarkets()}
  positionGuide()
 }

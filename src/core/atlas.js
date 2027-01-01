@@ -15,8 +15,8 @@ function draw(){
 const keepLedger = Boolean($('#history')?.open)
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
-document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','guide','motion','cinema'][page]
-let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore'),guideT(guideChapters[guideNo-18]),wordsFor(films[film][0]),guideT(scenes[sceneId].name)]
+document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','guide','motion','cinema','reader'][page]
+let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore'),guideT(guideChapters[guideNo-18]),wordsFor(films[film][0]),guideT(scenes[sceneId].name),guideT(readings[studyId-1].title)]
 $('header').innerHTML=topbar()
 $('footer').innerHTML='<span>MoneyAtlas　/　26</span>'+t('货币与金融运行图鉴','An atlas of money and finance')+'<a href="https://github.com/xArsenn/MoneyAtlas" target="_blank" rel="noopener">GitHub ↗</a>'
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
@@ -36,6 +36,7 @@ if(page===9)renderIndex()
 if(page===10)renderGuide()
 if(page===11)filmPage()
 if(page===12)renderCinema()
+if(page===13)m.innerHTML=readerPage()
 if(page===5)renderCatalogue()
 if(page===6)renderLedger()
 if(page===7)renderHistory()
@@ -62,6 +63,7 @@ if(page==2){let a=terms[term];m.innerHTML='<div class="library"><aside><small>'+
     +'<div class="row">'
     +btn('← '+t('查看对应步骤','View this step'),'go(1,'+a[4]+')')+btn(terms[(term+1)%5][0]+' →','go(2,'+((term+1)%5)+')')
     +'</div></article></div>'}
+if(page>1&&page!==9&&page!==10&&page!==13)m.insertAdjacentHTML?.('beforeend',studyLink())
 if(page!=1){
   restoreFocus(action)
   return
@@ -85,6 +87,7 @@ m.innerHTML='<section class="stage"><div class="plate"><div><small>'+t('跨境�
     +'</p></details>':'')
     +'<p style="font-size:13px;color:#706252;max-width:none">'+t('教学示例仅展示一种代理行路径，假设两家美国银行直接参与 Fedwire，忽略费用与汇兑。各步涉及不同账簿，金额不可相加。','One illustrative route with two direct Fedwire participants. Fees and FX excluded. Entries belong to different ledgers and should not be added together.')
     +'</p></section>'
+m.insertAdjacentHTML('beforeend',studyLink())
 $('#history').open = keepLedger
 restoreFocus(action)
 }
@@ -102,11 +105,11 @@ function termsFor(t){return [
 ['Fedwire',t('两家美国银行怎样结清这笔款？','How do the US banks settle?'),t('本例假设两家银行都直接参与 Fedwire。美联储借记代理行的主账户，贷记收款行的主账户。两笔变化对应同一笔银行间结算。','Both banks in this example participate directly in Fedwire. The Federal Reserve debits the correspondent’s master account and credits the receiving bank’s master account in the same settlement.'),t('银行之间的结算具有最终性。纽约企业看到余额增加，还需要收款行在企业账户上记账。','Settlement between banks is final. The New York company sees its balance rise when its bank posts the customer credit.'),3,'https://www.federalreserve.gov/paymentsystems/fedfunds_about.htm'],
 [t('收款入账','Beneficiary credit'),t('谁能确认这笔钱已经到账？','Who can confirm the customer credit?'),t('纽约收款行核对受益人资料，完成必要检查后，向企业账户记入十万美元。收款企业可核对银行流水中的金额、币种和交易参考号。','After checking the beneficiary details and completing required checks, the New York bank credits the company with $100,000. The recipient can match the amount, currency and reference on its statement.'),t('如果付款方已扣款而收款人尚未入账，可由付款方向汇出行申请查询交易进度。','If the payer has been debited but the recipient has no credit, the payer can ask the sending bank to trace the payment.'),4]]}
 function wireFor(t){return [
-[t('企业提交付款申请','The company submits an order'),t('深圳企业已持有美元。财务人员通过银企直联提交经审批的指令。此时只提交了申请，账户余额尚未改变。','The Shenzhen company already holds dollars. Its treasury team submits an approved order through a direct bank connection. No balance has changed yet.'),0],
-[t('汇出行扣款并发送指令','The sending bank debits the payer'),t('汇出行完成审核，扣减企业的美元存款，通过 SWIFT 通知美国代理行付款。传递的是付款信息。','After its checks, the bank debits the payer’s deposit and sends a payment instruction to its US correspondent via SWIFT. The message carries payment details.'),2],
-[t('代理行使用汇出行的美元存款','The correspondent draws on the deposit'),t('汇出行此前已在代理行存入美元。代理行核对指令后，扣减汇出行的美元账户余额，安排向收款行付款。','The sending bank already holds dollars with its correspondent. The correspondent verifies the order, debits that balance and arranges payment to the receiving bank.'),1],
-[t('两家银行通过 Fedwire 结算','The banks settle via Fedwire'),t('美联储在两家银行的账户间完成结算。一方减少，另一方增加。它们是同一笔十万美元的两面。','The Federal Reserve settles between the two banks. One balance falls as the other rises. These entries are two sides of the same $100,000 transfer.'),3],
-[t('纽约企业收到款项','The New York company is credited'),t('收款行核对信息并完成检查后，贷记纽约企业的账户。现在收款人可以在流水里核对这笔钱。','After completing its checks, the receiving bank credits the New York company’s account. The beneficiary can now verify the credit on its statement.'),4]]}
+[t('企业提交付款申请','The company submits an order'),t('买方存款 125,000 美元，卖方存款 5,000 美元。深圳企业通过银企直联把已审批的 10 万美元指令发给汇出行 A。企业可以证明自己提交过申请，只有查到 A 的扣款记录，才能确认账户里的钱已经减少。','The buyer has $125,000 and the seller $5,000. The buyer sends its approved $100,000 order to bank A via a direct bank connection. A submission receipt establishes that an order was sent. The buyer needs a debit entry to establish a fall in its balance.'),0],
+[t('汇出行扣款并发送指令','The sending bank debits the payer'),t('银行 A 把买方存款从 125,000 减至 25,000 美元。A 对买方的存款负债少了 10 万，同时承担一笔待付义务。A 通过 SWIFT 向代理行 C 发送指令，此时 C 还没动用准备金。','Bank A reduces the buyer’s deposit from $125,000 to $25,000. Its deposit liability falls and a transfer payable takes its place. A sends instructions to correspondent C via SWIFT. C has yet to use any reserves.'),2],
+[t('代理行使用汇出行的美元存款','The correspondent draws on the deposit'),t('A 在 C 存有 180,000 美元。C 核对指令后，余额降至 80,000。A 的一项资产和 C 的一项负债同时减少。买方账户仍有 25,000 美元，因为这次动用的是 A 的存款。','A holds $180,000 at C. After C checks the order, that balance falls to $80,000. A loses an asset and C reduces a liability by the same amount. The buyer still has $25,000 because this debit is to A’s own deposit.'),1],
+[t('两家银行通过 Fedwire 结算','The banks settle via Fedwire'),t('美联储把 C 的余额从 260,000 减至 160,000 美元，把收款行 B 的余额从 40,000 增至 140,000。两行合计仍为 300,000。B 已取得资金，但在分配这笔来款前，卖方账户仍只有 5,000 美元。','At the Fed, C falls from $260,000 to $160,000 and receiving bank B rises from $40,000 to $140,000. The combined $300,000 is unchanged. B has received the funds. Until it allocates them, the seller still has $5,000.'),3],
+[t('纽约企业收到款项','The New York company is credited'),t('B 核对收款信息，将 10 万美元从待分配来款记入卖方存款。卖方的余额从 5,000 升至 105,000。B 的准备金仍为 140,000。核销发票前，卖方还需把这笔贷记的付款方、币种、金额和参考号与应收款匹配。','B verifies the beneficiary and allocates the $100,000 to the seller. The deposit rises from $5,000 to $105,000 and reserves stay at $140,000. The seller can now match payer, currency, amount and reference to the receivable.'),4]]}
 try{readingLarge=localStorage.getItem('ma-large')==='true'}catch{}
 document.documentElement.classList.toggle('large-type',readingLarge)
 readAddress()

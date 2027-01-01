@@ -16,7 +16,7 @@ for(const [,src] of html.matchAll(/<script defer src="([^"]+)"/g)){
  run(src.startsWith('data:')?Buffer.from(src.split(',')[1],'base64').toString():read(src))
 }
 assert.match(el('main').innerHTML,/guide\/20\/1/)
-assert.equal(run('new Set(createIndex().map(row=>row.target)).size'),105)
+assert.equal(run('new Set(createIndex().map(row=>row.target)).size'),117)
 assert.equal(run('new Set(markets.map(row=>row[0])).size'),50)
 assert.equal(run("markets.filter(row=>row[4]==='SEPA').length"),41)
 for(const lang of ['zh','en']){
@@ -27,6 +27,11 @@ for(const lang of ['zh','en']){
   assert.equal(run('sectionPath()'),path)
   assert.ok(!body.includes('undefined')&&!body.includes('NaN'),path)
   assert.ok(body.includes('g-title'))
+  const [z,e,copy,eng]=run('guideInsights[guideNo][guideItem]')
+  assert.ok(body.includes('class="ma-further"'),path)
+  if(!path.startsWith('guide/25/')){
+    assert.ok(body.includes(lang==='zh'?z:e)&&body.includes(lang==='zh'?copy:eng),path)
+  }else assert.ok(!body.includes('class="ma-why"'))
   if([21,22].includes(+path.split('/')[1]))for(const obs of [0,1]){
     const answer=run('observed='+obs+';renderGuide();guideT(payGuides[guideNo-21][guideItem][3+observed][1])')
     assert.ok(el('main').innerHTML.includes(answer))
@@ -53,7 +58,7 @@ for(const [n,signs] of [[0,'−+'],[1,'−−−+++'],[2,'−−−−−+++']])
   assert.ok(deltas.every(x=>Number(x[2].replaceAll(',',''))===value))
  }
 }
-for(const [q,count] of [['cips 人民币',2],['Ｈ２Ｈ',2],['银企直联',3],['金本位',1],['Lydia',1],['Nostro',1]]){
+for(const [q,count] of [['cips 人民币',2],['Ｈ２Ｈ',2],['银企直联',3],['金本位',1],['Lydia',1],['Nostro',2]]){
  ctx.q=q
  assert.equal(run('entries=createIndex();findText=q;ranked().length'),count,q)
 }
@@ -93,6 +98,7 @@ for(const lang of ['zh','en']){
   goto(lang+'/guide/25/'+(i+1))
   for(const choice of [0,1,2]){
    run('answerRisk('+choice+')')
+   assert.ok(el('main').innerHTML.includes('class="ma-why"'))
    assert.ok(el('main').innerHTML.includes(run('guideT(riskCases[guideItem].reason)')))
   }
   run('answerRisk(null)')
@@ -135,5 +141,5 @@ for(const invalid of ['guide/26/17','guide/24/08','walk/99','motion/0','guide/18
  goto('zh/'+invalid)
  assert.ok(run('createIndex().some(r=>r.target===sectionPath())'))
 }
-assert.deepEqual(array("groups.map((g,i)=>i===0?entries.length:entries.filter(r=>r.kind===i).length)"),[105,10,9,5,5,9,51,16])
+assert.deepEqual(array("groups.map((g,i)=>i===0?entries.length:entries.filter(r=>r.kind===i).length)"),[117,10,9,5,5,9,51,16,12])
 console.log('Flows, maths, 256 graph paths, 5 risk exercises, 58 manual steps per language and reading state passed.')

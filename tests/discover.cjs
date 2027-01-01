@@ -16,8 +16,8 @@ async function run(){
    await p.keyboard.press('/')
    assert.equal(await p.evaluate(()=>document.activeElement.id),'lookup')
    const count=async n=>assert.equal(await p.locator('.match').count(),n)
-   await count(105)
-   for(const [i,n] of [105,10,9,5,5,9,51,16].entries()){
+   await count(117)
+   for(const [i,n] of [117,10,9,5,5,9,51,16,12].entries()){
     await p.click('#filter'+i)
     await count(n)
    }
@@ -39,7 +39,7 @@ async function run(){
    assert.ok(await p.evaluate(()=>document.activeElement.matches('.match')))
    await count(1)
    await p.keyboard.press('Escape')
-   await count(105)
+   await count(117)
    await p.fill('#lookup','<b>unknown</b>')
    await count(0)
    await p.click('.nothing button')
@@ -69,13 +69,13 @@ async function run(){
    assert.equal(await p.getAttribute('#type-size','aria-pressed'),'true')
    await p.keyboard.press('Control+k')
    await p.waitForSelector('#lookup')
-   await count(105)
+   await count(117)
    await p.locator('.match').last().click()
    await p.waitForSelector('.world')
    await p.click('#return-reader button')
    assert.ok(await p.evaluate(()=>document.activeElement===document.querySelector('.match:last-child')&&scrollY>0))
    const targets=await p.locator('.match').evaluateAll(links=>links.map(a=>a.hash))
-   assert.equal(new Set(targets).size,105)
+   assert.equal(new Set(targets).size,117)
    for(const hash of targets){
     await p.goto(url+hash)
     await p.waitForFunction(()=>!document.querySelector('.readerindex'))

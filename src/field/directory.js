@@ -82,6 +82,7 @@ function selectLayer(i){
 }
 function drawLayers(right=true){
  $('.g-layers').innerHTML=layerCompare(guideItem)
+ $('#guide-reason').innerHTML=insightBlock()
  document.querySelectorAll('.g-layers select')[right?1:0].focus({preventScroll:true})
 }
 function directoryView(i){
