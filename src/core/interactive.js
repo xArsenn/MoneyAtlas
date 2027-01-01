@@ -17,8 +17,19 @@ function ixNav(){
  return '<div class="ix-nav">'+ixTitles.map((v,i)=>'<a '+(page===19+i?'aria-current="page"':'')+' href="'+langPath(ixRoutes[i])+'">'+choose(v)+'</a>').join('')+
  '<a href="'+langPath('guide/26/1')+'">'+t('知识图谱','Knowledge graph')+'</a></div>'
 }
+function transferSteps(){
+ const from=rails[trip.ccy][1],to=rails[trip.dst][1],net=to+' '+money(quoteTrip()[0][2]),system=trip.dst===0?'Fedwire':t('当地结算','Local settlement')
+ return [
+ ['debit',t('汇出行','Sender bank'),t('付款人存款','Payer deposit')+' −'+from+' '+money(trip.sum)+' · '+t('另扣手续费','Plus fee')+' '+from+' 10'],
+ ...(from===to?[]:[['fx',t('换汇','FX'),from+' '+money(trip.sum)+' → '+net+t('（含方案 A 加价）',' (plan A spread included)')]]),
+ ['message',t('指令','Message'),cityName(trip.src)+' → '+cityName(trip.dst)+t(' · 虚线传递付款指令，尚未结算。',' · Dashed line carries instructions only. Settlement pending.')],
+ ['nostro',t('代理行','Agent'),t('代理行扣减汇出行的存放款项','Sender bank’s deposit at agent')+' −'+net],
+ ['settle',system,t('结算账户变动 · 代理行 −','Settlement accounts · Agent −')+net+t('，收款行 +',' · Receiving bank +')+net],
+ ['credit',t('收款行','Receiver'),t('收款人存款 +','Beneficiary deposit +')+net+t(' · 已入账',' · Credited')]
+ ]
+}
 function globeMarkup(){
- return '<div class="earth"><canvas width="960" height="840" tabindex="0" aria-label="'+t('拖动或用方向键旋转，点击城市设置收款地','Drag or use arrow keys to rotate. Select a destination pin.')+'"></canvas><div class="earthbar">'+
+ return '<div class="earth"><canvas width="960" height="840" tabindex="0" aria-label="'+t('拖动或用方向键旋转，点击城市设置收款地','Drag or use arrow keys to rotate. Select a destination pin.')+'"></canvas><div class="flowBox"></div><div class="earthbar">'+
  ['−','＋','◎','⛶'].map((v,i)=>'<button title="'+[t('缩小','Zoom out'),t('放大','Zoom in'),t('定位航线','Recenter'),t('全屏','Fullscreen')][i]+'">'+v+'</button>').join('')+'</div><a class="routeTag" href="'+langPath('globe')+'"></a></div>'
 }
 function tripSelectors(){
@@ -58,6 +69,23 @@ function mountEarth(){
    lon=atan2(x,z);lat=asin(y)
    paint()
  }
+ const box=panel.querySelector('.flowBox'),reduced=!moving
+ let step=0,steps=[],running=!reduced
+ function showStep(n){
+  step=n;phase=running?0:1
+  const [kind,title,detail]=steps[n]
+  box.innerHTML='<div class="flowTabs">'+steps.map((row,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===n)+'">'+row[1]+'</button>').join('')+'</div><div class="flowText"><b>'+ (n+1)+' / '+steps.length+' · '+title+'</b>　'+detail+'</div><div class="flowFoot"><small>'+t('方案 A 模拟 · 假设汇出行在目的地代理行备有当地币种，双方银行直接参与当地结算。','Plan A example · Prefunded local account. Agent and receiving bank settle directly.')+'</small><button data-toggle>'+ (running?t('暂停','Pause'):step===steps.length-1?t('重看','Replay'):t('继续','Resume'))+'</button></div>'
+  paint()
+ }
+ box.onclick=e=>{
+  if(e.target.hasAttribute('data-step')){running=false;showStep(+e.target.dataset.step)}
+  if(e.target.hasAttribute('data-toggle')){
+   const replay=!running&&step===steps.length-1,old=phase
+   running=!running;showStep(replay?0:step)
+   if(!replay)phase=old
+   paint()
+  }
+ }
  function paint(){
    const c=cos(lon),s=sin(lon),h=sin(lat),k=cos(lat)
    function project([x,y,z],r=349){
@@ -84,22 +112,44 @@ function mountEarth(){
    ctx.fillStyle='#bdd5b2'
    for(const p of globeDots){const [x,y,z]=project(p);if(z>0)ctx.fillRect(x-2,y-2,4,4)}
    const flight=t=>project(arc(t),349+54*sin(t*Math.PI))
-   line(flight,100,'#f9cf89',4)
-
-   const [fx,fy,fz]=flight(phase)
-   if(fz>=0)circle(fx,fy,8,'#fff9d9')
+   const kind=steps[step]?.[0],progress=Math.min(1,phase*1.45)
+   ctx.setLineDash([10,10])
+   line(flight,100,'#ffffff70',3)
+   if(['message','nostro','settle','credit'].includes(kind)){
+    const end=kind==='message'?progress:1
+    line(t=>flight(t*end),100,'#e2ffff',4)
+    const [x,y,z]=flight(end)
+    if(kind==='message'&&z>=0)circle(x,y,10,'#ffffff')
+   }
+   ctx.setLineDash([])
    hits=[]
    for(const i of ids.sort((i,j)=>Number(i===trip.dst||i===trip.src)-Number(j===trip.dst||j===trip.src))){
     const [x,y,z]=project(points[i]);if(z<0)continue
     const key=i===trip.src||i===trip.dst
     hits.unshift([x,y,i]);circle(x,y,key?16:10,'#123334');circle(x,y,key?11:7,key?'#ffd285':'#fffbe7')
     if(key){
+     if(i===(['debit','fx'].includes(kind)?trip.src:trip.dst)){
+      ctx.beginPath();ctx.arc(x,y,25+9*progress,0,Math.PI*2);ctx.strokeStyle='#ffce74';ctx.lineWidth=4;ctx.stroke()
+     }
      ctx.font='bold 26px system-ui';ctx.textAlign=x>480?'right':'left'
      const dx=x+(x>480?-16:16)
      ctx.lineWidth=6;ctx.strokeStyle='#0c3334';ctx.strokeText(cityName(i),dx,y-16)
      ctx.fillStyle='#fff8db';ctx.fillText(cityName(i),dx,y-16)
     }
    }
+   if(!kind)return
+   ctx.setTransform(1,0,0,1,0,0)
+   ctx.fillStyle='#052d30f5';ctx.fillRect(62,553,836,156)
+   const names=[t('代理行','Agent'),trip.dst===0?'Fedwire':t('当地结算','Settlement'),t('收款行','Bank'),t('收款人','Payee')]
+   const pos=kind==='credit'?2+progress:kind==='settle'?2*progress:kind==='nostro'?0:-1
+   ctx.textAlign='center';ctx.font='bold 28px system-ui'
+   ctx.fillStyle='#f9dfac';ctx.fillText(cityName(trip.dst)+' · '+t('本地账簿','Local books')+' · '+rails[trip.dst][1]+' '+money(quoteTrip()[0][2]),480,593,800)
+   ctx.fillStyle='#60857d';ctx.fillRect(174,623,612,4)
+   if(pos>=0){ctx.fillStyle='#ffd281';ctx.fillRect(174,622,204*pos,6);circle(174+204*pos,625,13,'#fff2bd')}
+   names.forEach((name,i)=>{
+    const x=174+i*204,col=i<=pos?'#ffda8e':'#c0d4ce'
+    circle(x,625,8,col);ctx.fillStyle=col;ctx.fillText(name,x,680,195)
+   })
  }
  function update(key,v){
   if(key==='src'&&v===trip.dst)trip.dst=trip.src
@@ -109,12 +159,13 @@ function mountEarth(){
   report()
  }
  function report(){
+  steps=transferSteps();running=!reduced;showStep(0)
   const target=rails[trip.dst],from=rails[trip.ccy][1],to=target[1]
   const label=cityName(trip.src)+' → '+cityName(trip.dst)
   $('.routeTag').textContent=label+'  ·  '+from+' '+money(trip.sum)+' ↗'
   if($('#route-title'))$('#route-title').textContent=t('从'+cityName(trip.src)+'汇到'+cityName(trip.dst),'From '+cityName(trip.src)+' to '+cityName(trip.dst))
   if(!$('#quote'))return
-  $('#quote').innerHTML='<p>'+label+' · '+t('目的地系统示例','Local system example')+' <a href="'+langPath('systems/15/'+(trip.dst+1))+'">'+target[0]+' ↗</a></p><p>'+target[en?8:7]+'</p><small>'+t('虚构报价，费用另付。线条仅连接两地，不表示实际清算路径。','Fictional quotes with fees on top. The arc is geographic, not a clearing route.')+'</small><table><thead><tr>'+[t('方案','Plan'),t('费','Fee'),t('加价','Markup'),t('支出','Debit')+' '+from,t('到账','Credit')+' '+to].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+quoteTrip().map(([fee,m,net,cost],i)=>'<tr><td>'+('AB'[i])+'</td><td>'+fee+'</td><td>'+Math.round(m*10000)+' bp</td><td>'+money(cost)+'</td><td>'+money(net)+'</td></tr>').join('')+'</tbody></table>'
+  $('#quote').innerHTML='<p>'+label+' · '+t('目的地系统示例','Local system example')+' <a href="'+langPath('systems/15/'+(trip.dst+1))+'">'+target[0]+' ↗</a></p><p>'+target[en?8:7]+'</p><small>'+t('虚构报价，费用另付。虚线为报文，金线为当地记账顺序，实际路径依银行安排而定。','Fictional quotes with fees on top. Dashes show messages, gold shows local entries. Actual routes vary.')+'</small><table><thead><tr>'+[t('方案','Plan'),t('费','Fee'),t('加价','Markup'),t('支出','Debit')+' '+from,t('到账','Credit')+' '+to].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+quoteTrip().map(([fee,m,net,cost],i)=>'<tr><td>'+('AB'[i])+'</td><td>'+fee+'</td><td>'+Math.round(m*10000)+' bp</td><td>'+money(cost)+'</td><td>'+money(net)+'</td></tr>').join('')+'</tbody></table>'
  }
  document.querySelectorAll('[data-trip]').forEach(el=>el.oninput=()=>{
   if(!el.value||!el.checkValidity()){el.reportValidity();return}
@@ -136,7 +187,15 @@ function mountEarth(){
  function tick(now){
   if(!canvas.isConnected)return
   if(now-last>45&&!document.hidden){
-   if(moving&&!hover&&!drag){lon+=.0018;phase=(phase+.011)%1;paint()}
+   if(running&&!drag){
+    phase+=Math.min(120,now-last)/4500
+    if(phase>=1){
+     if(step===steps.length-1){running=false;showStep(step)}
+     else showStep(step+1)
+    }
+    if(moving&&!hover)lon+=.00036*cos((step+phase)*Math.PI)
+    paint()
+   }
    if(Date.now()-minute>=30000){minute=Date.now();clocks()}
    last=now
   }
@@ -162,7 +221,7 @@ function mountEarth(){
   return [480+r*(x*cos(lon)-z*sin(lon)),420-r*(y*cos(lat)-d*sin(lat)),y*sin(lat)+d*cos(lat)]
  }
  canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();moving=false;lon+=e.key==='ArrowRight'?.15:e.key==='ArrowLeft'?-.15:0;lat=Math.min(1.5,Math.max(-1.5,lat+(e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0)));paint()}
- panel.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{
+ panel.querySelectorAll('.earthbar button').forEach((el,i)=>el.onclick=()=>{
   if(i===3){if(document.fullscreenElement)document.exitFullscreen();else if(panel.requestFullscreen)panel.requestFullscreen().catch(()=>panel.classList.toggle('wide'));else panel.classList.toggle('wide');return}
   if(i===2){scale=1;moving=!matchMedia('(prefers-reduced-motion: reduce)').matches;center()}
   else scale=Math.max(.74,Math.min(2,scale+(i?1:-1)*.15))

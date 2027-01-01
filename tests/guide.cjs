@@ -148,3 +148,8 @@ assert.equal(run('quoteTrip()[0][3]'),100010)
 assert.equal(run('dilemmas.length'),8)
 assert.ok(run('ixModels.every(m=>Number.isFinite(m.at(-2)(...m.slice(2,-2).map(item=>item[1]))))'))
 console.log('Interactive routes and models passed')
+
+assert.equal(run("transferSteps().map(r=>r[0]).join(',')"),'debit,message,nostro,settle,credit')
+assert.ok(run("transferSteps()[3][2].includes('−USD 100,000') && transferSteps()[3][2].includes('+USD 100,000')"))
+assert.ok(run("trip.dst=2;transferSteps()[1][0]==='fx' && transferSteps().at(-1)[2].includes('GBP 79,840')"))
+run('trip.dst=0')
