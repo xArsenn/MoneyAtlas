@@ -73,7 +73,14 @@ function readerPage(){
  <a class="ma-practice" href="${langPath(r.related)}">${t('回到相关演示','Open the related example')} →</a>
  <div class="ma-refs"><h2>${t('依据与延伸阅读','Sources and further reading')}</h2>
  <div>${t('文中的金额、时间和分录均为教学假设。以下资料用于核对机制与规则。','Amounts, timings and entries are illustrative. These references document the underlying mechanisms and rules.')}</div>
+ ${location.protocol==='https:'?'<a href="'+(en?'en':'zh')+'/read-'+r.id+'/">'+t('独立阅读页','Standalone article')+' ↗</a>':''}
  <ul>${r.refs.map(citeCase).join('')}</ul></div>
  <a class="ma-next" href="${langPath('read/'+next.id)}"><small>${t('下一篇','Continue')}　/　${studyNumber(next.id)}</small><strong>${guideT(next.title)} →</strong></a>
  </article></div>`
+}
+
+function insightBlock(){
+ const [zh,enTitle,copy,eng]=guideInsights[guideNo][guideItem]
+ const wait=guideNo===25&&riskAnswers[guideItem]===null
+ return (wait?'':`<section class="ma-why"><h2>${t(zh,enTitle)}</h2><p>${t(copy,eng)}</p></section>`)+studyLink()
 }

@@ -32,11 +32,14 @@ for(const [code,pin,institution] of marketBanks){
 markets.push(['CA','加拿大','Canada','CAD','Lynx','Payments Canada · 加拿大支付协会','lynx',null,'参与金融机构通过 Lynx 逐笔全额结算加元电汇。','Participating institutions use Lynx to settle Canadian dollar wires individually in real time.'],
  ['SG','新加坡','Singapore','SGD','FAST','Association of Banks in Singapore · ABS · 新加坡银行公会','fast',null,'参与银行的客户可通过 FAST 在新加坡境内近乎实时地转账新元。','Customers of participating banks can transfer Singapore dollars domestically in near real time.'])
 let directoryQuery='', otherLayer=2, selectedMarket='CN'
+function marketStudy(code){
+ return (['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK','BG'].includes(code)?'eu':code.toLowerCase())
+}
 function marketMatches(){
  const words=normal(directoryQuery.trim()).split(' ')
  return markets.filter(m=>{
-  const terms=normal([...m,...(m.extra||[]),m[0]==='CN'?'人民币 人民币跨境支付系统':m[0]==='US'?'美元 美国清算所':m[4]==='SEPA'?'欧元':''].join(' '))
-  return words.every(q=>/^[a-z]{2}$/.test(q)?terms.split(' ').includes(q):terms.includes(q))
+  const terms=normal([...m,handbook[marketStudy(m[0])]?.tags||"",...(m.extra||[]),m[0]==='CN'?'人民币 人民币跨境支付系统':m[0]==='US'?'美元 美国清算所':m[4]==='SEPA'?'欧元':''].join(' '))
+  return words.every(q=>q==='sepa'?m[4]==='SEPA':/^[a-z]{2}$/.test(q)?terms.split(' ').includes(q):terms.includes(q))
  })
 }
 function displayMarket(code){
@@ -44,8 +47,9 @@ function displayMarket(code){
  const m=markets.find(a=>a[0]===code)
  const detail=document.getElementById('g-market')
  if(!m){detail.innerHTML='';return}
+ const extra=handbook[marketStudy(code)]
  const records=m.extra?[m,m.extra]:[m]
- detail.innerHTML='<small>'+m[0]+'　/　'+t('市场速查','Market profile')+'</small><h3>'+t(m[1],m[2])+'</h3>'+records.map(row=>{
+ detail.innerHTML='<small>'+m[0]+'　/　'+t('市场速查','Market profile')+'</small><h3>'+t(m[1],m[2])+'</h3>'+(extra?'<p>'+choose(extra.lead)+'</p>'+fieldLink(marketStudy(code)):'')+records.map(row=>{
   const [id,,,ccy,network,body,ref,pin,cn,eng]=row
   const text=ref==='sepa'?t('在 SEPA 地理范围内。EUR 为该方案的支付币种。办理前仍需核实双方银行的具体方案和可达性。','Within SEPA’s geographic scope. EUR is the scheme currency. Verify the exact scheme and reachability with both providers.'):t(cn,eng)
   const open=Number.isInteger(pin)?'<a href="'+langPath('systems/15/'+(pin+1))+'">'+t('在地图中查看','View on globe')+' ↗</a>':''

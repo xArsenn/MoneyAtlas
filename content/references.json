@@ -1,0 +1,252 @@
+{
+  "qr0": {
+    "name": "The What, Why and How of EMV® QR Codes™ | EMVCo",
+    "url": "https://www.emvco.com/news-publications/the-what-why-and-how-of-emv-qr-codes/",
+    "checked": "2027-01-01"
+  },
+  "tap0": {
+    "name": "EMV® Contactless Chip | EMVCo",
+    "url": "https://www.emvco.com/emv-technologies/emv-contactless-chip/",
+    "checked": "2027-01-01"
+  },
+  "qr2": {
+    "name": "EMV® Payment Tokenisation | EMVCo",
+    "url": "https://www.emvco.com/emv-technologies/payment-tokenisation/",
+    "checked": "2027-01-01"
+  },
+  "qr4": {
+    "name": "Transaction Details Reports: A Guide | Stripe",
+    "url": "https://stripe.com/gb/resources/more/transaction-details-reports",
+    "checked": "2027-01-01"
+  },
+  "eu3": {
+    "name": "The Single Euro Payments Area explained | European Payments Council",
+    "url": "https://www.europeanpaymentscouncil.eu/about-sepa",
+    "checked": "2027-01-01"
+  },
+  "eu1": {
+    "name": "What is T2?",
+    "url": "https://www.ecb.europa.eu/paym/target/t2/html/index.en.html",
+    "checked": "2027-01-01"
+  },
+  "ops0": {
+    "name": "What is a Unique End-to-end Transaction Reference (UETR)? | Swift",
+    "url": "https://www.swift.com/payments/what-unique-end-end-transaction-reference-uetr",
+    "checked": "2027-01-01"
+  },
+  "safe0": {
+    "name": "国家外汇管理局关于进一步优化贸易外汇业务管理的通知",
+    "url": "https://www.safe.gov.cn/safe/2024/0407/24229.html",
+    "checked": "2027-01-01"
+  },
+  "safe2": {
+    "name": "企业会计准则第19号——外币折算",
+    "url": "https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/200806/t20080618_46229.htm",
+    "checked": "2027-01-01"
+  },
+  "us0": {
+    "name": "Fedwire® Funds Service | Federal Reserve Financial Services",
+    "url": "https://www.frbservices.org/financial-services/fedwire-funds-service/",
+    "checked": "2027-01-01"
+  },
+  "us3": {
+    "name": "Networks & Services | The Clearing House",
+    "url": "https://www.theclearinghouse.org/payment-systems",
+    "checked": "2027-01-01"
+  },
+  "cn2": {
+    "name": "加入CIPS",
+    "url": "https://www.cips.com.cn/kjjqgs/jrcips/index.shtml",
+    "checked": "2027-01-01"
+  },
+  "us1": {
+    "name": "Federal Reserve Board - Automated Clearinghouse Services",
+    "url": "https://www.federalreserve.gov/paymentsystems/fedach_about.htm",
+    "checked": "2027-01-01"
+  },
+  "fed0": {
+    "name": "About the FedNow® Service | Federal Reserve Financial Services",
+    "url": "https://www.frbservices.org/financial-services/fednow-service/about-fednow-service/",
+    "checked": "2027-01-01"
+  },
+  "eu4": {
+    "name": "EPC rulebook and IGs to implement the SCT Inst scheme | European Payments Council",
+    "url": "https://www.europeanpaymentscouncil.eu/what-we-do/epc-payment-schemes/sepa-instant-credit-transfer-sct-inst/sepa-instant-credit-transfer",
+    "checked": "2027-01-01"
+  },
+  "fx0": {
+    "name": "Foreign Exchange Risk",
+    "url": "https://www.trade.gov/foreign-exchange-risk",
+    "checked": "2027-01-01"
+  },
+  "ops3": {
+    "name": "Payments API — Developer Resources",
+    "url": "https://interact.hsbc.com/developer/payments/",
+    "checked": "2027-01-01"
+  },
+  "ops6": {
+    "name": "ISO 20022 Message Definitions | ISO20022",
+    "url": "https://www.iso20022.org/iso-20022-message-definitions?search=pain",
+    "checked": "2027-01-01"
+  },
+  "ops4": {
+    "name": "ISO 20022 Message Definitions | ISO20022",
+    "url": "https://www.iso20022.org/iso-20022-message-definitions?search=camt",
+    "checked": "2027-01-01"
+  },
+  "more2": {
+    "name": "Effective cash positioning: Cash management tools and techniques - Hub",
+    "url": "https://hub.treasurers.org/effective-cash-positioning-cash-management-tools-and-techniques/",
+    "checked": "2027-01-01"
+  },
+  "qr5": {
+    "name": "How Treasury Reconciliation Works for Businesses | Stripe",
+    "url": "https://stripe.com/en-sg/resources/more/treasury-reconciliation",
+    "checked": "2027-01-01"
+  },
+  "more0": {
+    "name": "Bedrock of treasury: Cash-flow forecasting - Hub",
+    "url": "https://hub.treasurers.org/bedrock-of-treasury-cash-flow-forecasting/",
+    "checked": "2027-01-01"
+  },
+  "trade3": {
+    "name": "Letter of Credit",
+    "url": "https://www.trade.gov/letter-credit",
+    "checked": "2027-01-01"
+  },
+  "trade2": {
+    "name": "Documentary Collections",
+    "url": "https://www.trade.gov/documentary-collections",
+    "checked": "2027-01-01"
+  },
+  "trade1": {
+    "name": "The Trade Finance Guide: A Quick Reference for U.S. Exporters - 2022 Edition",
+    "url": "https://www.trade.gov/sites/default/files/2022-07/Trade_Finance_Guide_2022.pdf#page=9",
+    "checked": "2027-01-01"
+  },
+  "more3": {
+    "name": "DEPARTMENT OF THE TREASURY",
+    "url": "https://ofac.treasury.gov/system/files/126/framework_ofac_cc.pdf#page=1",
+    "checked": "2027-01-01"
+  },
+  "cn1": {
+    "name": "系统介绍",
+    "url": "https://www.cncc.cn/zfqszs/zfqsxtjj/201806/t20180611_487.html",
+    "checked": "2027-01-01"
+  },
+  "us4": {
+    "name": "Real Time Payments | The Clearing House",
+    "url": "https://www.theclearinghouse.org/payment-systems/rtp",
+    "checked": "2027-01-01"
+  },
+  "eu0": {
+    "name": "What is TIPS?",
+    "url": "https://www.ecb.europa.eu/paym/target/tips/html/index.en.html",
+    "checked": "2027-01-01"
+  },
+  "hk0": {
+    "name": "Hong Kong Monetary Authority - Payment Systems",
+    "url": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/financial-market-infrastructure/payment-systems/",
+    "checked": "2027-01-01"
+  },
+  "hk1": {
+    "name": "Hong Kong Monetary Authority - Faster Payment System (FPS)",
+    "url": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/financial-market-infrastructure/faster-payment-system-fps",
+    "checked": "2027-01-01"
+  },
+  "hk3": {
+    "name": "HKICL | Overview",
+    "url": "https://www.hkicl.com.hk/eng/fps/about_fps/overview.php",
+    "checked": "2027-01-01"
+  },
+  "uk0": {
+    "name": "Payment and settlement | Bank of England",
+    "url": "https://www.bankofengland.co.uk/payment-and-settlement",
+    "checked": "2027-01-01"
+  },
+  "uk1": {
+    "name": "Access to UK Payment Schemes",
+    "url": "https://www.bankofengland.co.uk/-/media/boe/files/markets/other-market-operations/accessfornonbankpaymentserviceproviders#page=4",
+    "checked": "2027-01-01"
+  },
+  "sg0": {
+    "name": "PayNow",
+    "url": "https://www.mas.gov.sg/development/e-payments/paynow",
+    "checked": "2027-01-01"
+  },
+  "sg2": {
+    "name": "FAST",
+    "url": "https://www.abs.org.sg/e-payments/fast",
+    "checked": "2027-01-01"
+  },
+  "sg3": {
+    "name": "GIRO",
+    "url": "https://www.abs.org.sg/e-payments/giro",
+    "checked": "2027-01-01"
+  },
+  "jp0": {
+    "name": "What is the BOJ-NET? : 日本銀行 Bank of Japan",
+    "url": "https://www.boj.or.jp/en/about/education/oshiete/kess/i10.htm",
+    "checked": "2027-01-01"
+  },
+  "jp1": {
+    "name": "Zengin System | Zengin - net | Japanese Banks' Payment Clearing Network",
+    "url": "https://www.zengin-net.jp/en/zengin_net/zengin_system/",
+    "checked": "2027-01-01"
+  },
+  "jp2": {
+    "name": "Outline of Payment and Settlement Systems : 日本銀行 Bank of Japan",
+    "url": "https://www.boj.or.jp/en/paym/outline/",
+    "checked": "2027-01-01"
+  },
+  "ch2": {
+    "name": "The Swiss Interbank Clearing (SIC) payment system - Report on the SIC System and Disclosure Report 2024",
+    "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/sicsystem-disclosure/sicsystem-disclosure-all/sicsystem_disclosure_2024/publications0_en/sicsystem_disclosure_2024.en.pdf#page=14",
+    "checked": "2027-01-01"
+  },
+  "ch1": {
+    "name": "Instruction sheet on admission to the SIC system and sight deposit accounts",
+    "url": "https://www.snb.ch/dam/jcr%3A76cdd7c1-828e-47eb-8d5f-d580fdc1881e/sicgiro_access_2023.en.pdf#page=1",
+    "checked": "2027-01-01"
+  },
+  "ca2": {
+    "name": "Payment systems | Payments Canada",
+    "url": "https://www.payments.ca/systems-services/payment-systems?field_category_type=All&field_rules_type=1",
+    "checked": "2027-01-01"
+  },
+  "ca3": {
+    "name": "Directories | Payments Canada",
+    "url": "https://www.payments.ca/payment-resources/directories?field_directory_type=13&hsa_src=x%3Fhsa_acc%3D8521105301%3Fhsa_acc%3D8521105301&keyword=&order=administrative_area&sort=asc",
+    "checked": "2027-01-01"
+  },
+  "au0": {
+    "name": "About RITS | RBA",
+    "url": "https://www.rba.gov.au/payments-and-infrastructure/rits/about.html",
+    "checked": "2027-01-01"
+  },
+  "au1": {
+    "name": "The New Payments Platform | RBA",
+    "url": "https://www.rba.gov.au/payments-and-infrastructure/new-payments-platform/about-npp.html",
+    "checked": "2027-01-01"
+  },
+  "meps": {
+    "name": "MAS Electronic Payment System (MEPS+)",
+    "url": "https://www.mas.gov.sg/regulation/payments/meps",
+    "checked": "2027-01-01"
+  },
+  "gbb": {
+    "name": "About Us - Pay.UK",
+    "url": "https://www.wearepay.uk/who-we-are/",
+    "checked": "2027-01-01"
+  },
+  "ap": {
+    "name": "4. Account-to-account Payments | Review of Payments System Regulation – Issues Paper | RBA",
+    "url": "https://www.rba.gov.au/payments-and-infrastructure/regulatory-reviews/review-of-payments-system-regulation-2026/2026-06/account-to-account-payments.html",
+    "checked": "2027-01-01"
+  },
+  "iso": {
+    "name": "International Bank Account Number (IBAN) | Swift",
+    "url": "https://www.swift.com/standards/data-standards/iban-international-bank-account-number",
+    "checked": "2027-01-01"
+  }
+}

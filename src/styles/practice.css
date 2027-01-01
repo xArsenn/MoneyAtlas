@@ -1,0 +1,42 @@
+/* Reader and desk */
+.pathways,.tasks{display:flex;align-items:stretch;flex-wrap:wrap;gap:16px}
+.pathways{padding:22px 0;border-block:1px solid #9b8b72}
+.pathways a,.tasks a,.fieldlink,.fieldbook a{color:#844323;text-decoration:none}
+.pathways a{display:flex;align-items:center;flex:1 1 250px;gap:18px;padding:12px;color:#435b54;font-size:15px;line-height:1.55}
+.pathways svg{width:52px;flex:none;color:#96502c}
+.pathways strong{display:block;color:#113638;font:600 22px/1.6 Georgia,'Songti SC',serif}
+.pathways a:hover,#matches summary:hover{background:#eaece3}
+.tasks{gap:0 24px;margin:6px auto 20px}
+.tasks a,.fieldlink{display:block;padding:11px 0;line-height:1.55;font-size:16px}
+.fieldbook,.pathways,.tasks{overflow-wrap:anywhere}
+.fieldbook{max-width:780px;margin:42px auto 88px;font:18px/1.95 system-ui,sans-serif;color:#163a39}
+.fieldbook h1,.fieldbook h2,.study>h1,.library h1{font:600 clamp(30px,4vw,49px)/1.35 Georgia,'Songti SC',serif;letter-spacing:.015em;margin:15px 0 24px}
+.fieldbook h2{font-size:clamp(22px,3vw,29px);margin:38px 0 9px}
+.fieldbook p{font:inherit;margin:0 0 18px}
+.fieldbook .standfirst{padding:0 0 24px;font-size:1.11em;border-bottom:1px solid #aeb7ac}
+.fieldbook aside{margin:38px 0 22px;padding:22px;background:#e9ede4;font-size:15px}
+.fieldbook aside h2{margin-top:0;font-size:20px}
+.fieldbook small{color:#924825;letter-spacing:.12em;font-size:13px}
+.fieldbook a:hover,.tasks a:hover{text-decoration:underline}
+.fieldbook form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}
+.fieldbook input,.fieldbook select{width:100%;box-sizing:border-box;background:#fffdf7;border:1px solid #87988e;font:inherit;color:inherit;padding:7px}
+.fieldbook output{display:block;padding:16px;margin:16px 0;background:#e8eee6}
+.fieldbook .fieldlink{border-bottom:1px solid #c4c8ba}
+#matches details{border-bottom:1px solid #bac3b7}
+#matches summary{cursor:pointer;padding:18px 10px;font-size:18px;color:#163a39}
+.large-type .fieldbook{font-size:22px}
+header nav button{min-height:44px}
+@media(max-width:880px){
+ header nav{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;gap:12px}
+ header nav button{font-size:14px;white-space:nowrap}
+ .fieldbook{margin:28px auto 50px;font-size:17px}
+ .pathways{gap:0;padding:10px 0}
+ .pathways a{padding:10px 4px}
+ .pathways strong{font-size:19px}
+ .pathways svg{width:41px}
+ .tasks{gap:0 16px}
+ main small:not(.world small){font-size:13px}
+ main button:not(.pin,.world button),.tasks a{min-height:44px}
+ .fieldbook aside{padding:16px}
+}
+@media print{.tasks,header,footer,.fieldbook button{display:none!important}.fieldbook{margin:0}}

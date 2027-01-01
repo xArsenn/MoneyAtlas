@@ -15,10 +15,10 @@ function go(p,n=0){
 function draw(){
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
-document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','guide','motion','cinema','reader'][page]
-let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore'),guideT(guideChapters[guideNo-18]),wordsFor(films[film][0]),guideT(scenes[sceneId].name),guideT(readings[studyId-1].title)]
+document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','guide','motion','cinema','reader','field','field','field','field','field'][page]
+let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore'),guideT(guideChapters[guideNo-18]),wordsFor(films[film][0]),guideT(scenes[sceneId].name),guideT(readings[studyId-1].title),choose(handbook[fieldSlug].title),t('场景','Scenarios'),t('工具','Tools'),t('更新','Updates'),t('页面未找到','Page not found')]
 $('header').innerHTML=topbar()
-$('footer').innerHTML='<span>MoneyAtlas　/　26</span>'+t('货币与金融运行图鉴','An atlas of money and finance')+'<a href="https://github.com/xArsenn/MoneyAtlas" target="_blank" rel="noopener">GitHub ↗</a>'
+$('footer').innerHTML='<span>MoneyAtlas</span>'+t('货币与金融运行图鉴','An atlas of money and finance')+'<a href="https://github.com/xArsenn/MoneyAtlas" target="_blank" rel="noopener">GitHub ↗</a>'
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
     t('© 2026 xArsenn 与 MoneyAtlas 贡献者。代码采用 MIT。原创文章与词条采用 ','© 2026 xArsenn and MoneyAtlas contributors. Code uses MIT. Original articles and entries use ')+
     '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'+
@@ -37,6 +37,11 @@ if(page===10)renderGuide()
 if(page===11)filmPage()
 if(page===12)renderCinema()
 if(page===13)m.innerHTML=readerPage()
+if(page===14)m.innerHTML=renderField(fieldSlug,en)+(location.protocol==='https:'?'<a class="fieldlink" href="'+(en?'en':'zh')+'/'+fieldSlug+'/">'+t('独立阅读页','Standalone page')+' ↗</a>':'')
+if(page===15)m.innerHTML=practiceIndex()
+if(page===16){m.innerHTML=treasuryTools();refreshTools()}
+if(page===17)m.innerHTML=updates()
+if(page===18)m.innerHTML='<article class="fieldbook"><h1>'+t('页面未找到','Page not found')+'</h1>'+btn(t('打开搜索','Search'),'openIndex(true,0)','cta')+' '+btn(t('返回首页','Home'),'go(0)')+'</article>'
 if(page===5)renderCatalogue()
 if(page===6)renderLedger()
 if(page===7)renderHistory()
@@ -63,7 +68,12 @@ if(page==2){let a=terms[term];m.innerHTML='<div class="library"><aside><small>'+
     +'<div class="row">'
     +btn('← '+t('查看对应步骤','View this step'),'go(1,'+a[4]+')')+btn(terms[(term+1)%5][0]+' →','go(2,'+((term+1)%5)+')')
     +'</div></article></div>'}
-if(page>1&&page!==9&&page!==10&&page!==13)m.insertAdjacentHTML?.('beforeend',studyLink())
+if(page!==1&&m.querySelector('h2')&&!m.querySelector('h1')){
+ const old=m.querySelector('h2'),title=document.createElement('h1')
+ title.innerHTML=old.innerHTML
+ old.replaceWith(title)
+}
+if(page>1&&page<14&&page!==9&&page!==10&&page!==13)m.insertAdjacentHTML?.('beforeend',studyLink())
 if(page!=1){
   restoreFocus(action)
   return

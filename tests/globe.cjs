@@ -12,7 +12,7 @@ async function check(){
   await p.selectOption('#arrival','1')
   await p.selectOption('#origin','3')
   assert.equal(await p.innerText('#orbit h3'),'Pix')
-  await p.click('#playGeo')
+  assert.equal(await p.locator('#playGeo').count(),0)
   await p.locator('#orbit canvas').press('ArrowRight')
   await p.click('#centerGeo')
   await p.goto(url('compare.html'))

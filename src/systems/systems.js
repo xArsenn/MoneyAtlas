@@ -128,8 +128,8 @@ function renderStudy(){
  if(i===6&&filter!==-1&&rails[rail][6]!==filter)filter=-1
  const links=refs[i]||[]
  const body=i===6?atlasMap():i===5?digitalMoney():i===2?compareRails():exercise()
- $('main').innerHTML='<article class="study"><small>MONEYATLAS　 /　 '+t('货币与金融体系','MONEY & FINANCIAL SYSTEMS')+'</small><div class="choices chapters">'+course.map((a,j)=>switcher(String(9+j).padStart(2,'0')+'　'+t(a[2],a[3]),'lesson('+j+')',j===i)).join('')+'</div><h2>'+t(...course[i])+'</h2>'+body+
- '<div class="notes">'+t('教学模拟 · 资料核验 2026-12-27','Illustrative models · Sources reviewed 2026-12-27')+'　'+links.map((a,j)=>j%2?'':linkOut(a,links[j+1])).join('　')+'</div>'+
+ $('main').innerHTML='<article class="study"><small>MONEYATLAS　 /　 '+t('货币与金融体系','MONEY & FINANCIAL SYSTEMS')+'</small><div class="choices chapters">'+course.map((a,j)=>switcher(t(a[2],a[3]),'lesson('+j+')',j===i)).join('')+'</div><h2>'+t(...course[i])+'</h2>'+body+
+ '<div class="notes">'+t('教学模拟 · 参考资料待复核','Illustrative models · References pending review')+'　'+links.map((a,j)=>j%2?'':linkOut(a,links[j+1])).join('　')+'</div>'+
  '<div class="nextstudy">'+btn('← '+t('首页','Home'),'go(0)')+btn(t(...course[(i+1)%7].slice(2))+' →','lesson('+((i+1)%7)+')')+'</div></article>'
  if(i===6) mountGlobe()
  if(nums[i].length)refreshStudy()

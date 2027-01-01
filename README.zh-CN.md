@@ -1,78 +1,31 @@
 [English](README.md) · **简体中文**
 
-<h1 align="center"><img src="assets/masthead.webp" alt="MoneyAtlas" width="100%"></h1>
+![MoneyAtlas](assets/masthead.webp)
 
-**[打开网站](https://xarsenn.github.io/MoneyAtlas/#/zh/home) · [全站目录](https://xarsenn.github.io/MoneyAtlas/#/zh/explore) · [全球地图](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/15) · [第二轮专题](ROADMAP.zh-CN.md#第二轮)**
+# MoneyAtlas 货币与资金运行图鉴
 
-一部中英双语的交互式金融图鉴，沿着资金流动的路径，讲清全球金融体系如何运转。
+[进入首页](https://xarsenn.github.io/MoneyAtlas/#/zh/home) · [财务场景](https://xarsenn.github.io/MoneyAtlas/#/zh/tasks) · [市场目录](https://xarsenn.github.io/MoneyAtlas/#/zh/guide/20/1) · [工具](https://xarsenn.github.io/MoneyAtlas/#/zh/tools) · [更新与校核](https://xarsenn.github.io/MoneyAtlas/#/zh/changes)
 
-按 `/` 或 `Ctrl/⌘ + K` 打开搜索。试试“银企直连”“H2H”或“Fedwire”。可按专题、支付路径、汇款步骤、金融词条、基础设施、专题指南筛选，按上下键选择，回车打开。阅读时点击 Aa 放大正文。搜索在本地进行，刷新后不保留关键词。
+从顾客付款到门店收到结算款，从出口发票到银行入账，沿着一笔钱查看指令、账簿、凭证与异常处理。正文可连续阅读，账簿和计算练习按需使用。
 
-第 26 版整合了 9 个专题章节。可从首页章节栏进入，也可搜索 117 个条目。8 个案例均可切换数值变化和业务流程两种视图，各视图先给出全貌，再连续展示完整过程。中英文共用本浏览器的收藏与已读记录，记录中不含模拟金额。
+- [一杯 30 元的咖啡，扫码和拍卡有何不同？](https://xarsenn.github.io/MoneyAtlas/zh/coffee/)
+- [德国客户付足 10 万欧元，为什么少到 25 欧元？](https://xarsenn.github.io/MoneyAtlas/zh/de-cn/)
+- [银企直连超时怎么办？](https://xarsenn.github.io/MoneyAtlas/zh/connect/)
+- [全球支付系统地图](https://xarsenn.github.io/MoneyAtlas/#/zh/systems/15)
 
-按[离线打包说明](docs/release.md)可将主站和汇款计算器合并为一个 HTML 文件。打开外部资料和主动刷新汇率需要联网。
+目录收录 50 个市场，另有 10 个重点市场及区域指南，其中欧元区按区域介绍。企业和金额为虚构示例。银行准入、时效、监管和财税处理需要按交易实际情况复核。
 
-第 23–26 章提供国际收支双边账簿、4 个金融计算器、5 个资金风险情境以及 16 个节点的关系图谱。试着减少流动性实验中的上午收款，看看为什么日终余额为正，中午依然可能无法按时付款。
+## 构建和参与
 
-第 18–22 章涵盖货币史时间轴、银行账簿变化、50 个市场的支付目录以及 8 个企业和个人支付案例。搜索“布雷顿森林”“代理行”或“ACH”即可进入。
+直接打开 index.html 即可阅读交互版。使用 Node 24.22.3 和 npm 构建独立文章与离线版。
 
-**[支付路径目录](docs/routes.zh-CN.md) · 4 个案例，9 条演示路径**
+```sh
+npm ci
+npx playwright install chromium
+npm run build
+npm test
+```
 
-在交互版中打开“支付路径”，按地区、币种、原付款方和交易类型筛选。试试搜索“银企直联”或“退款”。
+编辑 [双语内容](content/) 后运行构建。Astro 输出中英文页面，Zod 校验实务数据，Pagefind 为构建包生成索引。GitHub Pages 从根目录发布，包括生成的 zh/ 和 en/。主页与离线版使用本地双语搜索。参见[发布说明](docs/release.md)与[测试说明](tests/README.md)。
 
-**深圳的银行说“已汇出”，纽约的供应商说“还没到账”。双方说的都可能是真的吗？**
-
-跟随[一笔 10 万美元的汇款](cases/wire.zh-CN.md)，翻开企业和银行的账簿。沿途留意三个不同的时点——付款指令送达、银行之间完成结算、供应商账户入账。
-
-**案例 02 · [20 笔供应商付款，1 笔状态未知](cases/suppliers.zh-CN.md)**
-
-打开首页的“企业付款”案例，比较网银、批量文件和银企直联，查证原单并核对流水。
-
-**案例 03 · [刷卡后额度已降，为什么账单没变？](cases/card.zh-CN.md)**
-
-打开首页的“银行卡”案例，改变消费金额，比较正常入账、授权撤销与出账后退款。
-
-**案例 04 · [付给供应商 1 万美元，哪家银行的准备金会变？](cases/ledger.zh-CN.md)**
-
-打开“账簿实验室”，切换同行与跨行，逐家查看五套账簿的借贷分录。
-
-**金融文明 01 · [纽约清算所为什么要传递空白小票？](cases/clearing.zh-CN.md)**
-
-核对 1910 年报告里的小票样式，再拖动三笔金额，尝试把 240 美元的应付款轧差为 40 美元。
-
-**[开放数据 · 字段与示例](data/README.zh-CN.md)**
-
-在账簿实验室应用金额，或在金融文明中拖动滑块，即可下载当前结果的 CSV 和 JSON。
-
-## 运行交互版
-
-[项目结构](docs/architecture.md) · [汇款成本比较](compare.html)
-
-从 GitHub 下载仓库 ZIP 并解压，保留完整目录，双击 [index.html](index.html)。无须安装软件、启动服务器或注册账户。右上角可以切换语言。
-
-试着在[汇款第 04 步](https://xarsenn.github.io/MoneyAtlas/#/zh/wire/4)展开账簿，比较两条记录，点开 Fedwire 词条再返回。此时，要确认供应商已收款，你还缺哪份凭证？
-
-[分批计划](ROADMAP.zh-CN.md) · [测试方法](tests/README.md) · [离线打包与发布检查](docs/release.md)
-
-## 使命
-
-从读者熟悉的交易出发，把每一步讲清楚。谁做了决定？传递了什么信息？谁的账户余额变了？
-
-## 愿景
-
-让读者从银行流水中的一行记录出发，追溯背后的金融机构与制度，查证原始资料，比较完成同一笔支付的不同方案。
-
-## 第一期导读
-
-| 想了解什么 | 从这里开始 |
-| --- | --- |
-| 跨境汇款如何完成 | [案例 01 · 从深圳到纽约](cases/wire.zh-CN.md) |
-| 查找主题或补充选题 | [图鉴目录](docs/map.zh-CN.md) |
-| 网站的徽标、视觉与交互设计 | [品牌标志与设计规范](docs/design.zh-CN.md) |
-| 核对资料或贡献案例 | [贡献指南](CONTRIBUTING.zh-CN.md) |
-
-## 授权与署名
-
-[代码 · MIT](LICENSE)　｜　[原创文章 · CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)　｜　[适用范围与图像说明](RIGHTS.zh-CN.md)
-
-当前提供跨境汇款、企业付款、信用卡消费与转账记账四个模拟案例。页面使用根据选定徽章制作的横版衍生图。
+[代码 MIT](LICENSE) · [原创文章 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [署名与插图范围](RIGHTS.zh-CN.md)

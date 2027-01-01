@@ -1,0 +1,15 @@
+{
+  "name": "moneyatlas",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/content.cjs && astro build && pagefind --site site-dist && node scripts/package.cjs && node scripts/publish.cjs",
+    "test": "node scripts/test.cjs"
+  },
+  "devDependencies": {
+    "astro": "7.5.8",
+    "pagefind": "1.6.0",
+    "playwright": "1.62.1",
+    "zod": "4.6.7",
+    "typescript": "7.1.2"
+  }
+}

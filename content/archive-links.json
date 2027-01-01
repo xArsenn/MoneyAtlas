@@ -1,0 +1,110 @@
+{
+  "bis": [
+    "BIS",
+    "https://www.bis.org/publ/arpdf/ar2025e3.htm"
+  ],
+  "swift": [
+    "Swift",
+    "https://www.swift.com/about-us/who-we-are"
+  ],
+  "fed": [
+    "Federal Reserve",
+    "https://www.federalreserve.gov/paymentsystems/fedfunds_about.htm"
+  ],
+  "track": [
+    "Swift",
+    "https://www.swift.com/payments/what-unique-end-end-transaction-reference-uetr"
+  ],
+  "loans": [
+    "Bank of England",
+    "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy"
+  ],
+  "intra": [
+    "BCBS · Liquidity",
+    "https://www.bis.org/media-releases/20130411-framework-monitoring-tools-intraday-liquidity-management-issued-basel-committee"
+  ],
+  "pfmi": [
+    "CPMI–IOSCO",
+    "https://www.bis.org/committees/cpmi/pfmi/overview"
+  ],
+  "cip": [
+    "BIS · CIP",
+    "https://www.bis.org/publications/cip-fx-swaps-cross-currency-swaps-and-factors-move-basis"
+  ],
+  "fx": [
+    "ECB",
+    "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/role_of_exchange_rates.en.html"
+  ],
+  "pvp": [
+    "BIS · PvP",
+    "https://www.bis.org/publications/qr-202212/fx-settlement-risk-unsettled-issue"
+  ],
+  "file": [
+    "HSBCnet",
+    "https://connect-content.us.hsbc.com/hsbc_pcm/onetime/2016/February/16_ut_verify_payment_status.html"
+  ],
+  "upload": [
+    "HSBC",
+    "https://www.hsbcnet.com/-/media/hsbcnet/client-transition/hsbcnet-file-upload-guide.pdf#page=5"
+  ],
+  "control": [
+    "GAO",
+    "https://www.gao.gov/assets/a76457.html"
+  ],
+  "hold": [
+    "Capital One",
+    "https://www.capitalone.com/help-center/credit-cards/card-pending-transactions/"
+  ],
+  "refund": [
+    "Stripe",
+    "https://docs.stripe.com/refunds"
+  ],
+  "bpm": [
+    "IMF · BPM6 `2",
+    "https://data.imf.org/-/media/iData/External-Storage/Documents/73FBCD5B6CDE4D289C60B9B0CAA40622/en/2-bpm6.pdf#page=29"
+  ],
+  "imf8": [
+    "IMF · BPM6 `8",
+    "https://www.elibrary.imf.org/display/book/9781589068124/ch08.xml"
+  ],
+  "act": [
+    "ACT",
+    "https://hub.treasurers.org/effective-cash-positioning-cash-management-tools-and-techniques/"
+  ],
+  "pool": [
+    "J.P. Morgan",
+    "https://www.jpmorgan.com/payments/client-resource-center/cash-concentration-service-enhancements/international"
+  ],
+  "bw": [
+    "Federal Reserve History",
+    "https://www.federalreservehistory.org/essays/bretton-woods-created"
+  ],
+  "end": [
+    "Federal Reserve History",
+    "https://www.federalreservehistory.org/essays/gold-convertibility-ends"
+  ],
+  "fiat": [
+    "ECB",
+    "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_money.en.html"
+  ],
+  "digital": [
+    "BIS · Bulletin 73",
+    "https://www.bis.org/publications/bulletin-73-stablecoins-versus-tokenised-deposits-implications-singleness-money"
+  ],
+  "sepa": [
+    "EPC · SEPA",
+    "https://www.europeanpaymentscouncil.eu/about-sepa"
+  ],
+  "instant": [
+    "EPC · SCT Inst",
+    "https://www.europeanpaymentscouncil.eu/what-we-do/sepa-instant-credit-transfer"
+  ],
+  "tips": [
+    "ECB",
+    "https://www.ecb.europa.eu/paym/target/tips/html/index.en.html"
+  ],
+  "t2": [
+    "ECB",
+    "https://www.ecb.europa.eu/paym/target/t2/html/index.en.html"
+  ]
+}

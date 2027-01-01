@@ -1,0 +1,933 @@
+{
+  "coffee": {
+    "domain": 2,
+    "title": [
+      "一杯 30 元的咖啡，扫码和拍卡有何不同？",
+      "One ¥30 coffee, two ways to pay"
+    ],
+    "tags": "扫码 主扫 被扫 微信 支付宝 拍卡 NFC POS 免密 二维码 QR contactless",
+    "lead": [
+      "早上八点，小林买了杯咖啡，手机提示扣款 30 元。晚上店主在银行流水里搜不到这 30 元。先看小票上的订单 C018，再看当天的结算批次。",
+      "Lin sees a ¥30 charge at breakfast. The owner cannot find ¥30 on the bank statement that night. Start with receipt C018, then look at the payout batch."
+    ],
+    "body": [
+      [
+        "谁扫谁，决定了谁读取付款信息",
+        "Who reads the code?",
+        "主扫时，小林扫柜台的收款码。静态码可能让他自己填金额，动态码可以绑定 C018 和 30 元。被扫时，小林出示付款码，由收银机带上订单和金额请求支付。两种方式都要核对商户名与金额。选择钱包余额还是绑定卡，则要看钱包内的付款设置。",
+        "With a merchant code, Lin scans and may enter the amount or see C018 and ¥30 prefilled. With a consumer code, the till scans Lin’s credential and supplies the order and amount. Check merchant and amount either way. Wallet balance or a linked card depends on the funding selection."
+      ],
+      [
+        "拍一下时，谁同意了这笔交易？",
+        "Who approved the tap?",
+        "假设走在线银行卡授权。终端近距离读取卡或手机的支付凭证和动态交易数据，收单方经卡组织向发卡行请求授权。手机钱包可用支付令牌替代原卡号。有没有输密码取决于设备验证、发卡行和终端规则，不能从一次免密反推通用限额。",
+        "In an online card example the reader obtains payment credentials and dynamic transaction data. The acquirer routes an authorisation through the network to the issuer. A phone may present a payment token. Device verification, terminal and issuer rules affect whether a PIN is requested."
+      ],
+      [
+        "店主为什么只看到一笔 2,952.18 元？",
+        "Why just one ¥2,952.18 deposit?",
+        "假设当天 100 单各 30 元，一单全退，合同按退款后的净额收取 0.6%，按批次舍入。100 × 30 − 30 = 2,970 元，费用 17.82 元，应结 2,952.18 元。授权通过后还要核对清算明细、机构间资金结算和收单方向商户划款。商户划款周期以合同为准。",
+        "Assume 100 sales at ¥30, one full refund and an illustrative 0.6% fee on net sales rounded per batch. ¥2,970 less ¥17.82 gives ¥2,952.18. Trace authorisation to clearing detail, interbank settlement and the separate merchant payout under the contract."
+      ],
+      [
+        "顾客显示成功，收银机却超时",
+        "The till times out",
+        "收银员用 C018 查商户后台，记录渠道交易号和最终状态。若顾客又拍了一次，分别核实两笔是否完成，再对重复成功的一笔发起原路退款。次日把退款号关联原订单，检查是否在下一批扣回。境外消费还要保留签购单币种，对比本币报价和发卡行换汇成本。",
+        "Query C018 at the merchant, record provider IDs and check both attempts before refunding a duplicate through its original channel. Link the refund ID and inspect later batches. Abroad, retain the receipt currency and compare a home-currency quote with issuer conversion costs."
+      ]
+    ],
+    "refs": [
+      "qr0",
+      "tap0",
+      "qr2",
+      "qr4"
+    ]
+  },
+  "de-cn": {
+    "domain": 5,
+    "title": [
+      "德国客户付了 10 万欧元，深圳为什么只收到 99,975？",
+      "A German invoice, €25 short in Shenzhen"
+    ],
+    "tags": "收汇 少到账 扣费 结汇 OUR SHA BEN 退汇 SEPA UETR",
+    "lead": [
+      "深澜制造（虚构）的发票 DE-041 金额为 100,000 欧元。客户发来足额扣款回单，深圳银行入账 99,975 欧元。先把 25 欧元留在差异清单，等证据说明谁该承担。",
+      "Fictional manufacturer Shenlan invoices €100,000 on DE-041. Its customer shows a full debit but Shenzhen credits €99,975. Leave €25 open until the evidence identifies who bears it."
+    ],
+    "body": [
+      [
+        "签约时先确定最终收款账户",
+        "Identify the actual beneficiary account",
+        "若合同指定深圳欧元户，德国付款行可能经欧元代理行调整深圳银行在境外的存款，深圳银行再贷记企业。指令描述付给谁，银行账簿记录谁欠谁。不能仅凭币种推断全程走 SEPA 或 T2。若改收至合资格欧洲账户，核实持有人、当地转账可达性及后续汇回凭证，两段分开计费。",
+        "A German bank might credit the Shenzhen bank’s balance through a euro correspondent. Shenzhen then credits the exporter. Instructions identify the beneficiary while ledgers record obligations. Currency alone proves neither SEPA nor T2 routing. For an eligible European collection account check ownership, reachability and documents for onward remittance. Price the two legs separately."
+      ],
+      [
+        "用三张凭证找出差额",
+        "Locate the break with three documents",
+        "对照付款回单的指令金额、银行费用明细和收款贷记通知。传统费用标记 OUR、SHA、BEN 分别表达付款人承担、双方分担、收款人承担，实际可选值看具体产品。若有 UETR，把它连同币种、起息日交银行追踪。即使费用从本金扣了，合同仍可能要求买方补足。",
+        "Compare the instructed amount, fee advice and beneficiary credit. OUR, SHA and BEN express sender, shared or beneficiary charges where offered. Give the bank the UETR if available, currency and value date. A deduction can still leave a contractual claim on the buyer."
+      ],
+      [
+        "把费用和汇兑损益拆开算",
+        "Separate fees from exchange differences",
+        "假设人民币本位币，应收账面 780,000 元，收款日示例汇率 7.85，卖方承担 25 欧元且已取得扣费凭证。借银行存款 784,803.75 元、财务费用 196.25 元，贷应收账款 780,000 元、汇兑收益 5,000 元。借贷双方都是 785,000 元。若买方应补款，保留 25 欧元应收，不能照抄费用分录。",
+        "Assume a CNY functional currency, a ¥780,000 carrying amount and a receipt rate of 7.85. With documented seller charges debit cash ¥784,803.75 and expenses ¥196.25, credit receivables ¥780,000 and FX gain ¥5,000. Both sides total ¥785,000. Keep €25 receivable if due from the buyer."
+      ],
+      [
+        "收到欧元后再决定是否结汇",
+        "Conversion is a second decision",
+        "若当天按 7.83 全部结汇，人民币实收 782,804.25 元，比刚入账的外币存款折算值少 1,999.50 元。把结汇水单单独归档。向经办行核对货贸名录适用情况及合同、发票、物流资料要求。改用人民币报价时，德国买方要确认购汇渠道和报价有效期。",
+        "Selling all proceeds at 7.83 gives ¥782,804.25, ¥1,999.50 below the translated deposit. Keep the FX ticket separately. Confirm trade registration and contract, invoice and shipping evidence with the bank. With CNY pricing the German buyer needs a conversion channel and quote expiry."
+      ]
+    ],
+    "refs": [
+      "eu3",
+      "eu1",
+      "ops0",
+      "safe0",
+      "safe2"
+    ]
+  },
+  "cn-us": {
+    "domain": 5,
+    "title": [
+      "深圳向纽约付 10 万美元，谁的账户被扣了？",
+      "A $100,000 supplier wire to New York"
+    ],
+    "tags": "付款 电汇 代理行 退汇 美元 SWIFT Fedwire CHIPS",
+    "lead": [
+      "深澜采购部申请支付 US-073。财务要回答三个问题，供应商最终收到多少，公司的人民币成本是多少，哪份记录可以证明债务已经结清。",
+      "Procurement requests US-073. How much reaches the vendor, what is the CNY cost and what evidence closes the payable?"
+    ],
+    "body": [
+      [
+        "把合同翻译成付款指令",
+        "Turn the contract into instructions",
+        "先比对采购合同、验收记录、发票余额和历史预付款。若 100,000 是合同总额，已预付 20,000，本次只有 80,000。下文假设 100,000 是剩余应付。对照银行提供的美元电汇指引核对户名、账号、银行标识，变更账户须用原有电话独立回拨。",
+        "Compare contract, acceptance, invoices and advances. A $20,000 advance against a $100,000 total leaves $80,000. Here $100,000 is the balance. Verify beneficiary, account and bank identifiers against wire instructions. Call a known contact independently for changes."
+      ],
+      [
+        "看清美元在哪一本账上",
+        "Follow the dollar claim",
+        "企业的美元存款减少 100,000，汇出行对企业的负债减少。若通过美国代理行，汇出行在该行的存款资产也减少。同一金额在两套账簿上出现，不应相加。两家美国银行间可能用 Fedwire 或 CHIPS，若共用代理行也可能内部转账，最终由收款行记入供应商账户。",
+        "A $100,000 deposit debit reduces the sender bank’s liability. Using its US correspondent also reduces its deposit asset there. Do not add two views of the same payment. US banks may use Fedwire, CHIPS or a common correspondent’s books before the vendor is credited."
+      ],
+      [
+        "两份报价先换成同一口径",
+        "Compare equal delivery amounts",
+        "假设两方案均保证足额到账。A 汇率 7.2200 加 300 元，合计 722,300 元。B 汇率 7.2150 加 600 元，合计 722,100 元。若 B 还要补付 40 美元，按同汇率多 288.60 元，排序反转。人民币合同另问美方是否能收人民币、在哪换汇。",
+        "For full delivery A costs 7.2200 × 100,000 plus ¥300, or ¥722,300. B costs 7.2150 × 100,000 plus ¥600, or ¥722,100. A further $40 at B’s rate adds ¥288.60 and reverses the ranking. For CNY terms check US acceptance and conversion."
+      ],
+      [
+        "过了约定日仍未到账",
+        "Trace a late payment",
+        "经办人保留银行参考号和可用的 UETR，向汇出行确认是否已发出、是否等待补件或已退回。通知采购暂缓替代付款。若退回 99,950 美元，按原流水关联退汇，另查 50 美元原因，复核修正后的账户及未清应付后重新审批。",
+        "Ask the originating bank to trace release, screening or return using its reference and any UETR. Hold replacement payment. Link a $99,950 return to the debit, investigate $50 and reapprove corrected details and the open payable."
+      ]
+    ],
+    "refs": [
+      "us0",
+      "us3",
+      "ops0",
+      "cn2",
+      "safe0"
+    ]
+  },
+  "us-cn": {
+    "domain": 5,
+    "title": [
+      "美国客户要用 ACH，深圳公司怎样收款？",
+      "A US buyer wants to pay by ACH"
+    ],
+    "tags": "美国 中国 收款 本地收款 虚拟账户 电商 ACH",
+    "lead": [
+      "客户想按美国本地供应商付款。先确认谁持有美国账户、谁欠出口商钱、资金如何从收款机构到达深圳。",
+      "A buyer wants to treat Shenlan as a domestic vendor. Establish who holds the US account, who owes Shenlan and how proceeds reach China."
+    ],
+    "body": [
+      [
+        "直接汇款与分段收款",
+        "Direct wire or two legs",
+        "直接电汇使用深圳开户行出具的境外汇入指引。另一种模式由合资格机构提供美国本地收款资料，客户用 ACH 付款，机构按协议再划转给出口商。单有深圳美元账号不能证明 ACH 可达。分别核实 ACH 与 wire 的 routing number、账户类型、同名与第三方付款限制。",
+        "Use the Shenzhen bank’s incoming instructions for a direct wire. Alternatively an eligible provider may collect ACH locally then remit under contract. A Shenzhen USD account alone does not establish ACH reachability. Check routing numbers for each rail, account type and third-party payer rules."
+      ],
+      [
+        "两张发票只来了一笔钱",
+        "One deposit for two invoices",
+        "客户以一笔 48,000 美元支付 A17 的 30,000 和 A18 的 18,000。机构扣 72，留存准备金 480，划款 47,448。以客户付款明细分配发票，用机构批次号匹配银行流水。准备金单列跟踪释放日，避免把 552 全部当费用。",
+        "A $48,000 credit covers A17 for $30,000 and A18 for $18,000. Deduct a $72 fee and $480 reserve to reach $47,448. Allocate by remittance advice, match payout by batch and track reserve release separately."
+      ],
+      [
+        "客户要求换成人民币",
+        "If the buyer offers CNY",
+        "先确认合同能否改币种、谁锁定汇率、是否有可用的人民币汇款服务。若银行要求解释付款人名称与买方不一致，提供平台结算关系、订单和划款记录。发生退回时沿原两段查明款项在哪一方，并暂停二次催收。",
+        "Agree currency, quote lock and an available CNY service. Explain payer discrepancies with the platform agreement, orders and payout records. Trace both legs of returns before chasing the buyer again."
+      ]
+    ],
+    "refs": [
+      "us1",
+      "us0",
+      "fed0",
+      "safe0",
+      "ops0"
+    ]
+  },
+  "cn-de": {
+    "domain": 5,
+    "title": [
+      "向德国采购设备，预付款和尾款怎么付？",
+      "Paying a German equipment supplier"
+    ],
+    "tags": "欧盟 德国 欧元 设备 进口 IBAN 预付款 退汇",
+    "lead": [
+      "设备合同 200,000 欧元，签约付 30%，验收付 70%。把两次付款分别绑定里程碑，防止付尾款时再次支付原合同全额。",
+      "A €200,000 machine requires 30% at signing and 70% on acceptance. Bind payments to separate milestones to avoid paying the full invoice again."
+    ],
+    "body": [
+      [
+        "签约前检查收款路径",
+        "Check the route before signing",
+        "深圳企业从境内银行汇欧元到德国，先取得收款行指引，核对受益人法定名称、IBAN 和按银行要求提供的 BIC。IBAN 格式正确不能证明账户归属。若改用欧洲子公司本地 SEPA 代付，先核实代付关系、账户权限、税务和内部往来依据。",
+        "For a euro wire from China verify legal beneficiary, IBAN and BIC if requested. Valid format does not establish ownership. Before a European affiliate pays via SEPA, document authority, tax review and intercompany settlement."
+      ],
+      [
+        "60,000 与 140,000 的风险不同",
+        "Different exposures by milestone",
+        "预付款 60,000 按 7.80 买入，支出 468,000 元。尾款 140,000 若从预算 7.80 升到 8.00，多支出 28,000 元。比较远期与自然对冲时只取未覆盖金额。若对方接受固定人民币报价，同时比较对方计入的换汇成本。",
+        "The €60,000 advance at 7.80 costs ¥468,000. Moving the €140,000 balance from 7.80 to 8.00 adds ¥28,000. Compare hedges on uncovered amounts and assess any conversion premium in a fixed CNY offer."
+      ],
+      [
+        "验收当天收到更换账户邮件",
+        "New bank details on acceptance day",
+        "暂停放款，用合同原联系人回拨，经第二人核对后更新主数据。对照验收单、预付流水、剩余应付和银行截单时间。若银行退回，记录退汇编号和费用，核对资金实际回账后重新发起审批。",
+        "Hold release, call the original contact and require a second verifier for vendor changes. Match acceptance, advance, open balance and cutoff. Record a return reference, charges and actual recredit before submitting for approval again."
+      ]
+    ],
+    "refs": [
+      "eu3",
+      "eu4",
+      "ops0",
+      "safe0",
+      "fx0",
+      "iso"
+    ]
+  },
+  "connect": {
+    "domain": 11,
+    "title": [
+      "银企直连超时，如何避免付两次？",
+      "Bank integration after a timeout"
+    ],
+    "tags": "银企直联 ERP API H2H TMS 主机直连 重复付款 状态码 ISO 20022 pain.001 pain.002 camt.053",
+    "lead": [
+      "下午 4 点，ERP 提交 42 笔共 86 万元，30 秒后连接断开。财务此刻只知道没有收到响应。控制台应显示“结果待查”，并冻结这些付款单的重复提交。",
+      "At 4 pm the ERP sends 42 items worth ¥860,000. The connection drops after 30 seconds. Mark them unknown and block duplicate submissions while investigating."
+    ],
+    "body": [
+      [
+        "选接入方式，先划分权限",
+        "Choose a channel and assign authority",
+        "偶发付款可用网银逐笔复核，固定工资批次可导入文件，多银行高频业务可用财资系统统一接 API、主机直连或签约的 Swift 服务。ERP 负责批准业务，银行侧签约和授权决定谁能放款。签名服务单独保管密钥，开发人员不能兼任付款复核。",
+        "Use portal review for occasional transfers, files for payroll or a treasury system with APIs, host connections or contracted Swift access for multiple banks. Distinguish business approval from bank release authority. Keep signing keys separate and developers outside payment approval."
+      ],
+      [
+        "四个号码贯穿全程",
+        "Keep four identifiers",
+        "付款单 P042 对应供应商债务，请求号 R901 对应这次提交，批次 B08 关联 42 条明细，银行流水号用于回查扣账。保存请求摘要和响应原文。采用 ISO 20022 时可映射 pain.001 发起、pain.002 状态、camt.053 对账单，版本与状态语义以银行实施指南为准。",
+        "P042 identifies the payable, R901 the submission, B08 the file and the bank reference the debit. Preserve payload digest and response. ISO 20022 examples include pain.001 initiation, pain.002 status and camt.053 statements. Follow the bank’s version and status definitions."
+      ],
+      [
+        "查到 40 笔成功，两笔仍有差异",
+        "Resolve each item",
+        "按原请求号和批次查单，40 笔成功共 820,000 元，1 笔 15,000 明确拒绝，1 笔 25,000 处理中。三项合计 860,000。仅对明确未执行的 15,000 修正后重审，关联原单。25,000 联系银行查证，不能因网银也能付就绕开锁定。",
+        "Query the original request and batch. Forty successes total ¥820,000, one ¥15,000 rejection and one ¥25,000 pending item complete the ¥860,000 control total. Correct and reapprove only the confirmed rejection. Escalate the pending item without bypassing the lock via a portal."
+      ],
+      [
+        "上线前演练故障",
+        "Test the recovery path",
+        "联调时模拟重复回调、乱序通知、文件部分成功、证书到期和跨日退回。先验证签名和来源，再按事件号去重。已成功后收到较早的处理中事件不能倒退状态，后续退汇则独立记账。证书轮换先小额验证，备用网银也要使用同一未决清单。",
+        "Test duplicate and out-of-order callbacks, partial acceptance, expiry and next-day returns. Authenticate, deduplicate by event ID and prevent stale pending events from undoing success. Track returns separately. Test key rotation and share the same unresolved list across fallback channels."
+      ]
+    ],
+    "refs": [
+      "ops3",
+      "ops6",
+      "ops4"
+    ]
+  },
+  "accounts": {
+    "domain": 1,
+    "title": [
+      "十个门店，需要开十个银行账户吗？",
+      "Do ten shops need ten bank accounts?"
+    ],
+    "tags": "开户 银行关系 虚拟账户 权限 子账户",
+    "lead": [
+      "深澜有十家门店，客户汇款经常漏填备注。先区分两项需求，分清钱属于哪家门店，以及让不同法人独立控制资金。",
+      "Ten shops receive transfers with missing references. Separate shop attribution from legal ownership and control of funds."
+    ],
+    "body": [
+      [
+        "先画出账户归属",
+        "Map ownership",
+        "逐户登记法人、币种、开户行、用途、可用余额、签字人和关户条件。开户前向银行索取适用的注册、受益所有人、授权及经营证明清单。不同法人先确认能否代收，不能靠一个内部标签解决法律归属。",
+        "Record entity, currency, bank, purpose, available balance, signers and closure terms. Request the bank’s registration, beneficial ownership, authority and business evidence checklist. Validate collection authority across entities."
+      ],
+      [
+        "一户归集，按编号分配",
+        "Identify incoming receipts",
+        "若银行支持虚拟收款号，门店 03 使用 V03，07 使用 V07。两笔同为 8,000 元的入账可先按编号分店，再按订单核销。签约前用小额测试确认流水是否返回原编号、退回能否追踪以及余额是否独立。",
+        "If supported, allocate V03 and V07. Separate two identical ¥8,000 credits by alias, then allocate orders. Test identifier preservation, return tracking and whether balances are legally separate."
+      ],
+      [
+        "用一次离职检验权限",
+        "Test a leaver",
+        "制单人只能录入，复核人查看凭证，授权人按额度放行，对账岗只读。人员离职时逐项撤销网银、API 管理、令牌和回单邮箱权限，导出新权限表由第二人核对。闲置账户销户前清查未扣费用、代扣协议和未达账项。",
+        "Separate entry, review, release and read-only reconciliation. On departure remove portal, API administration, tokens and receipt mailbox access. Reconcile the new access list independently and check mandates, charges and outstanding entries before closure."
+      ]
+    ],
+    "refs": [
+      "more2",
+      "qr5"
+    ]
+  },
+  "reconcile": {
+    "domain": 4,
+    "title": [
+      "平台卖了 12 万，银行为什么只进账 10.9 万？",
+      "Reconciling ¥120,000 in sales to ¥109,000 cash"
+    ],
+    "tags": "电商 收款 对账 拒付 保证金 退款 未达账项",
+    "lead": [
+      "深澜网店的订单、支付平台和银行各有一张表。先把订单还原成平台应付款，再把平台应付款还原成银行实际到账。",
+      "Shenlan has orders, a platform report and bank credits. Reconcile orders to the platform obligation, then the obligation to cash."
+    ],
+    "body": [
+      [
+        "算出应结金额",
+        "Build the payout",
+        "成功订单 120,000，退款 5,000，拒付 1,000，手续费 2,000，新冻结 4,000，释放上期保证金 1,000，应结 109,000。若当日只有 105,000 入账，用第二笔划款号追踪 4,000 在途，不要和金额恰好相同的冻结款抵消。",
+        "Sales ¥120,000 less refunds ¥5,000, disputes ¥1,000, fees ¥2,000 and new holds ¥4,000 plus prior releases ¥1,000 produce ¥109,000. With ¥105,000 received, trace the ¥4,000 transit item separately from the coincidentally equal hold."
+      ],
+      [
+        "三张表怎样关联",
+        "Join three records",
+        "用商户号、订单号和支付交易号核对销售，退款以原交易号和退款号关联。再按结算币种与批次汇总，拿划款参考号匹配流水。若 3 万元发票先收 2 万，保留未清 1 万。同额多笔、汇率差和跨时区日期差进入人工队列。",
+        "Join sales on merchant, order and charge IDs, refunds by original charge and refund ID. Aggregate by currency and batch and match payout references. A ¥20,000 partial receipt leaves ¥10,000 open on a ¥30,000 invoice. Review duplicate amounts, FX and time-zone breaks."
+      ],
+      [
+        "月末怎样结案",
+        "Close the period",
+        "冻结余额按期初加新增减释放滚动核对。拒付单另留物流签收、沟通记录和机构回复截止日。每项未达记录负责人、账龄、预计处理日与次月核销凭证。平台净划款金额不能直接替代销售收入判断。",
+        "Roll reserves forward by additions and releases. Keep fulfilment, correspondence and response deadlines for disputes. Assign an owner, age, target date and subsequent evidence to each break. Evaluate revenue independently of net payouts."
+      ]
+    ],
+    "refs": [
+      "qr4",
+      "qr5"
+    ]
+  },
+  "forecast": {
+    "domain": 7,
+    "title": [
+      "13 周现金预测，盈利为什么还会缺钱？",
+      "A 13-week cash forecast for a profitable business"
+    ],
+    "tags": "现金流 流动性 资金池 净额结算 内部借款",
+    "lead": [
+      "深澜周初账上有 120 万，30 万被冻结。本周收款预计 60 万，要付工资 80 万、供应商 50 万、税费 15 万。周末只剩 5 万可用。",
+      "Of ¥1.2m opening cash, ¥300k is restricted. Collections of ¥600k less payroll ¥800k, suppliers ¥500k and tax ¥150k leave just ¥50k available."
+    ],
+    "body": [
+      [
+        "先算最低点",
+        "Find the trough",
+        "安全余额设为 20 万，周末缺口 15 万。若所有付款在周三到期、回款周五才到，周三余额为负 55 万，维持底线需提前落实 75 万。前两周逐日排款，后十一周按周滚动，按法人和币种分列。",
+        "A ¥200k floor leaves a ¥150k gap. Pay everything Wednesday and collect Friday and the trough is minus ¥550k, requiring ¥750k to preserve the floor. Use daily detail for two weeks, then weekly buckets by entity and currency."
+      ],
+      [
+        "集团余额能否调度",
+        "Can the group fund it?",
+        "甲欠乙 80 万，乙欠甲 50 万。若同币种到期债务可依法依约抵销，净付 30 万，仍保留两组发票。实体归集可能形成内部往来，内部借款需列明期限、利率和审批。跨境调拨先确认属地限制与税务，未获确认的额度不列作可用现金。",
+        "A owes B ¥800k and B owes A ¥500k. If eligible obligations can be offset, pay ¥300k net and retain both invoice sets. Physical sweeps can create intercompany balances. Document loan tenor, interest and authority. Exclude unconfirmed cross-border capacity pending legal and tax checks."
+      ],
+      [
+        "每周五复盘",
+        "Roll every Friday",
+        "把预测和实际按客户逐项比较。60 万只回 40 万时，先区分延期和坏账风险，延期部分移到有依据的日期，删除旧预测再补第 13 周。若整笔延后一周，周末也会出现 75 万资金需求，提前验证备用授信提款条件。",
+        "If only ¥400k arrives, distinguish delay from credit deterioration. Move delayed inflows once, append a new week 13 and compare by customer. If all receipts slip, Friday also needs ¥750k. Verify draw conditions early."
+      ]
+    ],
+    "refs": [
+      "more0",
+      "more2"
+    ]
+  },
+  "trade": {
+    "domain": 8,
+    "title": [
+      "外贸收款选信用证、托收还是保理？",
+      "Letters of credit, collections or factoring?"
+    ],
+    "tags": "信用证 L/C 托收 D/P D/A 保理 保函 融资 投资",
+    "lead": [
+      "同一笔 10 万美元出口，买方希望 60 天账期，工厂发货前就要付材料款。先分开判断履约风险、买方信用风险和工厂的现金缺口。",
+      "On a $100,000 export the buyer wants 60 days but materials are due before shipment. Separate performance risk, buyer credit and the factory’s funding gap."
+    ],
+    "body": [
+      [
+        "单据相符和货物合格分别由谁判断",
+        "Documents versus goods",
+        "信用证下银行按证审单。装船前核对最迟装运日、交单期、保险与运输单据。若提单日比规定晚两天，可能出现不符点，及时联系交单行评估修改或接受不符点的可能。预付款保函则需单看担保对象、索赔文件和失效条件。",
+        "Banks examine documents under a credit. Check shipment deadline, presentation period, insurance and transport requirements. A bill dated two days late may be discrepant. Consult the presenting bank on amendment or waiver. Review advance guarantees separately for beneficiary, demand documents and expiry."
+      ],
+      [
+        "放单之后谁负责付款",
+        "Who pays after release?",
+        "付款交单 D/P 将放单条件与付款关联。承兑交单 D/A 下买方承兑后可能先取得单据，60 天后仍可能违约。托收银行通常没有独立付款承诺。考虑运输单据能否控制提货，并预估拒收后的仓租、滞港和转售成本。",
+        "D/P links document release to payment. Under D/A the buyer can obtain documents on acceptance and default 60 days later. Collection banks generally do not promise payment. Check cargo control and budget storage, demurrage and resale costs."
+      ],
+      [
+        "算一次保理现金流",
+        "Price a factoring offer",
+        "假设保理商预付 80%，费用为票面 1%，融资年率 6%，60 天按 360 天计。先收 80,000，利息 800，费用 1,000。买方全额付款后再收 18,200。核对追索权、贸易争议排除条款和资金到账时间，发货后的融资仍可能覆盖不了备料期。",
+        "Assume an 80% advance, 1% face fee and 6% annual interest for 60/360. Receive $80,000 first. Interest is $800 and fees $1,000, leaving $18,200 after full collection. Check recourse, dispute exclusions and whether post-shipment finance arrives too late."
+      ]
+    ],
+    "refs": [
+      "trade3",
+      "trade2",
+      "trade1"
+    ]
+  },
+  "hedge": {
+    "domain": 9,
+    "title": [
+      "美元回款要锁多少汇率？",
+      "How much USD should treasury hedge?"
+    ],
+    "tags": "远期 自然对冲 掉期 期权 NDF 汇率 外汇",
+    "lead": [
+      "三个月后预计收到 100 万美元，同时要付 40 万美元材料款。若可在同一主体、同一时点调度，净敞口为 60 万美元。",
+      "A $1m receipt and $400k purchase due together leave $600k exposed if the same entity can use both flows."
+    ],
+    "body": [
+      [
+        "先做敏感性分析",
+        "Measure sensitivity",
+        "美元兑人民币从 7.20 降到 7.00，净回款少 12 万元。若以示例远期价 7.16 卖出 36 万美元，其余按 7.00 结汇，合计 425.76 万元，比全部按现货多 5.76 万元。若升到 7.40，同一套保会少收 8.64 万元。",
+        "At 7.00 versus 7.20, net proceeds fall ¥120k. Sell $360k forward at 7.16 and convert the rest at 7.00 for ¥4,257,600, a ¥57,600 benefit. At 7.40 the hedge gives up ¥86,400."
+      ],
+      [
+        "选工具看错配在哪里",
+        "Choose by mismatch",
+        "远期约定交割，期权用权利金换取选择权。外汇掉期用近端与远端反向兑换调节期限，NDF 按约定定盘价结算差额，企业仍需安排实际货款兑换。逐笔确认币种可用性、保证金、提前终止成本与授信占用。",
+        "A forward commits delivery. An option buys discretion for a premium. An FX swap exchanges currencies in opposite directions on two dates. An NDF settles a fixing difference and leaves the commercial conversion to arrange. Check availability, collateral, unwind cost and limits."
+      ],
+      [
+        "订单取消一半怎么办",
+        "Stress a cancellation",
+        "若应收降至 50 万，材料款仍为 40 万，剩余净敞口只有 10 万。已卖远期 36 万就多锁了 26 万。向银行索取平仓或展期报价，重新报批并保留原预测和变更依据。套期会计资格另行评估。",
+        "A $500k receipt against unchanged purchases leaves only $100k net, putting the forward $260k over target. Obtain unwind or roll quotes and reapprove with the original forecast and revisions. Assess hedge accounting separately."
+      ]
+    ],
+    "refs": [
+      "fx0",
+      "more2"
+    ]
+  },
+  "controls": {
+    "domain": 10,
+    "title": [
+      "供应商突然改账户，谁有权暂停付款？",
+      "A last-minute beneficiary change"
+    ],
+    "tags": "合规 反洗钱 制裁 诈骗 税务 付款 审批 风控",
+    "lead": [
+      "周五临近截单，供应商邮件要求将原定货款汇给第三方。把紧急程度和验证结果分开记录，建立任何经办人都能启动的暂停流程。",
+      "Just before Friday cutoff a vendor requests third-party payment. Record urgency separately from verification and let any operator trigger a hold."
+    ],
+    "body": [
+      [
+        "谁来核实",
+        "Independent checks",
+        "采购用既有档案中的电话核实变更，财务比对合同主体、收款人和历史账户。第三方代收取得授权及商业解释，按适用地区请合规人员检查交易各方、货物、路线及筛查命中。仅有同名不能自动认定违规，也不能自行放行。",
+        "Procurement calls a known number. Finance checks contracting party, beneficiary and prior accounts. Obtain authority and rationale for third-party collection. Refer parties, goods, routes and screening matches to compliance under applicable rules. Names alone do not resolve a match."
+      ],
+      [
+        "钱已发出怎么办",
+        "After release",
+        "立即联系汇出行官方应急渠道申请止付或追回，提供金额、时间、银行参考号和可用追踪号。记录受理时间及工单号，保全原邮件和审批日志，按组织预案升级。银行受理追回申请并不保证返还。",
+        "Contact the originating bank’s official emergency desk immediately with amount, time and references. Record the case ID, preserve messages and approval logs and escalate internally. A recall request cannot guarantee recovery."
+      ],
+      [
+        "怎样恢复付款",
+        "Reopen safely",
+        "只有核验记录完整、合规疑点结清、权限恢复且原款状态确认后才复核替代付款。把供应商档案变更和放款授权分给不同人员，复盘哪些系统还能绕过暂停标记。",
+        "Reconsider replacement only after documented verification, compliance resolution, restored access and confirmation of original funds. Separate vendor edits from release and audit every channel for bypasses."
+      ]
+    ],
+    "refs": [
+      "more3",
+      "ops0"
+    ]
+  },
+  "automation": {
+    "domain": 11,
+    "title": [
+      "AI 可以帮财务核对哪些流水？",
+      "Where AI can assist reconciliation"
+    ],
+    "tags": "AI 人工智能 自动化 银行回单 机器人 ERP",
+    "lead": [
+      "同一天两家客户都汇来 18,600 元，其中一笔没有附言。让系统解释候选匹配依据，财务才能判断是否足够核销。",
+      "Two customers send ¥18,600 on the same day. One memo is empty. A reviewer needs the evidence behind each candidate."
+    ],
+    "body": [
+      [
+        "规则优先",
+        "Start with exact matches",
+        "先用法人、币种、银行流水号去重。再把结构化发票号、付款人和未清余额与应收明细比对。AI 可以从非结构化附言提取候选编号，但要保留原文位置。若只有金额相符，展示两张发票供复核。",
+        "Deduplicate by entity, currency and bank reference. Compare invoice number, payer and open balance. AI may extract candidate IDs from text with evidence spans. If only amount matches, show both invoices."
+      ],
+      [
+        "用失败成本定门槛",
+        "Measure costly mistakes",
+        "抽取 500 条已确认流水做离线回测，系统建议自动匹配 400 条，其中 4 条错配，准确率 396 ÷ 400 = 99%，覆盖率 80%。再看 4 条涉及金额、跨法人误配和撤销成本，不能只用总准确率决定上线。",
+        "Of 500 verified entries, 400 proposed matches with four errors give 99% precision and 80% coverage. Inspect amounts, entity errors and reversal costs before release."
+      ],
+      [
+        "保留人工决定",
+        "Keep human control",
+        "测试使用脱敏数据，限制模型读取范围。银行附言当作数据处理，不能执行其中指令。模型无付款、改户和过账权限。记录版本、候选、复核人及撤销原因，版本变更后重放同一测试集。",
+        "Mask test data and limit access. Treat memos as untrusted data. Give models no release, vendor edit or posting rights. Log version, candidates, reviewer and reversals. Replay the same cases on upgrades."
+      ]
+    ],
+    "refs": [
+      "ops4",
+      "qr4"
+    ]
+  },
+  "cn": {
+    "domain": 6,
+    "code": "CN",
+    "title": [
+      "中国大陆支付清算指南",
+      "Mainland China payment guide"
+    ],
+    "tags": "CN CNY 清算总中心 HVPS 大额实时、BEPS 小额批量、IBPS 网银跨行；跨境人民币另查跨境清算公司的 CIPS。 CNCC operates HVPS for high-value transfers, BEPS for batches and IBPS for online interbank payments. Check CIPS separately for cross-border RMB.",
+    "lead": [
+      "清算总中心 HVPS 大额实时、BEPS 小额批量、IBPS 网银跨行；跨境人民币另查跨境清算公司的 CIPS。",
+      "CNCC operates HVPS for high-value transfers, BEPS for batches and IBPS for online interbank payments. Check CIPS separately for cross-border RMB."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "工资 300 笔按批量签约提交，设备尾款单独查询大额路径。扫码门店按收单机构批次对账。",
+        "Send 300 salaries under a batch agreement and check the route separately for equipment. Match QR receipts by acquirer batch."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "户名、账号、开户行及按需提供的联行号。跨境另查交易用途与货贸材料。",
+        "Name, account, branch and clearing code if requested. Check cross-border purpose and trade evidence."
+      ],
+      [
+        "代发总额对，为什么仍有人没收到工资？",
+        "Payroll totals match but two staff are unpaid",
+        "某批 300 笔共 240 万元，298 笔入账 238.4 万，其余两笔各 8,000 元。若银行先总扣后退回，两笔退回流水与总扣款净额才是实际支出。逐笔核实退回原因与员工账户后单独补发，不能重发整个文件。",
+        "Of 300 payments worth ¥2.4m, 298 settle for ¥2.384m. If the bank debits in bulk then returns two ¥8,000 items, reconcile the net debit. Check employee details and returned status before paying just those items again."
+      ]
+    ],
+    "refs": [
+      "cn1",
+      "cn2",
+      "safe0"
+    ]
+  },
+  "us": {
+    "domain": 6,
+    "code": "US",
+    "title": [
+      "美国支付清算指南",
+      "United States payment guide"
+    ],
+    "tags": "US USD 美联储 Fedwire 逐笔结算，TCH 的 CHIPS 处理大额美元支付。ACH 批量由 FedACH 或 EPN 处理。即时服务有 FedNow 与 RTP。 Federal Reserve Fedwire settles individually. TCH runs CHIPS for large USD payments. FedACH and EPN process ACH batches. Instant services include FedNow and RTP.",
+    "lead": [
+      "美联储 Fedwire 逐笔结算，TCH 的 CHIPS 处理大额美元支付。ACH 批量由 FedACH 或 EPN 处理。即时服务有 FedNow 与 RTP。",
+      "Federal Reserve Fedwire settles individually. TCH runs CHIPS for large USD payments. FedACH and EPN process ACH batches. Instant services include FedNow and RTP."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "周五工资按 ACH 生效日倒排。当天急款先问双方能否使用同一即时服务。商户拍卡收款另查收单结算单。",
+        "Work back from the payroll effective date for ACH. Check common instant reachability for urgent transfers. Trace tap sales via the acquirer."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "确认 ACH 或 wire 专用 routing number、账号和账户类型。汇入境外另向银行取跨境指引。",
+        "Check the routing number for ACH versus wire, account number and type. Obtain separate international instructions."
+      ],
+      [
+        "同一张发票出现两条付款指令",
+        "Two instructions for one invoice",
+        "周四已提交周五生效的 48,000 美元 ACH，供应商要求当天再电汇。先查原批次能否撤销并取得确认，不能仅凭尚未扣账就把同一张发票改成 Fedwire。若两笔均完成，分别保留 ACH trace 与电汇参考号，联系银行和对方追款。",
+        "A $48,000 ACH file sent Thursday is effective Friday. A same-day wire request creates duplicate risk. Confirm actual cancellation before switching. If both settle, retain the ACH trace and wire reference and contact the bank and supplier."
+      ]
+    ],
+    "refs": [
+      "us0",
+      "us1",
+      "us3",
+      "us4",
+      "fed0"
+    ]
+  },
+  "eu": {
+    "domain": 6,
+    "code": "EU",
+    "title": [
+      "欧元区支付清算指南",
+      "Euro area payment guide"
+    ],
+    "tags": "EU EUR EPC 制定 SEPA 普通和即时贷记方案。欧元体系运营 T2 大额实时全额结算和 TIPS 即时结算。SEPA 的地理范围比欧元区广。 EPC sets SCT and SCT Inst schemes. The Eurosystem operates T2 for RTGS and TIPS for instant settlement. SEPA extends beyond the euro area.",
+    "lead": [
+      "EPC 制定 SEPA 普通和即时贷记方案。欧元体系运营 T2 大额实时全额结算和 TIPS 即时结算。SEPA 的地理范围比欧元区广。",
+      "EPC sets SCT and SCT Inst schemes. The Eurosystem operates T2 for RTGS and TIPS for instant settlement. SEPA extends beyond the euro area."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "德国到法国供应商先核实 SCT 或 SCT Inst 可达。深圳账户另查国际汇款。实体店终端受理银行卡的清算另循收单合同。",
+        "For Germany to France check SCT or SCT Inst reachability. Ask for international instructions for Shenzhen. Terminal receipts follow the acquiring contract."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "IBAN、收款人名称、付款附言，按要求提供 BIC。核查姓名验证提示。",
+        "IBAN, beneficiary, remittance reference and BIC if required. Review any name-check result."
+      ],
+      [
+        "周末付 65,000 欧元能否马上发货？",
+        "Can the supplier ship on Saturday?",
+        "采购在网银选择即时转账，须先确认自己的单笔限额和收款机构可达性。若银行只接受普通 SCT 预约，记录预约执行日，不能把预约截图当作当天可用资金。供应商核对到账金额与订单号后按合同放货。",
+        "For €65,000 verify the customer limit and recipient reachability. If only a scheduled standard SCT is accepted, record its execution date. A scheduling screen cannot evidence usable funds. Match credit and order before releasing goods."
+      ]
+    ],
+    "refs": [
+      "eu3",
+      "eu4",
+      "eu1",
+      "eu0",
+      "iso"
+    ]
+  },
+  "hk": {
+    "domain": 6,
+    "code": "HK",
+    "title": [
+      "中国香港支付清算指南",
+      "Hong Kong payment guide"
+    ],
+    "tags": "HK HKD 港元 CHATS 用于实时全额结算，转数快 FPS 支持港元及人民币快速支付。核对 HKICL 服务及参与机构。 HKD CHATS provides RTGS. FPS supports fast HKD and RMB payments. Check HKICL services and participants.",
+    "lead": [
+      "港元 CHATS 用于实时全额结算，转数快 FPS 支持港元及人民币快速支付。核对 HKICL 服务及参与机构。",
+      "HKD CHATS provides RTGS. FPS supports fast HKD and RMB payments. Check HKICL services and participants."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "租金按户名核对银行转账，门店 FPS 二维码核对收款标识与结算报告。",
+        "Check rent against the account name. For FPS QR sales verify merchant alias and settlement report."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "银行、分行、账号或已登记 FPS 识别码，确认默认收款币种。",
+        "Bank, branch and account or registered FPS identifier. Confirm currency."
+      ],
+      [
+        "同一个号码能收哪种货币？",
+        "Which currency will arrive?",
+        "一张港币 12,000 的订单，顾客出示人民币付款截图。先确认 FPS 登记账户和实际入账币种，再查服务商是否执行兑换。按结算单的汇率、费用与实收拆分，保留订单原币金额供退货使用。",
+        "For a HK$12,000 order with a CNY screenshot verify the FPS registration, credit currency and any provider conversion. Split rate, charges and proceeds from the statement. Keep the order currency for returns."
+      ]
+    ],
+    "refs": [
+      "hk0",
+      "hk1",
+      "hk3"
+    ]
+  },
+  "gb": {
+    "domain": 6,
+    "code": "GB",
+    "title": [
+      "英国支付清算指南",
+      "United Kingdom payment guide"
+    ],
+    "tags": "GB GBP 英格兰银行运营 CHAPS，Pay.UK 的 Bacs 处理批量业务，Faster Payments 用于快速转账。欧元 SEPA 另查。 The Bank of England runs CHAPS. Pay.UK’s Bacs handles batches and Faster Payments supports rapid transfers. Check SEPA separately for euros.",
+    "lead": [
+      "英格兰银行运营 CHAPS，Pay.UK 的 Bacs 处理批量业务，Faster Payments 用于快速转账。欧元 SEPA 另查。",
+      "The Bank of England runs CHAPS. Pay.UK’s Bacs handles batches and Faster Payments supports rapid transfers. Check SEPA separately for euros."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "工资文件留出 Bacs 处理周期。大额交割确认 CHAPS 截单，门店拍卡查看收单方批次。",
+        "Allow time for Bacs payroll. Confirm CHAPS cutoff for completion funds and use acquirer batches for taps."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "sort code、账号、收款人名称和付款参考。",
+        "Sort code, account number, name and reference."
+      ],
+      [
+        "房款交割和工资批次撞在同一天",
+        "Completion day competes with payroll",
+        "公司账上 32 万英镑，工资文件 9 万，交割款 25 万。若只按当日网银可用额放行交割，稍后的工资将缺 2 万。先向银行确认已预留金额和两项扣款时点，再安排补款及 CHAPS 放行。",
+        "A £320k balance cannot cover £90k payroll and £250k completion. Check what is reserved and both debit times. Arrange the £20k shortfall before releasing CHAPS."
+      ]
+    ],
+    "refs": [
+      "uk0",
+      "uk1",
+      "gbb"
+    ]
+  },
+  "sg": {
+    "domain": 6,
+    "code": "SG",
+    "title": [
+      "新加坡支付清算指南",
+      "Singapore payment guide"
+    ],
+    "tags": "SG SGD FAST 支持新元快速转账，PayNow 将标识映射到账户，GIRO 用于约定代扣等业务。 FAST supports rapid SGD transfers. PayNow routes by proxy. GIRO supports arrangements such as authorised debits. MEPS+",
+    "lead": [
+      "FAST 支持新元快速转账，PayNow 将标识映射到账户，GIRO 用于约定代扣等业务。大额新元银行间结算另查新加坡金管局的 MEPS+。",
+      "FAST supports rapid SGD transfers. PayNow routes by proxy. GIRO supports arrangements such as authorised debits. MAS operates MEPS+ for high-value SGD settlement."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "按 UEN 收取货款，门店核对 PayNow 二维码显示名称。定期扣款另留授权记录。",
+        "Use a UEN for collections. Verify names on PayNow QR payments and keep recurring mandates separately."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "银行账号或已登记的企业 UEN，确认关联账户及后缀。",
+        "Account or registered business UEN. Verify linked account and suffix."
+      ],
+      [
+        "同一公司有多个收款入口",
+        "One business, multiple receipts",
+        "展会订单 1,200 新元通过 PayNow 支付，月度订阅 180 新元由 GIRO 扣款。即使付款公司相同，也要按关联账户、订单号和扣款批次分别核销。若订阅被退回，只恢复该项应收。",
+        "A S$1,200 trade show order paid via PayNow and a S$180 GIRO subscription share one customer. Allocate by linked account, order and collection batch. A returned debit reopens only the subscription."
+      ]
+    ],
+    "refs": [
+      "sg0",
+      "sg2",
+      "sg3",
+      "meps"
+    ]
+  },
+  "jp": {
+    "domain": 6,
+    "code": "JP",
+    "title": [
+      "日本支付清算指南",
+      "Japan payment guide"
+    ],
+    "tags": "JP JPY 日本银行的 BOJ-NET 处理央行账户资金结算，Zengin-Net 运营全银系统处理国内银行间转账。 The Bank of Japan’s BOJ-NET settles central bank funds. Zengin-Net operates domestic interbank transfers.",
+    "lead": [
+      "日本银行的 BOJ-NET 处理央行账户资金结算，Zengin-Net 运营全银系统处理国内银行间转账。",
+      "The Bank of Japan’s BOJ-NET settles central bank funds. Zengin-Net operates domestic interbank transfers."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "批量支付本地经销商时先测试名称格式。门店二维码和拍卡分别按服务商对账。",
+        "Test beneficiary naming before a distributor batch. Reconcile QR and tap receipts by provider."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "银行、支店、账户种类、号码及银行要求的片假名。",
+        "Bank, branch, account type, number and kana where requested."
+      ],
+      [
+        "名称不匹配导致整批失败了吗？",
+        "Did a name mismatch stop the file?",
+        "经销商批次 20 笔共 500 万日元，文件已受理但一笔 25 万退回。先核对支店和收款人登记名，再核对剩余 475 万的逐笔状态。保留原付款标识，修正后重新审批退回项。",
+        "Of 20 payments for ¥5m JPY, one for ¥250k returns. Check branch and registered name, then verify the other ¥4.75m item by item. Preserve the original ID when reapproving the correction."
+      ]
+    ],
+    "refs": [
+      "jp0",
+      "jp1",
+      "jp2"
+    ]
+  },
+  "ch": {
+    "domain": 6,
+    "code": "CH",
+    "title": [
+      "瑞士支付清算指南",
+      "Switzerland payment guide"
+    ],
+    "tags": "CH CHF SIC 在瑞士央行框架下处理瑞郎银行间结算并提供即时支付服务。欧元付款另核实 SEPA 参与资格。 SIC provides CHF interbank settlement and instant services under the SNB framework. Check SEPA participation separately for EUR.",
+    "lead": [
+      "SIC 在瑞士央行框架下处理瑞郎银行间结算并提供即时支付服务。欧元付款另核实 SEPA 参与资格。",
+      "SIC provides CHF interbank settlement and instant services under the SNB framework. Check SEPA participation separately for EUR."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "供应商同时提供瑞郎与欧元报价时比较净成本。扫码账单需保留原参考号用于核销。",
+        "Compare net CHF and EUR offers. Preserve payment references from scanned invoices."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "IBAN、收款人和发票指定参考号，避免把欧元地址套给瑞郎付款。",
+        "IBAN, name and invoice reference. Verify instructions per currency."
+      ],
+      [
+        "以瑞郎还是欧元支付？",
+        "Compare CHF and EUR invoices",
+        "供应商接受 10,000 瑞郎或 10,600 欧元。假设每瑞郎需 1.05 欧元，瑞郎路径另费 35 欧元，合计 10,535 欧元，比无附加费的欧元方案低 65 欧元。两份报价必须在同一有效时点且足额交付才可比较。",
+        "Compare CHF 10,000 at €1.05 plus €35 with a fee-free €10,600 quote. The first costs €10,535, saving €65 if both quotes are live and deliver the agreed amount."
+      ]
+    ],
+    "refs": [
+      "ch2",
+      "ch1",
+      "eu3",
+      "iso"
+    ]
+  },
+  "ca": {
+    "domain": 6,
+    "code": "CA",
+    "title": [
+      "加拿大支付清算指南",
+      "Canada payment guide"
+    ],
+    "tags": "CA CAD Payments Canada 运营 Lynx 大额支付及 ACSS 零售批量清算。 Payments Canada operates Lynx for high-value payments and ACSS for retail batch clearing.",
+    "lead": [
+      "Payments Canada 运营 Lynx 大额支付及 ACSS 零售批量清算。",
+      "Payments Canada operates Lynx for high-value payments and ACSS for retail batch clearing."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "供应商大额电汇索取 Lynx 路径参考，工资按批量产品核对生效日。拍卡退款追到商户结算单。",
+        "Request wire references for a large supplier transfer. Check payroll effective dates and trace tap refunds to merchant statements."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "机构号、分行 transit number 和账号，国际汇款另索指引。",
+        "Institution, transit and account numbers. Ask separately about incoming wires."
+      ],
+      [
+        "一张支票与一笔电汇同日出现",
+        "A cheque and a wire arrive together",
+        "同一客户 18,000 加元的两条记录可能是补付，也可能对应不同发票。把支票影像、汇款附言、可用余额和客户付款通知逐一对照。归属未清前不把第二笔直接退到邮件提供的新账户。",
+        "Two C$18,000 entries could be a replacement or two invoices. Compare cheque image, wire reference, available balance and remittance advice. Do not refund the second entry to an unverified account."
+      ]
+    ],
+    "refs": [
+      "ca2",
+      "ca3"
+    ]
+  },
+  "au": {
+    "domain": 6,
+    "code": "AU",
+    "title": [
+      "澳大利亚支付清算指南",
+      "Australia payment guide"
+    ],
+    "tags": "AU AUD 澳储行运营 RITS。NPP 快速付款通过 FSS 结算，批量直接入账另查 BECS 产品。 The RBA operates RITS. NPP fast payments settle via FSS. Ask about BECS products for batch direct entry.",
+    "lead": [
+      "澳储行运营 RITS。NPP 快速付款通过 FSS 结算，批量直接入账另查 BECS 产品。",
+      "The RBA operates RITS. NPP fast payments settle via FSS. Ask about BECS products for batch direct entry."
+    ],
+    "body": [
+      [
+        "企业怎样接入",
+        "Corporate access",
+        "供应商急款先核实 NPP 可达，工资文件按批次核对。拍卡收款按终端与商户号归集。",
+        "Check NPP reachability for urgent invoices and reconcile payroll batches. Group taps by terminal and merchant."
+      ],
+      [
+        "提交前核实",
+        "Before release",
+        "BSB 和账号或适用的 PayID，留存收款人确认信息。",
+        "BSB and account or eligible PayID. Retain beneficiary confirmation."
+      ],
+      [
+        "PayID 显示的新名称能否直接接受？",
+        "A changed PayID display name",
+        "采购拟付 7,500 澳元，解析出的名称与档案不同。暂停提交，通过原合同联系方式确认是否变更主体，核对新的收款授权。若银行已受理，先查状态和参考号，再决定是否改用 BSB 与账号付款。",
+        "An A$7,500 transfer resolves to an unexpected name. Hold it and check authority through a known contact. If already submitted, trace status and reference before considering a new payment via BSB and account."
+      ]
+    ],
+    "refs": [
+      "au0",
+      "au1",
+      "ap"
+    ]
+  },
+  "payroll": {
+    "domain": 3,
+    "title": [
+      "工资、税款和供应商付款能共用一套审批吗？",
+      "Payroll, taxes and vendor runs"
+    ],
+    "tags": "工资 批量付款 税费 报销 差旅 供应商 代发",
+    "lead": [
+      "同一天要发 100 人工资 80 万，付税款 12 万，付供应商 36 万。资金计划汇总为 128 万，审批、可见范围和失败处理分开设计。",
+      "Payroll of ¥800k, tax of ¥120k and invoices of ¥360k need ¥1.28m together. Separate approval, visibility and exception handling."
+    ],
+    "body": [
+      [
+        "按业务设计核验",
+        "Design by purpose",
+        "工资由人事确认名单和净额，资金岗核对人数及总额并限制明细下载。税款核对缴款书、属期及已签代扣安排。供应商比对合同、收货和发票。差旅报销查员工垫款、公司卡记录和预借款，避免重复支付。",
+        "HR confirms the payroll file. Treasury checks count and total with restricted access. Verify tax period, notices and existing debit mandates. Match vendor orders, receipts and invoices. Compare travel claims with cards and advances."
+      ],
+      [
+        "赶不上截单时怎样选渠道",
+        "Handle the cutoff",
+        "每月重复且多笔的工资优先验证批量文件，偶发供应商付款用网银复核，高频多主体场景评估银企直连。若拟切换网银，先锁原批次，逐笔取得未执行证据，备用渠道仍保留双人授权。",
+        "Test files for recurring payroll, portal controls for occasional vendors and direct connections at scale. Before switching, freeze the batch and confirm each outstanding item was not executed. Keep dual approval."
+      ],
+      [
+        "当天怎样关账",
+        "Reconcile the run",
+        "若 99 人成功合计 792,000，另 8,000 因账户异常被拒，保留该员工未付记录并单独重审。对账表记录新旧批次、扣账和退回日期。税款用缴款结果核验，供应商按发票核销。",
+        "If 99 salaries total ¥792,000 and one ¥8,000 item fails, keep it open and reapprove separately. Cross-reference both batches, debit and return dates. Verify tax evidence and allocate vendor payments by invoice."
+      ]
+    ],
+    "refs": [
+      "ops3",
+      "ops6",
+      "more2"
+    ]
+  }
+}

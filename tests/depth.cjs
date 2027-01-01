@@ -73,6 +73,9 @@ async function run(){
     }
    }
    await p.goto(root+'#/zh/read/87')
+   await p.waitForSelector('.fieldbook')
+   assert.match(await p.innerText('h1'),/页面未找到/)
+   await p.goto(root+'#/zh/read/1')
    await p.waitForSelector('.ma-figure table')
    await p.click('.ma-practice')
    await p.waitForSelector('.stage')

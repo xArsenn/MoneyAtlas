@@ -1,0 +1,326 @@
+{
+  "18": [
+    [
+      "为何有人愿意收下自己用不着的海贝？",
+      "Why take a shell you cannot use?",
+      "渔民想买粮，粮商却不需要鱼。若粮商愿意收海贝，渔民只需找到愿用海贝换鱼的人。海贝把一次很难凑成的互换拆成两笔交易。若粮商突然拒收，渔民就得重新找人兑换。",
+      "A fisher needs grain, but the grain merchant wants no fish. If the merchant takes shells, the fisher can sell fish for shells first. Two trades replace a difficult barter. If grain sellers stop taking shells, an extra exchange becomes necessary."
+    ],
+    [
+      "印记省掉了哪一步？",
+      "What work does a stamp save?",
+      "设想两枚外观相似的金属块，重量相同，含金量不同。逐笔切开检验代价很高。熟悉的印记让商人可以参考以往的检验结果报价。一旦发现同样印记下成色不稳，称重、检验和折价就会重新出现。",
+      "Two metal pieces can weigh the same yet contain different amounts of gold. Testing each one is costly. A familiar stamp lets a trader rely on past assays. If quality varies under the same mark, testing and discounts return."
+    ],
+    [
+      "纸币多一倍，物价就翻倍吗？",
+      "If notes double, must prices double?",
+      "假设一个集市只有 100 袋米，100 张等额纸币各用一次，全部用来买米，平均每袋一张。若 200 张都花出去，米仍只有 100 袋，平均价翻倍。若新增的 100 张都被留存，或大米产量也翻倍，结论就变了。",
+      "Imagine 100 notes each spent once on 100 bags of rice. The average is one note per bag. Spending 200 notes on the same rice doubles the price. Saving the extra notes or doubling the harvest changes the result."
+    ],
+    [
+      "固定兑换比价怎样约束发行人？",
+      "How can a fixed conversion price constrain an issuer?",
+      "假设每张票据承诺兑一克金，市场上却只值 0.9 克。若兑现通畅且成本很低，买入票据再兑金就有利可图。买盘能支撑票据价格，代价是发行人要交出黄金。暂停兑换后，这种买盘就失去了依据。",
+      "Suppose a claim redeemable for one gram of gold trades for 0.9 grams. Cheap, certain redemption attracts buyers. That supports the price but drains the issuer’s gold. Suspension removes the basis for this trade."
+    ],
+    [
+      "汇率压力如何变成美元储备？",
+      "How can exchange pressure become reserves?",
+      "在简化的固定汇率下，出口商集中卖美元买本币，会推高本币。若央行按目标价接下美元并支付本币，出口商收到本币，央行资产端则多了美元。维持汇率和积累美元储备可以是同一笔交易的两个结果。",
+      "When exporters sell dollars for local currency, the local currency can appreciate. A central bank buying those dollars at its target pays out local money and gains dollar assets. Exchange-rate support and reserve accumulation can follow from the same trade."
+    ],
+    [
+      "兑换承诺取消后，存款怎么了？",
+      "What happened to a dollar deposit?",
+      "假设企业当天有 1 万美元存款，银行没有发生其他记账。次日的余额仍可为 1 万美元。改变的是官方持有者按固定价格取得黄金的渠道。账户单位、官方兑换安排和美元的市场购买力要分别观察。",
+      "With no new postings, a firm can still have its $10,000 deposit the next day. The official route into gold at a fixed price has changed. The unit in the account, official convertibility and purchasing power are separate questions."
+    ],
+    [
+      "取现会让你多一份钱吗？",
+      "Does withdrawing cash create a second balance?",
+      "取出 100 元现金后，手里多了 100 元钞票，存款少了 100 元。你把对商业银行的存款债权换成了央行发行的现金。钱包和账户加起来没有变，承担付款义务的机构变了。",
+      "Withdraw 100 in central bank notes. Cash rises by 100 and your bank deposit falls by 100. Your total stays constant while the issuer of the claim changes."
+    ]
+  ],
+  "19": [
+    [
+      "为什么同行转账可以不划准备金？",
+      "Why can an internal payment leave reserves alone?",
+      "假设两名客户原有 800 和 200，第一人转给第二人 300。银行欠款变成 500 和 500，总额仍为 1,000。没有另一家银行接手付款义务，因此无须向外提供结算资金。",
+      "Two deposits start at 800 and 200. A transfer of 300 leaves 500 each. The same bank still owes 1,000. No other bank takes on a liability that needs funding."
+    ],
+    [
+      "收款行为什么愿意增加客户存款？",
+      "Why accept a new deposit liability?",
+      "收款人随时可能要求把这笔存款转走。收款行在承担这笔义务的同时，取得一笔可用于对外结算的准备金。若先贷记客户、后等汇出行付款，中间的信用风险就由收款行承担。",
+      "The payee can spend the new balance elsewhere. The recipient bank takes on this obligation while gaining reserves for onward settlement. Crediting before settlement would expose it to a failure by the sending side."
+    ],
+    [
+      "为什么两家银行记录同一笔余额？",
+      "Why do two banks report the same balance?",
+      "假设 A 的账显示在 C 存了 18 万，C 的对账单却只有 8 万。先核对币种和截止时间，再查 C 是否已按原指令扣了 10 万而 A 还没入账。若是时间差，补记 A 的分录即可解释差异。重发付款反而会产生新的扣款。",
+      "A records 180,000 at C but C reports 80,000. Align currencies and cut-offs. C may have debited 100,000 before A posted it. If confirmed, recording A’s missing entry explains the gap. Another payment could create a second debit."
+    ]
+  ],
+  "20": [
+    [
+      "收到报文为什么还不能发货？",
+      "Why might a delivered message be insufficient to ship?",
+      "先看确认消息由谁发出。网络对报文的确认、银行对执行的确认和收款人对可用资金的确认，分别对应三个事件。一张截图即使完全真实，也可能只证明第一个事件。",
+      "Identify who sent the acknowledgement. Delivery by the network, execution by the bank and availability to the seller are three events. A genuine screenshot might document only the first."
+    ],
+    [
+      "开户行不直接接入，付款还能办理吗？",
+      "Can an indirect participant serve a customer?",
+      "可通过直接参与者办理相应业务。追踪一笔款时，先让开户行确认交给哪家直接参与者，再区分参与者之间的处理结果与客户账户的贷记结果。两份记录可能由不同机构提供。",
+      "An indirect participant can use a direct participant. Ask the account bank which institution handled that stage. The participant-level result and the customer credit can come from different institutions."
+    ],
+    [
+      "同一个 IBAN，为什么时效不同？",
+      "How can the same IBAN produce two timelines?",
+      "IBAN 确定收款账户。若两次付款分别选择普通和即时贷记转账，付款人指定的是两种服务。比较到账时效前，先对齐执行日期、方案和授权完成时间。",
+      "An IBAN identifies the account. Standard and instant credit transfers to it are different services. Compare their execution dates, schemes and approval times before comparing speed."
+    ],
+    [
+      "发薪与缴费的方向哪里不同？",
+      "How does payroll differ from bill collection?",
+      "工资由雇主提交贷记指令，付款人发起。授权扣电费时，电力公司提交借记请求，收款人发起。两者最终都从付款人转向收款人，找原始凭证时却要分别查工资指令和扣款授权。",
+      "Payroll is a credit initiated by the employer. An authorised utility debit is initiated by the biller. Funds still move from payer to payee in both cases. Look for a payroll instruction in one case and a collection mandate in the other."
+    ]
+  ],
+  "21": [
+    [
+      "为什么少一张回执推不出失败？",
+      "Why is a missing response inconclusive?",
+      "若银行处理成功后回传中断，和请求从未到达银行，企业屏幕都可能只显示 19 条。先用原付款编号查询银行端记录。重新生成单号会让同一债务对应两条可能执行的指令。",
+      "A lost response after execution looks like a lost request before acceptance. Query the original ID at the bank. A new ID can leave two executable instructions for one debt."
+    ],
+    [
+      "为什么发薪文件通过，仍有一人没收到？",
+      "How could just one employee miss payroll?",
+      "假设同一批的 99 人已入账，只有 1 人没有。整批未发送已经很难解释这个结果。先从未收款人的那一行追查账户资料、生效日期和退回记录，把它与同批已到账的一行对比。",
+      "If 99 employees receive wages and one does not, failure to send the entire file is a poor explanation. Compare the missing row’s account details, effective date and return status with a credited row."
+    ],
+    [
+      "差额能定位扣费行吗？",
+      "Can the difference identify which bank charged?",
+      "汇出 100,000、净收 99,975，可以是中间行只转了 99,975，也可以是收款行收到全额又扣了 25。要区分两条路径，缺的是收款行扣费前收到的金额。",
+      "A net 99,975 from 100,000 is consistent with an intermediary forwarding 99,975 or a receiving bank charging 25 on the full amount. Find the gross amount received by the final bank to distinguish them."
+    ],
+    [
+      "系统全天开放，订单为什么还在等？",
+      "Why wait on an always-on system?",
+      "如果周日还缺第二人批准，企业尚未把有效指令交给银行。此时查底层结算系统无法定位问题。把创建、最后审批、银行受理和贷记标在同一条时间线上，先查相邻记录间最长的空档。",
+      "Without the second approval, the bank may have no valid order. Map creation, final approval, acceptance and credit onto one timeline. Investigate the largest gap between adjacent events."
+    ]
+  ],
+  "22": [
+    [
+      "多收多少费用会改变选择？",
+      "At what fee does the choice change?",
+      "乙的汇率优势为 1,000 × 0.05 = 50 元。先扣 5 美元又少换了 5 × 7.05 = 35.25 元。两者相减，乙最多还能承受 14.75 元额外费用。超过这个数，甲到账更多。",
+      "B gains ¥50 from the better rate on $1,000. Deducting $5 sacrifices ¥35.25 at 7.05. That leaves ¥14.75 of room for extra charges before A pays more."
+    ],
+    [
+      "为什么可能扣两次电费？",
+      "How can the same electricity bill be paid twice?",
+      "假设电力公司已按授权发起扣款，你看到余额还没变，又手动转了一笔。两次付款可能用不同编号，银行未必能看出它们对应同一张账单。先按用户号和账期查原扣款状态。",
+      "The utility may have initiated collection before your balance changes. A manual transfer can use a different ID, leaving the bank unable to identify one bill behind both. Trace collection by customer and billing period."
+    ],
+    [
+      "额度回升 50 美元，哪里来的？",
+      "Where did the $50 in spending room come from?",
+      "授权时先占用 300，最终只入账 250。若原占用已全部释放，可用额度先恢复 300，再由正式交易占用 250，净回升 50。账上不需要出现一笔 50 美元的退款。",
+      "A $300 hold is released and a $250 final charge replaces it. Spending room rises by $50. That change needs no separate $50 credit."
+    ],
+    [
+      "商户的退款时间和到账时间为何不同？",
+      "Why can the refund date differ from the credit date?",
+      "商户记录的是发起或处理退款的时间，持卡人看到的是发卡行记账的时间。核对时把原扣款、退款凭证和卡账户贷项按顺序排好。若原扣款根本没入账，先查授权释放。",
+      "The merchant records its refund action. The cardholder sees the issuer’s posting. Match the original charge, refund receipt and card credit in order. If nothing posted, investigate release of the authorisation first."
+    ]
+  ],
+  "23": [
+    [
+      "出口商没有把钱汇回国内，为什么本国仍有记录？",
+      "Why record money kept abroad?",
+      "统计边界看交易双方的居民身份。出口商是本国居民，它存在境外银行的钱就是本国居民持有的对外金融资产。把存款转回境内银行，可能只是改变了谁持有境外债权。",
+      "The boundary follows residence. A resident exporter’s deposit at a foreign bank is an external asset. Repatriation may simply change which resident holds the foreign claim."
+    ],
+    [
+      "净流量为零是否表示风险没变？",
+      "Does a zero net flow mean unchanged risk?",
+      "原先持有境外银行存款，现在持有境外企业债。假设各为 10 万，净获得是 −10 万 + 10 万 = 0。债务人、期限和提前变现的价格都可能改变。净流量看不出这些变化。",
+      "A 100,000 foreign deposit becomes a 100,000 corporate bond. Net acquisition is zero. The debtor, maturity and liquidation price can all change despite that net figure."
+    ],
+    [
+      "一笔出口为什么没有带来两笔对外资产？",
+      "Why does an export followed by reinvestment add only one asset?",
+      "收款时境外存款增加。认购国债时要用掉这笔存款，换回国债。把两个时点的正数相加会漏记买债时的存款减少。若只拿一半买债，期末持有的就是一半存款和一半债券。",
+      "Receiving payment adds a deposit. Buying the bond consumes that deposit. Adding only the two increases misses the debit on purchase. Investing half leaves half in deposits and half in bonds."
+    ],
+    [
+      "使用美元就一定有美国居民参与吗？",
+      "Does a dollar transaction require a US resident?",
+      "贷款合同的计价单位是美元，债权人却是英国银行，债务人是新加坡企业。初始放款可以在这家银行内部完成。若企业之后把美元付往他行，才需要另查这笔支付使用的代理行和结算安排。",
+      "The contract uses dollars, but a UK bank lends to a Singapore firm. Initial credit can occur on that bank’s own books. A later transfer elsewhere raises a separate question about correspondents and settlement."
+    ]
+  ],
+  "24": [
+    [
+      "还了四分之一，为什么存款也减少？",
+      "Why does repaying a quarter reduce deposits?",
+      "按初始示例，银行最初同时增加 10 万贷款和 10 万存款。客户用这笔存款还本 2.5 万，银行对客户的债权和所欠存款同时少 2.5 万。若把钱转给同一银行的供应商，存款只会换人持有。",
+      "In the opening example a 100,000 loan creates a matching deposit. A 25,000 principal payment reduces both the bank’s claim and its deposit debt. Paying a supplier at the same bank instead would just reassign the deposit."
+    ],
+    [
+      "为什么美元利率放在分子？",
+      "Why is the dollar rate on top?",
+      "报价是每欧元多少美元。今天的即期价乘美元本息因子，得到放弃买 1 欧元、改存美元的到期价值。再除以 1 欧元能滚存出的欧元本息，就得到每一欧元要换回的美元数。试把两边利率改成相同，远期会回到即期。",
+      "The quote is dollars per euro. Investing the dollar cost of one euro gives the numerator. Dividing by the euros earned on one euro gives dollars per euro at maturity. Set both rates equal and forward returns to spot."
+    ],
+    [
+      "报价里的 25 个基点，和 25 个汇率点一样吗？",
+      "Are 25 basis points the same as 25 FX pips?",
+      "这里的 25 bp 是相对加价。按初始汇率 7.20，每美元多付 7.20 × 0.0025 = 0.018 元，买 1 万美元多付 180 元。加上 80 元固定费，总成本比参考价高 260 元。若每个汇率点是 0.0001，25 点只增加 25 元。",
+      "A 25 bp relative markup on 7.20 adds 0.018 per dollar, or 180 on $10,000. The fixed fee brings total extra cost to 260. If a pip is 0.0001, 25 pips would add just 25 before fees."
+    ],
+    [
+      "提前收款和多收一笔有什么区别？",
+      "Moving a receipt or adding one?",
+      "把初始示例中下午的 2,000 挪到上午。上午改为 3,000，下午改为 3,000。中午刚好能付 9,000，期末仍剩 3,000。若只改上午一格，期末也被抬高了，就混入了额外收入的影响。",
+      "Move 2,000 of afternoon receipts to the morning. Enter 3,000 for both inflows. Noon is fully funded and closing cash remains 3,000. Editing only the morning field also changes total income."
+    ]
+  ],
+  "25": [
+    [
+      "如果明天会到账，为什么今天仍危险？",
+      "Why does tomorrow’s receipt leave a gap today?",
+      "这一小时只有 500 万现金和 300 万能及时提取的融资，合计 800 万。若把明日的 600 万转换为今天可以提款的安排，还要核实折扣、可提额度及到账时间。只有能在截止前取得的部分才覆盖缺口。",
+      "Available resources are 5 million of cash plus 3 million of drawable funds. Converting tomorrow’s 6 million into funding today requires checking haircuts, credit limits and timing. Only amounts available before the deadline count."
+    ],
+    [
+      "如果汇率没动，为什么仍会亏？",
+      "Why can an unchanged rate still leave a loss?",
+      "重新购买 10 万欧元仍只需 11 万美元，价差为零。但此前已付的 11 万美元无法自行收回。若最后只能追回一半，忽略其他成本，本金损失就是 5.5 万美元。",
+      "Replacing €100,000 still costs $110,000, so the price difference is zero. The first $110,000 is beyond unilateral recall. A 50% recovery leaves $55,000 lost before costs."
+    ],
+    [
+      "为什么给邮件里的新电话回拨还不够？",
+      "Why is a call to the new number insufficient?",
+      "若发件邮箱受控，收款账号和联系电话都可能由同一人提供。用原合同中已核验的号码联系供应商，才能独立验证变更。核对户名、账号和变更生效日，记录确认人，再交给另一人复核。",
+      "A compromised mailbox can supply both the account and phone number. Call a previously verified contract contact, confirm the beneficiary, account and effective date, and record who confirmed each item for independent review."
+    ],
+    [
+      "为什么联系银行和保留证据可以同时进行？",
+      "Why contact the bank while preserving evidence?",
+      "交易是否能被拦截取决于当时的状态。一个人可通过银行官方渠道报出交易编号、时间、金额和异常原因，另一人保存邮件原文、操作记录并暂停同一资料下的后续付款。追索申请本身不能保证款项退回。",
+      "Intervention depends on payment status. One person can give the bank the reference, time, amount and concern through its official channel. Another preserves original messages and logs and pauses related transfers. Recovery is uncertain."
+    ],
+    [
+      "两个人都点了确认，控制就有效吗？",
+      "Do two approval clicks guarantee independent control?",
+      "若两人都只看同一张已被改过的付款单，第二次点击仍然验证不了原始账户。让复核人看到变更前后的账户与独立核验记录，并由无法改付款资料的人直接取得银行流水对账。",
+      "Two people reading the same altered payment form cannot establish the original account. Show the reviewer old and new details and independent evidence. Have someone unable to change payment data obtain the statement directly."
+    ]
+  ],
+  "26": [
+    [
+      "汇出行接受指令后，还要解决什么？",
+      "What must the sending bank arrange next?",
+      "客户有足够存款，只能说明银行可以按授权扣款。银行还需安排向下一家银行支付的资产。若美元代理账户余额不足，客户余额充足和银行暂时付不出去就可以同时发生。",
+      "A funded customer account permits an authorised debit. The bank still needs an asset to deliver onward. A shortage in its dollar correspondent account can block a fully funded customer order."
+    ],
+    [
+      "代理行承担了哪一笔义务？",
+      "What liability sits at the correspondent?",
+      "汇出行把美元存在代理行，代理行就欠汇出行美元。按指令支付后，代理行对汇出行的负债减少，自己可用于结算的资产也可能减少。它在这条路径上实际动用了自己的资产负债表。",
+      "A correspondent owes dollars to its depositing bank. Paying out reduces that liability and may use its settlement assets. Its own balance sheet participates in the transfer."
+    ],
+    [
+      "收款行看到来款，为什么还要匹配？",
+      "Why must the receiving bank allocate an incoming payment?",
+      "银行间结算先确定哪家银行取得资金。归入客户账户还要识别受益人。即使金额吻合，同一客户也可能有两张相同金额的发票。银行入账后，企业仍需用参考号核销。",
+      "Interbank settlement identifies the receiving institution. Crediting requires identifying the beneficiary. Even then, identical invoices may require a reference for reconciliation."
+    ],
+    [
+      "银行间转账会自动增加准备金总量吗？",
+      "Does an interbank transfer expand total reserves?",
+      "假设只有 C 和 B 这笔转账。联储对 C 的负债减少 10 万，对 B 的负债增加 10 万。仅此项转账不会改变合计数。若还有央行单独提供贷款，就要把那笔交易另列。",
+      "For this transfer alone the Fed owes C 100,000 less and B 100,000 more. Total reserves stay unchanged. A separate central bank loan would need its own entry."
+    ],
+    [
+      "两笔美元存款是否是同一笔债权？",
+      "Are two dollar deposits the same claim?",
+      "一家存于纽约，一家存于伦敦的另一家银行。它们都以美元计量，欠款的银行却不同。比较两者还要查开户主体、实际转出条件以及支付所经的银行。",
+      "A New York deposit and one at another bank in London can share the dollar unit but have different debtors. Identify the account provider, transfer conditions and route."
+    ],
+    [
+      "人民币报价能说明走哪条路径吗？",
+      "Does a renminbi quote identify a route?",
+      "境外买方可以先换得人民币再支付，也可能由银行按约定换汇后交付人民币。两笔发票的计价币种相同，换汇责任和银行路径仍可能不同。先查付款人实际扣款币种与卖方约定收款币种。",
+      "An overseas buyer might obtain renminbi first or arrange bank conversion on transfer. The same invoice currency allows different routes. Check the actual debit currency and agreed delivery currency."
+    ],
+    [
+      "同一币种是否保证同样的到账时间？",
+      "Does a shared currency guarantee the same timing?",
+      "两笔欧元款可分别用普通贷记和即时贷记。币种回答给付单位，服务方案决定要满足哪些处理条件。查时效时还要核实双方账户的可达性与执行时间。",
+      "Euro payments can use standard or instant credit transfers. The currency establishes the unit. The service defines processing conditions. Verify account reachability and execution time."
+    ],
+    [
+      "客户在手机上看到的余额属于谁的负债？",
+      "Whose liability is the balance on a banking app?",
+      "对存款客户而言，这是可以按约定要求银行付款的资产。对开户行而言，这是对客户的负债。银行用来跨行结算的准备金另记在银行资产端，客户不能直接指令央行划转这笔准备金。",
+      "A deposit is the customer’s asset and the account bank’s liability. Reserves used for interbank payments sit on the bank’s asset side. The depositor cannot directly transfer them at the central bank."
+    ],
+    [
+      "为什么不能把 Nostro 和 Vostro 相加？",
+      "Why not add nostro to vostro?",
+      "同一账户，A 记录自己有权向 C 索取 8 万美元，C 记录自己欠 A 8 万美元。若两行合并观察，这对内部债权债务相互抵销。若只查 A 可用资金，则只取 A 这一侧。",
+      "A has an $80,000 claim on C and C owes A $80,000 on the same account. Consolidating both banks eliminates the pair. An A-only liquidity report counts only A’s side."
+    ],
+    [
+      "准备金和客户存款能直接合计吗？",
+      "Can customer deposits and reserves be added?",
+      "准备金是银行对央行的债权，客户存款是客户对银行的债权。若把两项都算作客户能花的钱，客户就被赋予了实际不持有的资产。先选定要衡量哪一方的可用资金。",
+      "Reserves are claims on the central bank. Customer deposits are claims on the commercial bank. Adding both as customer spending power attributes a bank asset to its customer. Choose whose liquidity is being measured."
+    ],
+    [
+      "收款人的入账能证明发票已经结清吗？",
+      "Can a credit alone settle the invoice question?",
+      "发票金额 10 万美元，银行只记入 99,975。若合同规定付款方承担相关费用，剩余款可能仍需处理。先核对合同、毛入账和手续费凭证，再决定如何核销。",
+      "A $100,000 invoice produces a $99,975 credit. The fee allocation in the contract matters. Check the gross credit and charge evidence before clearing the receivable."
+    ],
+    [
+      "追踪编号与付款结果有什么关系？",
+      "What can a tracking number establish?",
+      "同一编号可以在不同时间对应处理中、已执行或已贷记等不同结果。保留编号，同时记录状态的提供方、时间和含义，才能从下一次查询看出进度。",
+      "One reference can have successive processing, execution and credit updates. Record the source, timestamp and meaning of each status to establish progress."
+    ],
+    [
+      "两笔付款约定同一天交割就够了吗？",
+      "Is the same value date enough for PvP?",
+      "即使两边都写同一天，美元也可能上午最终交付，欧元下午才交付。判断同步交收要看制度上能否只完成一边，而非两张日历是否一致。",
+      "Dollars may settle in the morning and euros in the afternoon on the same date. The test is whether one final transfer can occur without the other."
+    ],
+    [
+      "Fedwire 的最终性落在哪两方之间？",
+      "Where does Fedwire finality apply?",
+      "在示例中，完成的是 C 和 B 的联储账户之间的转账。B 对供应商存款的记账属于另一个环节。若后续需要退回，不能假定原付款行能自行改写已经完成的结算。",
+      "The completed transfer moves funds between C and B at the Fed. B’s customer posting is separate. A later return cannot be assumed to be a unilateral rewrite of final settlement."
+    ],
+    [
+      "为什么查询时可能要经过两家银行？",
+      "Why might a trace involve two banks?",
+      "若开户行通过直接参与者办理，开户行掌握企业原单信息，直接参与者掌握其处理环节的记录。排查时需要让两边的参考号能对应起来。",
+      "With indirect access, the account bank holds the customer order and the direct participant holds its processing records. Match the two sets of references to trace the payment."
+    ],
+    [
+      "付款服务与结算设施怎样区分？",
+      "How do a service and a settlement platform differ?",
+      "企业选择的是普通或即时转账等服务。办理银行再通过适用的安排结清义务。收款人看到即时到账，仍不能只靠速度认定使用了某一个具体平台。",
+      "A business selects a service such as standard or instant transfer. Banks settle their obligations through an applicable arrangement. A fast credit alone does not identify a particular platform."
+    ]
+  ]
+}

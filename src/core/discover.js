@@ -1,6 +1,6 @@
 // Titles, aliases and navigation targets are local. No search requests leave the browser.
-const sections=['home','wire','library','business','cards','routes','ledger','history','systems','explore','guide','motion','walk','read']
-const groups=[['全部','All'],['专题','Studies'],['支付路径','Routes'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['分步图解','Step by step'],['深入阅读','In depth']]
+const sections=['home','wire','library','business','cards','routes','ledger','history','systems','explore','guide','motion','walk','read','field','tasks','tools','changes','missing']
+const groups=[['全部','All'],['专题','Studies'],['支付路径','Routes'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['分步图解','Step by step'],['深入阅读','In depth'],['实务与市场','Practice & markets']]
 let lastHit=null
 let findText='',group=0,entries=[],readingLarge=false,fromIndex=false
 const paired=(a,b)=>[a,b]
@@ -28,9 +28,10 @@ function createIndex(){
  wireFor(paired).forEach(([title,note],i)=>add(3,'wire/'+(i+1),title,note,'深圳 纽约 汇款 Shenzhen New York wire USD'))
  termsFor(paired).forEach(([title,note,body,more],i)=>add(4,'library/'+(i+1),title,note,body,more,i===0?'H2H ERP':''))
  const topics=['Nostro Vostro Fedwire Swift UETR 代理行 扣款 汇款 账簿','货币创造 贷款 还本 准备金 money creation','头寸 现金缺口 授信 流动性 日间','CIP 远期 利率平价 套保 hedge','P-020 重复付款 批量付款 对账 timeout','预授权 退款 额度 酒店 credit card','国际收支 应收账款 BPM6 商业信用 贸易信贷','PvP 同步交收 交割风险 settlement','现金池 归集 名义池 内部借款 cash pool','特里芬 布雷顿森林体系 黄金 美元 gold Bretton Woods','稳定币 代币化存款 平价 赎回 stablecoin','TIPS T2 SEPA 即时转账']
- readings.forEach(r=>add(8,'read/'+r.id,r.title,r.name,r.lead,topics[r.id-1]))
+ readings.forEach(r=>add(8,'read/'+r.id,r.title,r.name,r.lead,topics[r.id-1],r.body))
  guideSearch(add)
  rails.forEach(([name,ccy,zh,eng,x,y,type,cn,desc],i)=>add(5,'systems/15/'+(i+1),[name+' · '+zh,name+' · '+eng],[cn,desc],ccy,'地图 map',type===0?'大额 银行间 wholesale interbank':'',i===5?'人民币跨境 CIPS RMB China':''))
+ for(const [slug,a] of Object.entries(handbook)) add(9,'field/'+slug,a.title,a.lead,a.tags,a.body)
  return records
 }
 function ranked(){
@@ -50,8 +51,12 @@ function drawResults(){
  $('#ideas').hidden=!!findText||group!==0
  $('#reset-all').hidden=!findText&&!group
  $('#found').textContent=t('找到 '+list.length+' 项',list.length+(list.length===1?' entry':' entries'))
- $('#matches').innerHTML=list.length?list.map(r=>`<a href="${langPath(r.target)}" class="match">
-  <small>${choose(groups[r.kind])}</small><span><strong>${markedTitle(choose(r.names))}</strong><span class="abstract">${choose(r.note)}</span></span><b aria-hidden="true">→</b></a>`).join(''):
+ const row=r=>`<a href="${langPath(r.target)}" class="match">
+  <small>${choose(groups[r.kind])}</small><span><strong>${markedTitle(choose(r.names))}</strong><span class="abstract">${choose(r.note)}</span></span><b aria-hidden="true">→</b></a>`
+ $('#matches').innerHTML=list.length?(!findText&&!group?groups.slice(1).map((g,i)=>{
+ const items=list.filter(r=>r.kind===i+1)
+ return `<details><summary>${choose(g)} · ${items.length}</summary>${items.map(row).join('')}</details>`
+ }).join(''):list.map(row).join('')):
  '<div class="nothing">'+t('没有匹配项。试试减少关键词或切换分类。','No matches. Try fewer words or a different category.')+btn(t('清除筛选','Reset filters'),'clearIndex()')+'</div>'
 }
 function markedTitle(title){
@@ -75,7 +80,7 @@ function renderIndex(){
  <form role="search" onsubmit="event.preventDefault();document.querySelector('.match')?.click()">
  ${magnifier()}<input id="lookup" type="search" autocomplete="off" aria-label="${t('全站搜索','Search the atlas')}" placeholder="${t('搜索主题、支付路径或金融术语','Search topics, routes or terms')}" oninput="findText=this.value;drawResults()" aria-controls="matches">
  <button type="button" id="reset-query" onclick="tryTopic('')" aria-label="${t('清除关键词','Clear search')}">×</button></form>
- <div id="ideas"><span>${t('试试','Try')}</span>${[t('跨境汇款','Wire'), 'Fedwire',t('现金池','Cash pooling'),t('银行卡','Card')].map(v=>btn(v,'tryTopic(this.textContent)')).join('')}</div>
+ <div id="ideas"><span>${t('试试','Try')}</span>${[t('扫码','QR'),t('拍卡','Tap'),t('退汇','Return'),t('信用证','Letter of credit')].map(v=>btn(v,'tryTopic(this.textContent)')).join('')}</div>
  <div class="filters">${groups.map((names,i)=>`<button id="filter${i}" aria-pressed="${i===group}" onclick="setGroup(${i})">${choose(names)}</button>`).join('')}</div><div class="result-line"><span role="status" id="found"></span><button id="reset-all" onclick="clearIndex()">${t('重置筛选','Reset filters')}</button></div><div id="matches"></div></section>`
  $('#lookup').value=findText
  drawResults()
@@ -91,6 +96,7 @@ function returnToIndex(){
  if(place){
   const hit=Array.from(document.querySelectorAll('.match')).find(a=>a.hash===langPath(place.path))
   if(hit){
+   if(hit.closest('details'))hit.closest('details').open=true
    scrollTo(0,place.y)
    hit.focus({preventScroll:true})
    hit.scrollIntoView({block:'nearest'})
@@ -132,7 +138,7 @@ function updateReadingSize(){
  try{localStorage.setItem('ma-large',String(readingLarge))}catch{}
 }
 function topbar(){
- const nav=[['openIndex(false,0)','目录','Explore',page===9],['go(5)','支付路径','Routes',page===5],['go(6)','账簿实验室','Ledger lab',page===6],['lesson(6)','全球地图','World map',page===8&&chapter===6]]
+ const nav=[["go(15)","场景","Scenarios",page===15],["go(5)","全球支付","Payments",page===5],["openIndex(false,0)","知识库","Library",page===9],["go(16)","工具","Tools",page===16],["go(17)","更新","Updates",page===17]]
  return btn('<span class="seal" aria-hidden="true"></span>MoneyAtlas','go(0)','logo')+
  '<nav>'+nav.map(([fn,cn,eng,active])=>btn(t(cn,eng),fn,active?'on':'')).join('')+'</nav>'+
  '<div class="tools"><button id="find" aria-keyshortcuts="/ Control+k Meta+k" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="openIndex(true)">'+magnifier()+'<span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+
@@ -149,7 +155,11 @@ document.addEventListener('keydown',e=>{
    e.preventDefault()
    const next=i+(e.key==='ArrowDown'?1:-1)
    if(next<0)$('#lookup').focus()
-   else links[next]?.focus()
+   else if(links[next]){
+    const folder=links[next].closest('details')
+    if(folder)folder.open=true
+    links[next].focus()
+   }
    return
   }
  }
@@ -157,6 +167,7 @@ document.addEventListener('keydown',e=>{
  if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openIndex(true)}
 })
 function sectionPath(){
+ if(page===14)return 'field/'+fieldSlug
  if(page===13)return 'read/'+studyId
  if(page===11)return 'motion/'+(film+1)
  if(page===12)return 'walk/'+(sceneId+1)
@@ -172,6 +183,7 @@ function sectionPath(){
 let resolving=false
 function syncAddress(push=false){
  readingShelf()
+ if(page===18)return
  const hash=langPath(sectionPath())
  if(location.hash!==hash)history[push&&!resolving?'pushState':'replaceState'](null,'',hash)
 }
@@ -183,17 +195,26 @@ function readAddress(){
  chapter=/^(9|1[0-5])$/.test(id)?Number(id)-9:0
  if(p===11){film=/^[1-8]$/.test(id)?Number(id)-1:0}
  if(p===12){sceneId=/^[1-8]$/.test(id)?Number(id)-1:2}
+ if(p===14&&Object.hasOwn(handbook,id))fieldSlug=id
  if(p===13)chooseStudy(id)
  if(p===10)guideRead(id,point)
  if(p===8&&chapter===6){filter=-1;rail=/^[1-9]$/.test(point)?Number(point)-1:0}
  if(p===3&&/^[123]$/.test(id))Object.assign(batch,{channel:+id-1,stage:0,result:0,warning:false})
  if(p===4&&/^[123]$/.test(id))Object.assign(card,{path:+id-1,index:0})
  if(p===6&&/^[12]$/.test(id))lab.cross=+id-1
- if(p===9&&fromIndex)returnToIndex()
+ const invalid=location.hash&&(
+  !['zh','en'].includes(lang)||p<0||p===18||location.hash.split('/').length>5||
+  (p===14&&!Object.hasOwn(handbook,id))||(p===10&&(String(guideNo)!==id||point&&String(guideItem+1)!==point))||
+  (p===5&&id&&!routeData.some(r=>r.id===id))||
+  (point&&p!==10&&!(p===8&&chapter===6&&/^[1-9]$/.test(point)))||
+  (id&&p!==5&&p!==10&&p!==14&&(!({1:5,2:5,3:3,4:3,6:2,8:15,11:8,12:8,13:readings.length})[p]||
+  !/^[1-9]\d*$/.test(id)||+id>({1:5,2:5,3:3,4:3,6:2,8:15,11:8,12:8,13:readings.length})[p]||p===8&&+id<9)))
+ if(invalid)go(18)
+ else if(p===9&&fromIndex)returnToIndex()
  else if(p===5&&routeData.some(r=>r.id===id))launchRoute(id)
  else go(Math.max(0,p),/^[1-5]$/.test(id)?Number(id)-1:0)
  resolving=false
- 
+
 }
 window.addEventListener('hashchange',readAddress)
 
@@ -218,16 +239,16 @@ function frontPage(){
   ['04','账簿实验室','Ledger lab','同一笔货款，跨行会改变谁的账簿？','Whose books change when a payment crosses banks?','go(6)','case-link lab-link']
  ]
  return `<section class="lead">
- <div class="feature"><small>${t('案例 01','Case 01')}<em></em>${t('跨境支付','Cross-border payments')}</small>
+ <div class="feature"><small>${t('资金实务','FIELD GUIDE')}<em></em>${t('跨境支付','Cross-border payments')}</small>
  <h1>${t('一笔钱，如何从<br><span>深圳汇到纽约？</span>','How does money<br>travel from China<br><span>to the US?</span>')}</h1>
  <p>${t('跟随一笔 10 万美元的企业汇款，看懂付款指令、银行间结算和收款入账。','Trace a $100,000 wire from Shenzhen to New York, from the first instruction to the final account credit.')}</p>
  <div class="lead-actions">${btn(t('阅读全文','Read the full story')+'　→','go(1)','cta')}
- <a class="cost-link ma-watch" href="${langPath('motion/3')}">${t('分步图解 · 8 个案例','8 walkthroughs')} ↗</a>
+ <a class="cost-link ma-watch" href="${langPath('motion/3')}">${t('完整图解','Illustrated guides')} ↗</a>
  <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
   <figure><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div></div>
  <figcaption>SHENZHEN <span></span> USD 100,000 <span></span> NEW YORK</figcaption></figure></section>
+ ${homePaths()}
  ${readingCover()}
- ${guideStrip()}
  <div class="folio">${highlights.map(([zh,eng,cn,title,action],i)=>btn(printMark(i)+'<span><small>'+t(zh,eng)+'</small><strong>'+t(cn,title)+' ↗</strong></span>',action,i===2?'archive-link':'')).join('')}</div>
  <div class="shelves"><section><div class="shelf-title"><h2>${t('支付案例','Payment cases')}</h2>${btn(t('查看全部路径','All routes')+' →','go(5)','browse')}</div>
  ${cases.map(([id,cn,eng,title,name,fn,cls])=>btn('<i>'+id+'</i><span><small>'+t(cn,eng)+'</small><strong>'+t(title,name)+'</strong></span><b>→</b>',fn,cls)).join('')}</section>

@@ -31,7 +31,7 @@ const guideT=a=>t(a[0],a[1])
 const guideUrl=(n,i)=>langPath('guide/'+n+(i===undefined?'':'/'+(i+1)))
 const guideLink=(n,i,title,cls='')=>`<a class="${cls}" href="${guideUrl(n,i)}">${title}</a>`
 function evidence(...keys){
- return '<div class="g-source">'+t('资料核对','Reviewed')+' · 2026-12-31 '+keys.map(key=>{
+ return '<div class="g-source">'+t('参考资料 · 待逐条复核','References · review pending')+' '+keys.map(key=>{
    const [name,url]=guideRefs[key]
    return `<a target="_blank" rel="noopener noreferrer" href="${url}">${name} ↗</a>`
  }).join(' ')+'</div>'
@@ -180,12 +180,12 @@ function guideSearch(add){
  }))
 }
 function guideStrip(){
- return '<div class="g-strip">'+guideChapters.map((row,k)=>guideLink(18+k,0,'<i>'+(18+k)+'</i>'+guideT(row),page===10&&guideNo===k+18?'chosen':'')).join('')+'<a class="'+(page>=11?'chosen':'')+'" href="'+langPath('motion/3')+'"><i>↗</i>'+t('分步图解','Step by step')+'</a></div>'
+ return '<div class="g-strip">'+guideChapters.map((row,k)=>guideLink(18+k,0,guideT(row),page===10&&guideNo===k+18?'chosen':'')).join('')+'<a class="'+(page>=11?'chosen':'')+'" href="'+langPath('motion/3')+'"><i>↗</i>'+t('图解','Illustrations')+'</a></div>'
 }
 function renderGuide(){
  const k=guideNo-18, item=guideChapters[k]
  const view=[eraView,bankView,directoryView,i=>situationView(21,i),i=>situationView(22,i),flowView,labView,riskView,networkView][k]
- $('main').innerHTML=`<div class="g-wrap">${guideStrip()}<div class="g-title"><small>MONEYATLAS   /   ${guideNo}</small><h1>${guideT(item)}</h1><span>${t(item[2],item[3])}</span></div>${view(guideItem)}<div id="guide-reason">${insightBlock()}</div></div>`
+ $('main').innerHTML=`<div class="g-wrap">${guideStrip()}<div class="g-title"><small>MONEYATLAS</small><h1>${guideT(item)}</h1><span>${t(item[2],item[3])}</span></div>${view(guideItem)}<div id="guide-reason">${insightBlock()}</div></div>`
  if(guideNo===20){$('#g-search').value=directoryQuery;listMarkets()}
  positionGuide()
 }

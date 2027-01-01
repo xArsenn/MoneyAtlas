@@ -47,7 +47,7 @@ function mount(pages){
 }
 const payload='('+mount.toString()+')('+JSON.stringify(pages)+')'
 const html=inline('index.html').replace('</body>',()=>'<script src="data:text/javascript;base64,'+Buffer.from(payload).toString('base64')+'"></script></body>')
-if(!html.includes(read('LICENSE').trim()) || !html.includes(Buffer.from(payload).toString('base64')) ||
+if(!html.replaceAll('\r','').includes(read('LICENSE').replaceAll('\r','').trim()) || !html.includes(Buffer.from(payload).toString('base64')) ||
    [html,...Object.values(pages)].some(page=>/(?:src|href)="src\/|url\(\.\.\/\.\.\/assets\//.test(page))){
   throw Error('Check MIT notice and offline resources')
 }

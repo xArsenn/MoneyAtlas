@@ -16,7 +16,7 @@ for(const [,src] of html.matchAll(/<script defer src="([^"]+)"/g)){
  run(src.startsWith('data:')?Buffer.from(src.split(',')[1],'base64').toString():read(src))
 }
 assert.match(el('main').innerHTML,/guide\/20\/1/)
-assert.equal(run('new Set(createIndex().map(row=>row.target)).size'),117)
+assert.equal(run('new Set(createIndex().map(row=>row.target)).size'),141)
 assert.equal(run('new Set(markets.map(row=>row[0])).size'),50)
 assert.equal(run("markets.filter(row=>row[4]==='SEPA').length"),41)
 for(const lang of ['zh','en']){
@@ -58,7 +58,7 @@ for(const [n,signs] of [[0,'−+'],[1,'−−−+++'],[2,'−−−−−+++']])
   assert.ok(deltas.every(x=>Number(x[2].replaceAll(',',''))===value))
  }
 }
-for(const [q,count] of [['cips 人民币',2],['Ｈ２Ｈ',2],['银企直联',3],['金本位',1],['Lydia',1],['Nostro',2]]){
+for(const [q,count] of [['cips 人民币',3],['Ｈ２Ｈ',3],['银企直联',5],['金本位',1],['Lydia',1],['Nostro',2]]){
  ctx.q=q
  assert.equal(run('entries=createIndex();findText=q;ranked().length'),count,q)
 }
@@ -134,7 +134,7 @@ assert.ok(shelf.includes('#/en/guide/26/16')&&!shelf.includes('bad-url'))
 assert.deepEqual(JSON.parse(storage.get('ma-reading-v1')),{last:'guide/26/16',saved:['guide/26/16'],done:['guide/26/16']})
 for(const invalid of ['guide/26/17','guide/24/08','walk/99','motion/0','guide/18/-1']){
  goto('zh/'+invalid)
- assert.ok(run('createIndex().some(r=>r.target===sectionPath())'))
+ assert.equal(run('page'),18)
 }
-assert.deepEqual(array("groups.map((g,i)=>i===0?entries.length:entries.filter(r=>r.kind===i).length)"),[117,10,9,5,5,9,51,16,12])
+assert.deepEqual(array("groups.map((g,i)=>i===0?entries.length:entries.filter(r=>r.kind===i).length)"),[141,10,9,5,5,9,51,16,12,24])
 console.log('Flows, maths, 256 graph paths, 5 risk exercises, 58 continuous sections per language and reading state passed.')

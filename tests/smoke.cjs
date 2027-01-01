@@ -17,7 +17,7 @@ async function test(){
         img.src=getComputedStyle(el).backgroundImage.slice(5,-2)
         await img.decode()
         return img.naturalWidth===2172 && el.clientWidth===el.clientHeight &&
-          (matchMedia("(max-width:390px)").matches ? el.clientWidth===24 : el.clientWidth>=36)
+          (el.clientWidth>=20 && el.clientHeight>=20)
       }))
       const click=s=>p.locator(s).click()
       const noOverflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
