@@ -238,21 +238,27 @@ function frontPage(){
   ['03','银行卡','Cards','刷卡后额度已降，为什么账单没变？','Why did available credit fall before the bill changed?','go(4)','case-link card-link'],
   ['04','账簿实验室','Ledger lab','同一笔货款，跨行会改变谁的账簿？','Whose books change when a payment crosses banks?','go(6)','case-link lab-link']
  ]
- return `<section class="lead">
- <div class="feature"><small>${t('资金实务','FIELD GUIDE')}<em></em>${t('跨境支付','Cross-border payments')}</small>
- <h1>${t('一笔钱，如何从<br><span>深圳汇到纽约？</span>','How does money<br>travel from China<br><span>to the US?</span>')}</h1>
- <p>${t('跟随一笔 10 万美元的企业汇款，看懂付款指令、银行间结算和收款入账。','Trace a $100,000 wire from Shenzhen to New York, from the first instruction to the final account credit.')}</p>
- <div class="lead-actions">${btn(t('阅读全文','Read the full story')+'　→','go(1)','cta')}
- <a class="cost-link ma-watch" href="${langPath('motion/3')}">${t('完整图解','Illustrated guides')} ↗</a>
+ return `<section class="lead banknote">
+ <div class="feature">
+ <small><i></i>${t('资金实务图鉴','TREASURY FIELD GUIDE')}<em></em>${t('跨境汇款','CROSS-BORDER WIRE')}</small>
+ <h1>${t('一笔钱，如何从<br>深圳汇到纽约？','How does money<br>travel from Shenzhen<br>to New York?')}</h1>
+ <p>${t('深圳的企业已扣款，纽约的供应商却还没收到。跟着这笔 10 万美元的汇款，逐一查看银行指令、结算记录和收款人的账户。','A company in Shenzhen has been debited. Its supplier in New York is still waiting. Follow the $100,000 payment through the banks’ books.')}</p>
+ <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the wire')+'　→','go(1)','cta')}
  <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
-  <figure><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div></div>
+ <figure><a class="plate-link" href="${langPath('motion/3')}" aria-label="${t('查看汇款图解','View wire illustration')}"><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div>
+ <svg class="lathe" viewBox="0 0 500 500" aria-hidden="true">${Array.from({length:48},(_,i)=>'<ellipse cx="250" cy="250" rx="246" ry="217" transform="rotate('+i*3.75+' 250 250)"/>').join('')}<circle cx="250" cy="250" r="210"/><circle cx="250" cy="250" r="249" stroke-dasharray="1 5"/></svg></div></a>
  <figcaption>SHENZHEN <span></span> USD 100,000 <span></span> NEW YORK</figcaption></figure></section>
- ${homePaths()}
+ <section class="desk">
+ <div class="desk-head"><h2>${t('从一笔业务开始','Start with a transaction')}</h2>
+ <form role="search" onsubmit="event.preventDefault();findText=this.elements.topic.value.trim();group=0;openIndex(false);document.getElementById('lookup').focus()">
+ ${magnifier()}<input name="topic" type="search" aria-label="${t('搜索图鉴','Search the atlas')}" placeholder="${t('搜索退汇、信用证、现金池…','Search returns, letters of credit…')}"><button aria-label="${t('搜索','Search')}">→</button></form></div>
+ ${homePaths()}</section>
+ <div class="desk-head volumes"><h2>${t('专题研读','In depth')}</h2><a href="${langPath('explore')}">${t('浏览知识库','Browse the library')} →</a></div>
  ${readingCover()}
  <div class="folio">${highlights.map(([zh,eng,cn,title,action],i)=>btn(printMark(i)+'<span><small>'+t(zh,eng)+'</small><strong>'+t(cn,title)+' ↗</strong></span>',action,i===2?'archive-link':'')).join('')}</div>
  <div class="shelves"><section><div class="shelf-title"><h2>${t('支付案例','Payment cases')}</h2>${btn(t('查看全部路径','All routes')+' →','go(5)','browse')}</div>
  ${cases.map(([id,cn,eng,title,name,fn,cls])=>btn('<i>'+id+'</i><span><small>'+t(cn,eng)+'</small><strong>'+t(title,name)+'</strong></span><b>→</b>',fn,cls)).join('')}</section>
- <section><div class="shelf-title"><h2>${t('专题研读','Further reading')}</h2>${btn(t('全站目录','Full index')+' →','openIndex(false,0)')}</div>
+ <section><div class="shelf-title"><h2>${t('金融体系','Financial systems')}</h2>${btn(t('全站目录','Full index')+' →','openIndex(false,0)')}</div>
  ${[1,2,3,4,5].map(i=>btn('<span>'+t(...course[i].slice(2))+'</span><b>↗</b>','lesson('+i+')','studyline')).join('')}
  ${btn(t('金融词条','Glossary')+'<b>↗</b>','openIndex(false,4)','studyline')}</section></div>`
 }

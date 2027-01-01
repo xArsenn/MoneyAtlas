@@ -40,3 +40,12 @@ header nav button{min-height:44px}
  .fieldbook aside{padding:16px}
 }
 @media print{.tasks,header,footer,.fieldbook button{display:none!important}.fieldbook{margin:0}}
+
+body:has(main[data-pagefind-body]){margin:0;background:#f8f7f1;color:#103e39;font-family:system-ui,sans-serif}
+body:has(main[data-pagefind-body])>header{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;max-width:1150px;margin:auto;padding:20px 5%;border-bottom:1px solid #bac9bd}
+body:has(main[data-pagefind-body])>header a{color:#173f39;text-decoration:none}
+body:has(main[data-pagefind-body])>header a:first-child{font:700 26px Georgia;margin-right:auto}
+main[data-pagefind-body] .fieldbook{width:90%;max-width:740px}
+main[data-pagefind-body] .fieldbook p{color:#263e39}
+main[data-pagefind-body] .fieldbook aside{border-left:3px solid #a87a50;border-radius:7px}
+main[data-pagefind-body] .fieldbook h2{padding-top:14px;border-top:1px solid #cbd1c5}

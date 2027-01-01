@@ -1,0 +1,103 @@
+/* The engraved edition */
+:root{--pine:#103e39;--copper:#91542f;--rule:#cbd1c5;--leaf:#edf0e8;--page:#f8f7f1}
+body:has(.banknote),body.explore,body:has(.fieldbook),body:has(.ma-reading){background:var(--page);color:var(--pine)}
+body:not(.calculator)>header{border-bottom:1px solid var(--rule);padding-block:16px;gap:clamp(10px,1.3vw,24px)}
+body:not(.calculator)>header .logo{color:var(--pine);letter-spacing:-.035em}
+body:not(.calculator)>header nav{gap:clamp(12px,1.65vw,28px)}
+body:not(.calculator)>header nav button{font:500 15px/1.4 var(--text-face);color:#244c45}
+body:not(.calculator)>header nav button:is(:hover,.on){color:var(--copper)}
+body .lead.banknote{box-shadow:none;clip-path:none;color:var(--pine);background:none;display:grid;grid-template-columns:1.14fr 1fr;gap:4%;padding:clamp(30px,3.4vw,60px) 0;align-items:center}
+.banknote .feature{min-width:0;padding:0}
+.banknote .feature small{font:600 .79rem/1.6 var(--text-face);color:var(--copper);letter-spacing:.12em;gap:14px}
+.banknote small i{width:8px;height:8px;background:var(--copper);transform:rotate(45deg)}
+.banknote small em{width:38px;height:1px;background:#b79772}
+body .lead.banknote .feature h1,html:lang(zh) body .lead.banknote .feature h1{font:500 clamp(36px,4.2vw,68px)/1.11 var(--title-face);letter-spacing:-.038em;color:var(--pine);margin:24px 0 20px;text-wrap:initial}
+html:lang(zh) body .lead.banknote .feature h1{font-size:clamp(38px,4.8vw,76px);line-height:1.28;letter-spacing:.01em;font-weight:600}
+body .lead.banknote .feature p,html:lang(zh) body .lead.banknote .feature p{max-width:32em;margin:0 0 26px;color:#43615a;font:400 clamp(17px,1.35vw,20px)/1.8 var(--text-face)}
+body .banknote .lead-actions{gap:16px 26px}
+body .banknote .lead-actions .cta{margin:0;background:var(--pine);color:#fffdf3;border-radius:7px;padding:14px 22px}
+body .banknote .lead-actions .cta:hover{background:#245b50}
+body .banknote .cost-link{color:var(--pine);text-decoration-color:#96aca0}
+.banknote :focus-visible{outline-color:var(--copper)}
+.banknote figure{margin:0;width:100%;justify-self:center}
+.banknote .engraving{position:relative;isolation:isolate;width:min(100%,32vw,480px);aspect-ratio:1;margin:auto;border:0;border-radius:50%;padding:0}
+.banknote .engraving:before{display:none}
+.banknote .engraving .river{position:absolute;inset:9%;border-radius:50%;aspect-ratio:auto;background-size:auto 109%;background-position:90% center;mix-blend-mode:multiply;filter:sepia(.17) saturate(.75);border:1px solid #8d785c}
+.banknote .lathe{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#507e70;stroke-width:.56;pointer-events:none}
+.banknote .lathe circle{stroke:#976739;stroke-width:1.1}
+.banknote figure figcaption{display:flex;justify-content:center;align-items:center;gap:12px;color:#49675f;font:600 clamp(10px,.8vw,13px)/1.6 var(--text-face);letter-spacing:.12em;margin-top:16px}
+.banknote figure figcaption span{background:#819d90;width:7%;height:1px}
+.banknote figure figcaption span:after{display:none}
+.desk{padding:28px 0 24px;border-block:1px solid #9eb2a7}
+.desk-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.desk-head h2{margin:0;font:600 clamp(24px,2.2vw,36px)/1.35 var(--title-face)}
+.desk-head form{display:flex;align-items:center;gap:12px;width:min(100%,390px);background:#fffefa;padding:0 12px 0 16px;border:1px solid #abbeb2;border-radius:8px}
+.desk-head form:focus-within{outline:3px solid #20645621;border-color:var(--pine)}
+.desk-head input{outline:none!important;min-width:0;flex:1;border:0;padding:12px 0;font:16px var(--text-face)}
+.desk-head form button{font-size:21px;padding:4px 8px}
+.desk .pathways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:22px 0 16px;border:0;gap:14px}
+.desk .pathways a{background:#edf0e8;border:1px solid #d7dfd3;border-radius:10px;padding:22px 18px;gap:16px;color:#39594e}
+.desk .pathways a:hover{background:#e2eadd;border-color:#87a191}
+.desk .pathways strong{font:600 clamp(18px,1.55vw,24px)/1.35 var(--title-face);margin-bottom:6px}
+.desk .pathways svg{width:44px;height:44px;color:#946035}
+.desk .tasks{margin:0;gap:6px 22px;align-items:center}
+.desk .tasks a{padding:6px 0;color:var(--pine);font:500 .97rem/1.6 var(--text-face)}
+.desk .tasks a:last-child{margin-left:auto;color:var(--copper)}
+.volumes{margin-top:40px}
+.volumes a{color:var(--copper);text-decoration:none}
+body .ma-cover{background:#113e3b;color:white;border:none;border-radius:10px;padding:25px 28px;margin:20px 0}
+body .ma-cover a,body .ma-cover strong,body .ma-cover a:hover strong{color:#fffdf4}
+body .ma-cover small,body .ma-cover button,body .ma-cover a span{color:#f4d198}
+body .folio{border-top:none;border-bottom:1px solid var(--rule)}
+body .shelves{margin-block:24px 50px}
+body.explore #matches details{padding:0;border-top:none;border-color:var(--rule);margin:0}
+body.explore #matches summary{font:600 1.16rem/1.45 var(--title-face);padding:18px 10px}
+body.explore #matches details[open] summary{background:var(--leaf)}
+body .ma-copy h2,body .fieldbook h2{scroll-margin-top:24px}
+body .ma-copy p,body .fieldbook p{color:#253f3c}
+body .ma-copy a,body .fieldbook a{ text-underline-offset:4px}
+body .fieldbook output,body .fieldbook aside{border-radius:8px;border:0;border-left:3px solid #a87a50}
+body .fieldbook :is(input,select){border-radius:6px;padding:10px}
+body .fieldbook button{border-radius:6px;background:var(--pine);color:#fffdf3;padding:10px 16px}
+body.calculator main :is(input,select){border-radius:6px}
+@media(prefers-reduced-motion:no-preference){
+ .desk .pathways a,.banknote .cta{transition:background-color .2s,border-color .2s,transform .2s}
+ .desk .pathways a:hover{transform:translateY(-2px)}
+ .banknote .lathe{transition:transform 1.6s ease}
+ .banknote figure:hover .lathe{transform:rotate(11deg)}
+}
+@media(max-width:1120px){
+ body:not(.calculator)>header{flex-wrap:wrap}
+ body:not(.calculator)>header nav{order:4;width:100%;justify-content:space-between}
+ body:not(.calculator)>header .tools{margin-left:auto}
+ .desk .pathways a{padding:16px 12px;gap:10px}
+ .desk .pathways svg{width:32px;height:32px}
+}
+@media(max-width:880px){
+ body .lead.banknote{grid-template-columns:1fr;gap:30px}
+ .banknote .engraving{width:min(80vw,350px)}
+ .desk .pathways{grid-template-columns:1fr;gap:9px}
+ .desk .pathways a{padding:15px;gap:18px}
+ .desk-head form{width:100%}
+ .desk .tasks a:last-child{margin:0}
+ body .banknote .lead-actions .cta{padding:12px 15px}
+ body:not(.calculator)>header nav{gap:6px;flex-wrap:nowrap}
+ body:not(.calculator)>header nav button{font-size:14px}
+ body .ma-cover{padding:19px}
+}
+@media(max-width:540px){
+ body:not(.calculator)>header{gap:5px 7px;padding-block:10px 4px}
+ body:not(.calculator)>header nav button{font-size:13px}
+ body .lead.banknote .feature h1{font-size:clamp(28px,8vw,40px)}
+ html:lang(zh) body .lead.banknote .feature h1{font-size:clamp(32px,9.6vw,46px)}
+ .banknote .feature small{font-size:11px;gap:9px}
+ body .banknote .lead-actions{gap:12px}
+ body .banknote .lead-actions :is(.cta,.cost-link){font-size:14px}
+ .banknote .engraving{width:min(64vw,280px)}
+ .banknote figure figcaption{gap:7px;letter-spacing:.06em}
+ .desk .tasks{gap:0 17px}
+ .desk .tasks a{display:flex;align-items:center}
+}
+@media print{.lathe,.desk-head form{display:none}}
+
+.plate-link{display:block}
