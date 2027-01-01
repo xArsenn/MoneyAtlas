@@ -1,5 +1,5 @@
 // Titles, aliases and navigation targets are local. No search requests leave the browser.
-const sections=['home','wire','library','business','cards','routes','ledger','history','systems','explore','guide','motion','walk','read','field','tasks','tools','changes','missing']
+const sections=['home','wire','library','business','cards','routes','ledger','history','systems','explore','guide','motion','walk','read','field','tasks','tools','changes','missing',...ixRoutes]
 const groups=[['全部','All'],['专题','Studies'],['支付路径','Routes'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['分步图解','Step by step'],['深入阅读','In depth'],['实务与市场','Practice & markets']]
 let lastHit=null
 let findText='',group=0,entries=[],readingLarge=false,fromIndex=false
@@ -32,6 +32,7 @@ function createIndex(){
  guideSearch(add)
  rails.forEach(([name,ccy,zh,eng,x,y,type,cn,desc],i)=>add(5,'systems/15/'+(i+1),[name+' · '+zh,name+' · '+eng],[cn,desc],ccy,'地图 map',type===0?'大额 银行间 wholesale interbank':'',i===5?'人民币跨境 CIPS RMB China':''))
  for(const [slug,a] of Object.entries(handbook)) add(9,'field/'+slug,a.title,a.lead,a.tags,a.body)
+ ixTitles.forEach((pair,i)=>add(1,ixRoutes[i],pair,['交互实验','Interactive lab'],['地球 地图 汇款 时钟 globe clock','财务经理 决策 CFO','利率互换 久期 对冲 现金池 hedging duration swap','历史 货币时间轴 history'][i]))
  return records
 }
 function ranked(){
@@ -111,7 +112,7 @@ function openIndex(focus=false,kind=-1){
 }
 function magnifier(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>'}
 function keepReadingPosition(change){
- const selector='.story-part,.ma-copy>h2,.ma-copy>p,.ma-copy>.ma-figure,.ma-check,.ma-refs'
+ const selector='.fieldbook>h2,.fieldbook>p,.story-part,.ma-copy>h2,.ma-copy>p,.ma-copy>.ma-figure,.ma-check,.ma-refs'
  const parts=Array.from(document.querySelectorAll(selector))
  const edge=Math.max(0,$('header').getBoundingClientRect().bottom)
  const index=parts.findIndex(el=>el.getBoundingClientRect().bottom>edge+8)
@@ -164,7 +165,7 @@ document.addEventListener('keydown',e=>{
   }
  }
  if(e.target.matches('input,select,textarea,[contenteditable]'))return
- if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openIndex(true)}
+ if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();if(e.key==='/')openIndex(true);else ixQuick()}
 })
 function sectionPath(){
  if(page===14)return 'field/'+fieldSlug
@@ -241,19 +242,17 @@ function frontPage(){
  return `<section class="lead banknote">
  <div class="feature">
  <small><i></i>${t('资金实务图鉴','TREASURY FIELD GUIDE')}<em></em>${t('跨境汇款','CROSS-BORDER WIRE')}</small>
- <h1>${t('一笔钱，如何从<br>深圳汇到纽约？','How does money<br>travel from Shenzhen<br>to New York?')}</h1>
- <p>${t('深圳的企业已扣款，纽约的供应商却还没收到。跟着这笔 10 万美元的汇款，逐一查看银行指令、结算记录和收款人的账户。','A company in Shenzhen has been debited. Its supplier in New York is still waiting. Follow the $100,000 payment through the banks’ books.')}</p>
- <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the wire')+'　→','go(1)','cta')}
+ <h1 id="route-title">${t('从深圳汇到纽约','From Shenzhen to New York')}</h1>
+ <p>${t('选择两座城市，比较汇款成本，查看当地时间与支付系统。','Choose two cities to compare transfer costs, local times and payment systems.')}</p>${tripSelectors()}
+ <div class="lead-actions">${btn(t('模拟汇款','Simulate transfer')+'　→','go(19)','cta')}
  <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
- <figure><a class="plate-link" href="${langPath('motion/3')}" aria-label="${t('查看汇款图解','View wire illustration')}"><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div>
- <svg class="lathe" viewBox="0 0 500 500" aria-hidden="true">${Array.from({length:48},(_,i)=>'<ellipse cx="250" cy="250" rx="246" ry="217" transform="rotate('+i*3.75+' 250 250)"/>').join('')}<circle cx="250" cy="250" r="210"/><circle cx="250" cy="250" r="249" stroke-dasharray="1 5"/></svg></div></a>
- <figcaption>SHENZHEN <span></span> USD 100,000 <span></span> NEW YORK</figcaption></figure></section>
- <section class="treasury-desk">
+ ${globeMarkup()}</section>
+ ${ixNav()}<section class="treasury-desk">
  <div class="desk-head"><h2>${t('从一笔业务开始','Start with a transaction')}</h2>
  <form role="search" onsubmit="event.preventDefault();findText=this.elements.topic.value.trim();group=0;openIndex(false);document.getElementById('lookup').focus()">
  ${magnifier()}<input name="topic" type="search" aria-label="${t('搜索图鉴','Search the atlas')}" placeholder="${t('搜索退汇、信用证、现金池…','Search returns, letters of credit…')}"><button aria-label="${t('搜索','Search')}">→</button></form></div>
  ${homePaths()}</section>
- <div class="desk-head volumes"><h2>${t('专题研读','In depth')}</h2><a href="${langPath('explore')}">${t('浏览知识库','Browse the library')} →</a></div>
+ <a class="ix-wire" href="${langPath('wire/1')}">${t('滚动阅读 · 跟随 10 万美元从深圳到纽约','Scroll through the $100,000 Shenzhen–New York wire')} →</a><div class="desk-head volumes"><h2>${t('专题研读','In depth')}</h2><a href="${langPath('explore')}">${t('浏览知识库','Browse the library')} →</a></div>
  ${readingCover()}
  <div class="folio">${highlights.map(([zh,eng,cn,title,action],i)=>btn(printMark(i)+'<span><small>'+t(zh,eng)+'</small><strong>'+t(cn,title)+' ↗</strong></span>',action,i===2?'archive-link':'')).join('')}</div>
  <div class="shelves"><section><div class="shelf-title"><h2>${t('支付案例','Payment cases')}</h2>${btn(t('查看全部路径','All routes')+' →','go(5)','browse')}</div>
@@ -275,15 +274,16 @@ function readingShelf(action){
  }
  const valid=k=>items.some(r=>r.target===k)
  const clean=a=>new Set(Array.isArray(a)?a.filter(valid):[])
+ const folders=Object.fromEntries(Object.entries(readingState.folders||{}).filter(([k,v])=>valid(k)&&typeof v==='string'&&v.length<=40))
  const saved=clean(readingState.saved), done=clean(readingState.done)
  const key=sectionPath(), active=valid(key)
  const last=active?key:valid(readingState.last)?readingState.last:null
- if(active&&action){
+ if(active&&action&&action!=='folder'){
   const set=action==='save'?saved:done
   if(set.has(key))set.delete(key)
   else set.add(key)
  }
- readingState={last,saved:[...saved],done:[...done]}
+ readingState={last,...(Object.keys(folders).length?{folders}:{}),saved:[...saved],done:[...done]}
  try{localStorage.setItem('ma-reading-v1',JSON.stringify(readingState))}catch{volatileReading=true}
  let box=document.getElementById('reading-shelf')
  if(!box){
@@ -305,6 +305,26 @@ function readingShelf(action){
  (done.size?'<h3>'+t('已读','Read')+'</h3><ul>'+list(done)+'</ul>':'')+
  '<p>'+t('仅保存本浏览器的阅读位置，不保存模拟金额。','Positions stay in this browser. Simulation amounts are excluded.')+'</p></section></div>'+
  (volatileReading?t('浏览器存储不可用，记录可能在刷新后丢失。','Storage unavailable. Reloading may clear progress.'):'')
+ if(document.createTreeWalker&&saved.size){
+  const ul=box.querySelector('ul'),filter=document.createElement('select')
+  filter.setAttribute('aria-label',t('收藏夹','Folder'))
+  filter.add(new Option(t('全部收藏夹','All folders'),''))
+  for(const name of new Set([...saved].map(k=>folders[k]).filter(Boolean)))filter.add(new Option(name,name))
+  ul.before(filter)
+  const keys=[...saved].reverse()
+  Array.from(ul.children).forEach((li,i)=>{
+   const k=keys[i],button=document.createElement('button')
+   button.textContent=folders[k]||t('归档','File')
+   button.onclick=()=>{
+    const v=prompt(t('收藏夹名称，留空移出','Folder name, empty to unfile'),folders[k]||'')
+    if(v===null)return
+    ;(readingState.folders??={})[k]=v.trim().slice(0,40)
+    readingShelf('folder')
+   }
+   li.append(button)
+  })
+  filter.onchange=()=>Array.from(ul.children).forEach((li,i)=>li.hidden=!!filter.value&&folders[keys[i]]!==filter.value)
+ }
  if(action)document.getElementById('read-'+action)?.focus()
 }
 

@@ -15,8 +15,8 @@ function go(p,n=0){
 function draw(){
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
-document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','guide','motion','cinema','reader','field','field','field','field','field'][page]
-let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore'),guideT(guideChapters[guideNo-18]),wordsFor(films[film][0]),guideT(scenes[sceneId].name),guideT(readings[studyId-1].title),choose(handbook[fieldSlug].title),t('场景','Scenarios'),t('工具','Tools'),t('更新','Updates'),t('页面未找到','Page not found')]
+document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','guide','motion','cinema','reader','field','field','field','field','field','ix','ix','ix','ix'][page]
+let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore'),guideT(guideChapters[guideNo-18]),wordsFor(films[film][0]),guideT(scenes[sceneId].name),guideT(readings[studyId-1].title),choose(handbook[fieldSlug].title),t('场景','Scenarios'),t('工具','Tools'),t('更新','Updates'),t('页面未找到','Page not found'),...ixTitles.map(choose)]
 $('header').innerHTML=topbar()
 $('footer').innerHTML='<span>MoneyAtlas</span>'+t('货币与金融运行图鉴','An atlas of money and finance')+'<a href="https://github.com/xArsenn/MoneyAtlas" target="_blank" rel="noopener">GitHub ↗</a>'
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
@@ -32,6 +32,8 @@ let m=$('main')
 $('#return-reader')?.remove()
 if(fromIndex)m.insertAdjacentHTML('beforebegin','<div id="return-reader">'+btn('← '+t('返回搜索结果','Back to results'),'returnToIndex()')+'</div>')
 if(page===0)m.innerHTML=frontPage()
+if(page>=19)m.innerHTML=[globePage,decisions,models,historyTrail][page-19]()
+
 if(page===9)renderIndex()
 if(page===10)renderGuide()
 if(page===11)filmPage()
@@ -75,6 +77,8 @@ if(page!==1&&m.querySelector('h2')&&!m.querySelector('h1')){
 }
 if(page>1&&page<14&&page!==9&&page!==10&&page!==13)m.insertAdjacentHTML?.('beforeend',studyLink())
 if(page!=1){
+  if(page===16)m.insertAdjacentHTML?.('afterbegin',ixNav())
+  ixDecorate()
   restoreFocus(action)
   return
 }
@@ -91,8 +95,10 @@ m.innerHTML=`<section class="stage">
  <article class="story"><h1>${t('一笔美元货款，怎样从买方到达卖方？','How does a dollar payment reach the seller?')}</h1>
  <p>${t('深圳买方支付 10 万美元，自己的存款从 12.5 万降到 2.5 万。纽约卖方最终从 5,000 增至 105,000 美元。两次记账之间，汇出行要动用存在美国代理行的美元，代理行再通过美联储把资金结算给收款行。','A $100,000 payment takes the buyer from $125,000 to $25,000 and the seller from $5,000 to $105,000. Between those entries, the sending bank draws on its deposit with a US correspondent. The correspondent settles with the receiving bank through the Federal Reserve.')}</p>
  <p class="story-note">${t('本例假设买方已有美元，两家美国银行直接参与 Fedwire，没有汇兑和手续费。下文多次出现的 10 万美元属于不同机构的账簿，买方只被扣款一次。','The buyer already holds dollars. Both US banks participate directly in Fedwire. We ignore fees and FX. The same amount appears on different books, but the buyer pays once.')}</p>
- ${sections}
+ <div class="ix-flow"><div id="ix-ledger"></div><div>${sections}</div></div>
  ${ledgerAt(4,labels,t)}</article></section>`+studyLink()
+if(document.createTreeWalker)wireScroll(labels)
+ixDecorate()
 restoreFocus(action)
 }
 function restoreFocus(action){
@@ -117,3 +123,5 @@ function wireFor(t){return [
 try{readingLarge=localStorage.getItem('ma-large')==='true'}catch{}
 document.documentElement.classList.toggle('large-type',readingLarge)
 readAddress()
+
+ixStart()

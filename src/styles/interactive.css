@@ -1,0 +1,83 @@
+body{padding-bottom:60px}
+.earth{min-width:0;text-align:center;position:relative;isolation:isolate}
+.earth canvas{display:block;width:100%;height:auto;aspect-ratio:8/7;cursor:grab;touch-action:none;filter:drop-shadow(0 12px 16px #133d3325)}
+.earth canvas:active{cursor:grabbing}
+.earth:fullscreen,.earth.wide{position:fixed;inset:0;z-index:200;background:#faf8ee;display:grid;place-content:center;justify-items:center}
+.earth:fullscreen canvas,.earth.wide canvas{width:min(95vw,90vh)}
+.earthbar,.ix-nav,.ix-choices,.ix-dots,.ix-export,.ix-dock{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.earthbar{justify-content:center;margin:-3% auto 8px;position:relative}
+.earthbar button,.ix-choices button,.ix-dots button,.ix-export button,.ix-dock button{border:1px solid #a8b9aa;padding:8px 14px;border-radius:7px;color:#16433b;font:500 15px/1.5 var(--text-face);background:#fffef6;text-align:center}
+.earthbar button{font-size:19px;padding:4px 0;width:40px}
+.routeTag,.ix-nav a,.ix-wire{color:#775024;text-decoration:none;font:600 15px/1.6 var(--text-face)}
+.ix-wire{display:block;padding:18px 0;border-bottom:1px solid var(--rule)}
+body main .lead.banknote #route-title{font-size:clamp(30px,3.25vw,54px);letter-spacing:0;line-height:1.24;margin:18px 0}
+.ix-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 22px}
+.ix-inputs label,.ix-paper label{display:block;font:500 15px/1.6 var(--text-face);min-width:0;color:#3c594e}
+.ix-inputs select,.ix-inputs input,.ix-pop input,#cutoff{display:block;box-sizing:border-box;padding:10px;border-radius:6px;width:100%;border:1px solid #abbeb0;background:#fffdf6;font:16px var(--text-face);color:#143d38;margin-top:4px}
+#cutoff{display:inline;width:82px}
+.ix-nav{justify-content:space-between;border-top:1px solid #9eafa5;padding:15px 0;gap:6px 20px}
+.ix-nav a{color:#154b44;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+.ix-nav a[aria-current],.ix-nav a:hover{color:#8e502e;border-color:currentColor}
+.ix-wrap{max-width:1120px;margin:20px auto 70px;font-family:var(--text-face)}
+.ix-wrap h1{font:600 clamp(28px,3vw,44px)/1.35 var(--title-face);margin:18px 0}
+.ix-wrap h2{font-size:clamp(21px,2.2vw,30px);overflow-wrap:anywhere}
+.ix-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:4%;align-items:center;padding:18px 0 36px;border-bottom:1px solid var(--rule)}
+.ix-grid>section{display:block;min-width:0}
+#quote{overflow:auto;margin-bottom:15px}
+#quote table{width:100%;font-size:15px;font-variant-numeric:tabular-nums;background:#edf2ea}
+#quote :is(th,td){padding:7px;text-align:right;white-space:nowrap}
+#clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+#clocks button{padding:12px;background:#e8eee5;border-radius:6px;font:15px var(--text-face)}
+#clocks b{padding:0 8px;color:#845021;font-variant-numeric:tabular-nums}
+.ix-paper,.outcome,.ix-era{display:block;border:1px solid var(--rule);padding:clamp(15px,3vw,32px);margin:18px 0;border-radius:12px;background:#fffef9}
+.ix-paper h2,.outcome h3{margin:0 0 16px}
+.ix-paper input[type=range]{accent-color:#16564d;width:100%;margin:0 0 12px}
+.ix-paper label b{float:right}
+#modelVal{font:600 34px Georgia;color:#17574b}
+#curve svg{width:100%;height:auto;cursor:crosshair}
+.ix-choices button.active,.ix-choices button:hover,.ix-dots button.active,.earthbar button:hover{color:#fffef8;background:#17483f}
+.outcome.chosen{background:#e3eee6;border-left:4px solid #164339}
+.ix-era{border-left:4px solid #af814e}
+.ix-era summary{font:600 20px var(--title-face)}
+body.journey .stage .story:has(.ix-flow){max-width:1050px}
+.ix-flow{display:grid;grid-template-columns:34% minmax(0,1fr);gap:5%;align-items:start}
+#ix-ledger{position:sticky;top:100px;z-index:4;background:#123f3c;color:#fffef7;padding:20px;border-radius:12px;font-size:15px}
+#ix-ledger :is(small,h3,b){color:#f4d294}
+#ix-ledger>div{display:flex;justify-content:space-between;gap:8px;padding-block:6px}
+.ix-dots button{padding:5px;flex:1}
+.story-part{padding-inline:12px}
+.story-part.reading-now{border-top:2px solid #aa772f;background:#edf1e9}
+body main article .ix-term{display:inline;position:relative;color:#81522d;font:inherit;padding:0;border:0;border-radius:0;min-height:0!important;background:none;text-decoration:underline dotted;text-underline-offset:4px}
+.ix-term:is(:hover,:focus-visible,.pinned):after{content:attr(data-note);position:absolute;bottom:110%;left:0;z-index:20;display:block;width:min(245px,55vw);padding:12px;background:#123d37;color:white;border-radius:7px;font:15px/1.6 var(--text-face);text-align:left}
+#ix-progress{position:fixed;top:0;left:0;z-index:99999;height:3px;background:#b37b38;pointer-events:none}
+.ix-dock{position:fixed;bottom:12px;right:14px;z-index:31;gap:4px;background:#f8f7f1eb;border-radius:8px;box-shadow:0 2px 14px #152b281c}
+.ix-dock button,.ix-export button{padding:6px 11px;font-size:14px}
+.ix-export{margin:10px 0}
+.ix-pop{width:min(92vw,580px);border:0;background:#faf9f1;color:#133b35;padding:24px;border-radius:14px}
+.ix-pop::backdrop{background:#143d3a77;backdrop-filter:blur(4px)}
+.ix-pop a{display:block;text-decoration:none;padding:10px;border-bottom:1px solid var(--rule);color:inherit}
+.ix-pop a:hover{background:#e6eee3}
+.ix-pop button{margin-top:14px}
+html.ix-dark{background:#0d1618}
+html.ix-dark body{background:#112524;color:#e6eee6}
+html.ix-dark body>main,html.ix-dark body>header,html.ix-dark body>footer,html.ix-dark #reading-shelf,html.ix-dark .ix-dock{background:#f8f7f1;filter:invert(.92) hue-rotate(165deg)}
+html.ix-dark canvas,html.ix-dark #ix-ledger,html.ix-dark .plate,html.ix-dark .ma-board{filter:invert(1) hue-rotate(195deg)}
+@media(max-width:880px){
+.ix-grid,.ix-flow{grid-template-columns:1fr;gap:16px}
+.earth canvas{max-width:420px;margin:auto}
+.ix-nav{justify-content:flex-start;gap:6px 16px}
+.ix-nav a{font-size:14px}
+#ix-ledger{top:0;padding:9px 12px;font-size:13px}
+#ix-ledger h3{display:inline;font-size:14px}
+#ix-ledger>div{padding-block:1px}
+#ix-ledger hr{margin:4px 0}
+.ix-flow .story-part{scroll-margin-top:195px}
+.ix-term:is(:hover,:focus-visible,.pinned):after{position:fixed;bottom:65px;left:5%;width:90%}
+}
+@media print{.ix-dock,.ix-export,.earthbar,#ix-progress{display:none}}
+
+.ix-export input{max-width:12em;padding:6px 8px;border:1px solid #bdc9bf;border-radius:6px}
+#reading-shelf li button{margin-inline-start:8px;padding:2px 6px;font-size:13px}
+#reading-shelf select{max-width:100%;padding:6px}
+.ix-flow .ix-dots button.active{outline:1px solid #ecd29e}
+body main .ix-grid a{color:#7b4b26}
