@@ -46,38 +46,27 @@ const scenes=[
   ['下午收款','Afternoon','日终余额','Close','3,000','若中午可融资，下午收到 5,000 元后归还 2,000 元，忽略利息。','Assume interim funding at noon. An afternoon inflow of 5,000 repays 2,000, leaving 3,000 before interest.']
  ]}
 ]
-let sceneId=2, sceneStep=0
+let sceneId=2
 const sceneLength=()=>scenes[sceneId].steps.length
-function sceneSeek(step){
- sceneStep=Math.max(0,Math.min(sceneLength()-1,step))
- paintScene()
-}
-function scenePanel(){
- const s=scenes[sceneId].steps[sceneStep]
- return `<div class="ma-projection"><small>${t('流程示意 · 箭头表示步骤顺序','Walkthrough · arrows show sequence')}　/　0${sceneStep+1} — 0${sceneLength()}</small>
- <div class="ma-projectors"><strong>${t(s[0],s[1])}</strong><div><b>${s[4]}</b><i class="ma-wire"></i></div><strong>${t(s[2],s[3])}</strong></div>
- <p>${t(s[5],s[6])}</p></div>`
-}
-function paintScene(){
- if(page!==12)return
- $('#ma-project').innerHTML=scenePanel()
- $('#film-time').value=sceneStep
- $('#film-back').disabled=sceneStep===0
- $('#film-next').disabled=sceneStep===sceneLength()-1
- document.querySelectorAll('.ma-cue').forEach((el,i)=>el.setAttribute('aria-current',String(i===sceneStep)))
+function processStory(entry){
+ const introductions=[
+ ['授信决定企业最多能借多少。真正放款时才同时产生贷款和存款，还本会让两项余额一起减少。','Approval sets a limit. Drawdown creates a loan and deposit together. Principal repayment reduces both.'],
+ ['银行付款前需要足够的结算资金。这笔款先排队，收到来款后才能全部付出。','A bank needs enough settlement funds. This payment waits in a queue until an incoming transfer covers the gap.'],
+ ['买方扣款、银行之间结算、卖方入账发生在不同账簿。一次付款可以先后出现三种状态。','A debit to the buyer, interbank settlement and credit to the seller occur on separate ledgers.'],
+ ['授权先占用额度，入账后变成欠款，退款入账后额度恢复。','A hold reduces spending room. Posting creates a debt. A posted refund restores the available credit.'],
+ ['一批付款只缺一张回执。按原单查询再核对流水，可以避免重复支付。','One receipt is missing. Tracking the original order and matching its debit prevents a duplicate payment.'],
+ ['先留足子公司的经营资金，再把余款用于减少集团借款。节省额要扣除放弃的存款利息。','Keep operating cash at the subsidiary and use the excess to reduce borrowing. Deduct lost deposit income from the saving.'],
+ ['买入美元的总支出包含按参考价折算的本金、银行加价和固定费用。','The dollar purchase costs the reference amount plus a currency markup and a fixed fee.'],
+ ['日终有结余，中午仍会缺钱。把收支按可用时间排好，就能算出需要多少临时融资。','A positive closing balance can hide a midday shortfall. Timing receipts and payments reveals the amount to bridge.']
+ ]
+ return `<p class="story-note">${guideT(introductions[sceneId])}</p>`+
+ entry.steps.map((r,i)=>`<section class="story-part"><small>0${i+1}　/　${r[4]}</small><h2>${t(r[0],r[1])} → ${t(r[2],r[3])}</h2><p>${t(r[5],r[6])}</p></section>`).join('')
 }
 function renderCinema(){
  const entry=scenes[sceneId]
  $('main').innerHTML=`<div class="g-wrap">${guideStrip()}<div class="g-title"><small>MONEYATLAS　/　${t('分步图解','STEP BY STEP')}</small><h1>${guideT(entry.name)}</h1></div>
- ${filmModes(sceneId,true)}<div class="ma-cinema"><div class="ma-films">${scenes.map((c,i)=>`<a href="${langPath('walk/'+(i+1))}" aria-current="${sceneId===i?'page':'false'}"><i>0${i+1}</i> ${guideT(c.name)}</a>`).join('')}</div><div><div id="ma-project" aria-live="polite"></div>
- <input id="film-time" aria-label="${t('步骤','Step')}" type="range" min="0" max="${sceneLength()-1}" step="1" oninput="sceneSeek(+this.value)">
- <div class="ma-controls"><button id="film-back" onclick="sceneSeek(sceneStep-1)" aria-label="${t('上一步','Previous step')}">←</button>
- <button id="film-next" onclick="sceneSeek(sceneStep+1)" aria-label="${t('下一步','Next step')}">→</button>
- <button onclick="sceneSeek(0)">↺ ${t('重置','Reset')}</button></div>
- <div class="ma-cues">${entry.steps.map((s,j)=>`<button class="ma-cue" onclick="sceneSeek(${j})">0${j+1}　${s[4]}</button>`).join('')}</div>
- </div></div><div class="g-more">${evidence(...entry.refs)}${maNext(entry.path,'打开关联案例','Open related case')}</div></div>`
+ ${filmModes(sceneId,true)}<div class="ma-cinema"><div class="ma-films">${scenes.map((c,i)=>`<a href="${langPath('walk/'+(i+1))}" aria-current="${sceneId===i?'page':'false'}"><i>0${i+1}</i> ${guideT(c.name)}</a>`).join('')}</div><article class="story">${processStory(entry)}</article></div><div class="g-more">${evidence(...entry.refs)}${maNext(entry.path,'打开关联案例','Open related case')}</div></div>`
  positionGuide()
- paintScene()
 }
 
 function filmModes(i,walk){

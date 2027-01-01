@@ -12,9 +12,9 @@ node tests/smoke.cjs
 
 To use an existing Chrome installation, set CHROME_CHANNEL to chrome. 如使用已有 Chrome，可将环境变量 CHROME_CHANNEL 设为 chrome。
 
-The first run passed in Chrome at 390 and 1280 CSS pixels. Both languages covered all five steps, signed amounts, ledger row counts, glossary search, return navigation and manual step controls.
+The first run passed in Chrome at 390 and 1280 CSS pixels. Both languages covered all five steps, signed amounts, ledger row counts, glossary search, return navigation and all steps on one page.
 
-首批在 Chrome 的 390 与 1280 像素视口测试通过，覆盖双语五步、金额正负、账簿行数、词条查找与返回、手动切换及回到第一步。
+首批在 Chrome 的 390 与 1280 像素视口测试通过，覆盖双语五步、金额正负、账簿行数、词条查找与返回、全流程连续阅读。
 
 Batch 02 also checks the masthead image, footer credits and mobile layout with the licence expanded. 第二批增加了横版图像解码、页脚署名与许可展开后的移动端布局检查。
 
@@ -60,6 +60,6 @@ node scripts/package.cjs
 
 ## Edition 26 · 集成检查
 
-Run `node scripts/package.cjs` and `OFFLINE=1 node tests/guide.cjs`. The Node suite uses simulated DOM elements and rejects automatic step changes. It checks links, calculations, state and both manual views. Browser tests are separate.
+Run `node scripts/package.cjs` and `OFFLINE=1 node tests/guide.cjs`. The Node suite uses simulated DOM elements and rejects automatic step changes. It checks links, calculations, state and both continuous views. Browser tests are separate.
 
-执行离线打包后运行 `OFFLINE=1 node tests/guide.cjs`。该测试验证双语内容、计算、收藏和两种视图的手动切换，检查是否有意外的定时跳转。另行在桌面和移动浏览器检查布局、表单、拖动进度和键盘导航。
+执行离线打包后运行 `OFFLINE=1 node tests/guide.cjs`。该测试验证双语内容、计算、收藏和两种视图的连续阅读，检查是否有意外的定时跳转。另行在桌面和移动浏览器检查布局、表单、段落定位和键盘导航。

@@ -142,7 +142,6 @@ const payGuides=[
    ['商户已提交退款与发卡行已经记账是两个进度点。以实际账单和发卡行记录为准。','Merchant submission and issuer posting are separate milestones. Verify the outcome with the statement and issuer.'],'cards/3','refund','hold']
  ]
 ]
-let observed=-1
 function situationView(n,i){
  const collection=payGuides[n-21]
  const [name,q,body,a,b,note,path,...refs]=collection[i]
@@ -150,22 +149,15 @@ function situationView(n,i){
  const link=path==='calculator'?t('比较汇款成本','Compare costs'):path.startsWith('guide')?t('查看支付百科','Compare systems'):t('打开互动案例','Open case')
  return `<div class="g-picks">${collection.map(([x],j)=>guideLink(n,j,guideT(x),j===i?'chosen':'')).join('')}</div>
  <div class="g-case"><section><small>${guideT(name)} · ${t('模拟案例','Worked example')}</small><h2>${guideT(q)}</h2><p>${guideT(body)}</p><div class="g-prompt">${guideT(note)}</div></section>
- <section class="g-choice"><small>${t('选择你看到的情况','Select an observation')}</small>
- ${[a,b].map(([choice],k)=>`<button aria-pressed="${k===observed}" onclick="selectObservation(${k})">${guideT(choice)}<b>${k===observed?'✓':'→'}</b></button>`).join('')}
- <div id="g-answer" aria-live="polite">${observed<0?t('选择上方一项，查看下一步该核对什么。','Choose an option to see what to check next.'):guideT([a,b][observed][1])}</div></section></div>
+ <section class="g-choice"><small>${t('两种情况如何处理','Compare the two outcomes')}</small>
+ ${[a,b].map(([choice,answer])=>`<h3>${guideT(choice)}</h3><p>${guideT(answer)}</p>`).join('')}</section></div>
  <div class="g-more">${evidence(...refs)}<a href="${href}">${link} →</a></div>`
-}
-function selectObservation(i){
- observed=i
- renderGuide()
- document.querySelectorAll('.g-choice button')[i].focus({preventScroll:true})
 }
 let guideNo=18,guideItem=0
 function guideRead(id,point){
  guideNo=/^(18|19|2[0-6])$/.test(id)?Number(id):18
  const total=[moneyEras,bankPaths,paymentLayers,...payGuides,flowCases,labCases,riskCases,networkCases][guideNo-18].length
  guideItem=/^[1-9][0-9]?$/.test(point)&&Number(point)<=total?Number(point)-1:0
- observed=-1
  flowSide=0
 }
 function guideSearch(add){

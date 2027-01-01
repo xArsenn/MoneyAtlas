@@ -18,6 +18,15 @@ async function run(){
    await p.click('.ma-cover a')
    await p.waitForSelector('.ma-copy')
    await photo('text')
+   await p.locator('.article-map button').nth(2).click()
+   const gap=()=>p.locator('.ma-copy>h2').nth(2).evaluate(e=>e.getBoundingClientRect().top-document.querySelector('header').getBoundingClientRect().bottom)
+   const start=await gap()
+   assert.ok(start>=0&&start<100)
+   for(let i=0;i<2;i++){
+    await p.click('.language')
+    assert.ok(Math.abs(await gap()-start)<6)
+   }
+   assert.equal(await p.locator('.ma-figure .story-lines>div').count(),5)
    const snapshots=await p.evaluate(()=>caseJournal.map((_,i)=>caseSnapshot(i)))
    const books=await p.evaluate(()=>caseAccounts)
    for(const [index,state] of snapshots.entries()){

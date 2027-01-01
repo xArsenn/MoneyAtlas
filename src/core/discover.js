@@ -104,7 +104,28 @@ function openIndex(focus=false,kind=-1){
  if(focus){$('#lookup').focus();$('#lookup').select()}
 }
 function magnifier(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>'}
-function setReading(){
+function keepReadingPosition(change){
+ const selector='.story-part,.ma-copy>h2,.ma-copy>p,.ma-copy>.ma-figure,.ma-check,.ma-refs'
+ const parts=Array.from(document.querySelectorAll(selector))
+ const edge=Math.max(0,$('header').getBoundingClientRect().bottom)
+ const index=parts.findIndex(el=>el.getBoundingClientRect().bottom>edge+8)
+ const top=index<0?0:parts[index].getBoundingClientRect().top-edge
+ change()
+ if(index>=0&&top<innerHeight*.6&&scrollY>0){
+  const target=document.querySelectorAll(selector)[index]
+  if(target)scrollBy(0,target.getBoundingClientRect().top-Math.max(0,$('header').getBoundingClientRect().bottom)-top)
+ }
+}
+function switchLanguage(){
+ const open=Array.from(document.querySelectorAll('main details')).map(item=>item.open)
+ keepReadingPosition(()=>{
+  en=!en
+  draw()
+  document.querySelectorAll('main details').forEach((item,i)=>{if(i<open.length)item.open=open[i]})
+ })
+}
+function setReading(){keepReadingPosition(updateReadingSize)}
+function updateReadingSize(){
  readingLarge=!readingLarge
  document.documentElement.classList.toggle('large-type',readingLarge)
  $('#type-size').setAttribute('aria-pressed',String(readingLarge))
@@ -116,7 +137,7 @@ function topbar(){
  '<nav>'+nav.map(([fn,cn,eng,active])=>btn(t(cn,eng),fn,active?'on':'')).join('')+'</nav>'+
  '<div class="tools"><button id="find" aria-keyshortcuts="/ Control+k Meta+k" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="openIndex(true)">'+magnifier()+'<span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+
  '<button id="my-reading" aria-expanded="false" aria-controls="reading-shelf" aria-label="'+t('我的阅读','My reading')+'" title="'+t('我的阅读','My reading')+'" onclick="toggleReadingPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h14v18l-7-4.5L5 21Z"/></svg></button><button id="type-size" title="'+t('放大正文','Enlarge text')+'" aria-label="'+t('放大正文','Enlarge text')+'" aria-pressed="'+readingLarge+'" onclick="setReading()">A<span>a</span></button></div>'+
- btn(en?'EN　/　中文':'中文　/　EN','en=!en;draw()','language')
+ btn(en?'EN　/　中文':'中文　/　EN','switchLanguage()','language')
 }
 document.addEventListener('keydown',e=>{
  if(e.isComposing||e.altKey)return
@@ -160,8 +181,8 @@ function readAddress(){
  resolving=true
  en=lang==='en'
  chapter=/^(9|1[0-5])$/.test(id)?Number(id)-9:0
- if(p===11){film=/^[1-8]$/.test(id)?Number(id)-1:0;frameNo=0}
- if(p===12){sceneId=/^[1-8]$/.test(id)?Number(id)-1:2;sceneStep=0}
+ if(p===11){film=/^[1-8]$/.test(id)?Number(id)-1:0}
+ if(p===12){sceneId=/^[1-8]$/.test(id)?Number(id)-1:2}
  if(p===13)chooseStudy(id)
  if(p===10)guideRead(id,point)
  if(p===8&&chapter===6){filter=-1;rail=/^[1-9]$/.test(point)?Number(point)-1:0}
@@ -199,8 +220,8 @@ function frontPage(){
  return `<section class="lead">
  <div class="feature"><small>${t('案例 01','Case 01')}<em></em>${t('跨境支付','Cross-border payments')}</small>
  <h1>${t('一笔钱，如何从<br><span>深圳汇到纽约？</span>','How does money<br>travel from China<br><span>to the US?</span>')}</h1>
- <p>${t('跟随一笔 10 万美元的企业汇款，逐步查看付款指令、银行间结算和收款入账。','Trace a $100,000 wire from Shenzhen to New York, from the first instruction to the final account credit.')}</p>
- <div class="lead-actions">${btn(t('跟随这笔汇款','Trace the payment')+'　→','go(1)','cta')}
+ <p>${t('跟随一笔 10 万美元的企业汇款，看懂付款指令、银行间结算和收款入账。','Trace a $100,000 wire from Shenzhen to New York, from the first instruction to the final account credit.')}</p>
+ <div class="lead-actions">${btn(t('阅读全文','Read the full story')+'　→','go(1)','cta')}
  <a class="cost-link ma-watch" href="${langPath('motion/3')}">${t('分步图解 · 8 个案例','8 walkthroughs')} ↗</a>
  <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')} ↗</a></div></div>
   <figure><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div></div>

@@ -8,10 +8,10 @@ eval(source+'\n'+run.toString()+'\nrun()')
 function run(){
 let count=0
 for(en of [false,true])for(film=0;film<8;film++){
- frameNo=0;filmPage()
- for(let i=0;i<films[film].length-4;i++){seekFilm(i);assert(!$('.ma-caption').innerHTML.includes('undefined'));count++}
- assert.doesNotMatch($('main').innerHTML,/ma-play|toggleFilm|Playback speed/)
- seekFilm(0);assert.equal(frameNo,0);assert($('#ma-prev').disabled)
+ filmPage()
+ const html=$('main').innerHTML
+ for(const shot of films[film].slice(4)){assert(html.includes(wordsFor(decodeShot(shot).body)));count++}
+ assert.doesNotMatch(html,/ma-controls|ma-play|toggleFilm|Playback speed|undefined|NaN/)
 }
 console.log(count,createIndex().filter(r=>r.target.startsWith('motion/')).length)
 assert.equal(count,58);assert.equal(createIndex().filter(r=>r.target.startsWith('motion/')).length,8)

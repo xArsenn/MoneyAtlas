@@ -23,7 +23,7 @@ function ledgerAt(step, labels, t) {
       '</td><td>' + labels[entry.account] + '</td><td>' + formatDelta(entry) + '</td></tr>'
     )
   )
-  return '<details id="history"><summary>' + t('查看截至本步的账簿记录','Inspect entries through this step') +
+  return '<details id="history" open><summary>' + t('汇总核对整笔汇款','Reconcile the full transfer') +
     '</summary><table><thead><tr><th>' + t('步骤','Step') + '</th><th>' +
     t('账户','Account') + '</th><th>USD</th></tr></thead><tbody>' + rows.join('') +
     '</tbody></table></details>'

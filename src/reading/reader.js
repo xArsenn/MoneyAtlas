@@ -52,6 +52,13 @@ function caseBlock(pair){
  if(s.startsWith('!'))return '<p class="ma-important">'+s.slice(1)+'</p>'
  return '<p>'+s+'</p>'
 }
+function jumpToTopic(i){
+ const title=document.querySelectorAll('.ma-copy>h2')[i]
+ if(!title)return
+ title.tabIndex=-1
+ title.focus({preventScroll:true})
+ title.scrollIntoView({block:'start'})
+}
 function readerPage(){
  const r=readings[studyId-1], next=readings[studyId%readings.length]
  const menu=readings.map(item=>`<a href="${langPath('read/'+item.id)}" ${r===item?'aria-current="page"':''}><span>${studyNumber(item.id)}</span>${guideT(item.name)}</a>`).join('')
@@ -59,6 +66,7 @@ function readerPage(){
  <div class="ma-side"><details><summary>${t('深入阅读目录','Essay index')} · ${readings.length}</summary><div>${menu}</div></details><div class="ma-list"><small>${t('深入阅读','In depth')}</small>${menu}</div></div>
  <article class="ma-copy"><small>${studyNumber(r.id)}　/　${guideT(r.name)}</small>
  <h1>${guideT(r.title)}</h1><p class="ma-intro">${guideT(r.lead)}</p>
+ <div class="article-map" aria-label="${t('本文目录','On this page')}">${r.body.filter(p=>p[0].startsWith('#')).map((p,i)=>`<button onclick="jumpToTopic(${i})"><span>0${i+1}</span>${guideT(p).slice(1)}</button>`).join('')}</div>
  ${r.body.map(caseBlock).join('')}
  <section class="ma-check"><small>${t('换个条件，自己判断','Test the reasoning')}</small><h3>${guideT(r.ask)}</h3>
  <details><summary>${t('查看推导','Show reasoning')}</summary><p>${guideT(r.answer)}</p></details></section>

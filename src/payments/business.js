@@ -60,7 +60,10 @@ function businessPage(){
   return `<section class="batch">
     <div class="plate"><div><small>02　/　${t('供应商付款练习','Supplier payment exercise')}</small>
     <h2>${t('第 20 笔，要再付一次吗？','Should you pay the last supplier again?')}</h2></div><div class="etch"></div></div>
-    <p>${t('19 笔已核对扣款，第 20 笔的回执缺失。切换渠道查看查证方法，或更换模拟结果再试。','19 debits match. The last receipt is missing. Switch channels to compare evidence or try another simulated outcome.')}</p>
+    <article class="story"><p>${t('先暂停重付。20 笔合计 202,800 元，已核对的 19 笔扣款共 190,000 元。差额 12,800 元正好等于最后一笔。若银行已执行、只有回执丢失，重发会让总扣款变成 215,600 元。','Hold the retry. The approved total is ¥202,800. The 19 confirmed debits total ¥190,000. The difference of ¥12,800 matches the last order. If only its reply was lost, sending it again could bring debits to ¥215,600.')}</p>
+    <h3>${t('按原单号查询后，三种结果怎样处理？','What does the original order status tell us?')}</h3>
+    ${outcomes.map((name,i)=>`<p><strong>${name}　</strong>${verdict[i]}</p>`).join('')}</article>
+    <small>${t('可选练习 · 模拟一次查证','Optional exercise · Trace an order')}</small>
     <div class="totals">
     <div>B-017 · ${t('应付总额','Batch total')}<b>¥${amount(sum(suppliers))}</b></div>
     <div>${t('已核扣款','Matched debits')} · ${paid?20:19}/20<b>¥${amount(confirmed)}</b></div>

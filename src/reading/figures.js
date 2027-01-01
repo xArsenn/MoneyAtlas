@@ -49,7 +49,9 @@ function caseFigures(){
  <p>${t('资产借增贷减，负债借减贷增。每一行分录都在同一家机构内借贷相等。这里只列相关科目，不能拿它们的期末余额代替完整的资产负债表。','Debits increase assets and reduce liabilities. Credits do the reverse. Each entry balances within one institution. The rows show selected accounts only, so their balances do not form a complete balance sheet.')}</p></details>`
 }
 function caseFigure(){
- return `<div class="ma-figure"><div class="ma-steps" role="group" aria-label="${t('选择汇款时点','Payment stage')}">
+ const start=caseSnapshot(0),end=caseSnapshot(4)
+ const overview=[0,2,5,8,10].map(i=>`<div><span>${caseAccounts[i][0]} · ${t(caseAccounts[i][3],caseAccounts[i][4])}</span><b>${caseNumber(start[i])} → ${caseNumber(end[i])}</b></div>`).join('')
+ return `<div class="ma-figure"><small>${t('全程余额 · 期初到期末','Balances · Opening to close')} · USD</small><div class="story-lines">${overview}</div><p>${t('下表默认停在第 4 步，便于看清银行已结算、卖方尚未入账的时点。也可任选一个时点查账。','The table starts at step 4, after interbank settlement but before seller credit. Select any stage to inspect its entries.')}</p><div class="ma-steps" role="group" aria-label="${t('选择汇款时点','Payment stage')}">
  ${caseEvents.map(([zh,eng],i)=>`<button aria-pressed="${i===caseMoment}" onclick="selectMoment(${i})">0${i+1}<span>${t(zh,eng)}</span></button>`).join('')}</div><div id="case-books">${caseFigures()}</div></div>`
 }
 function selectMoment(i){

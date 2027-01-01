@@ -9,10 +9,10 @@ function go(p,n=0){
  if(p===2)term=n
  syncAddress(push)
  draw()
- scrollTo(0,0)
+ if(p===1&&step>0)$('#wire-part-'+step)?.scrollIntoView?.({block:"start"})
+ else scrollTo(0,0)
 }
 function draw(){
-const keepLedger = Boolean($('#history')?.open)
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
 document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','guide','motion','cinema','reader'][page]
@@ -68,27 +68,21 @@ if(page!=1){
   restoreFocus(action)
   return
 }
-let names=en?['Payer','Sending bank','Correspondent','Receiving bank','Beneficiary']:['深圳企业','汇出行','美元代理行','收款行','纽约企业']
 let labels=en?['Order submitted','Payer’s USD deposit','Sending bank’s USD deposit','Correspondent at the Fed','Receiving bank at the Fed','Beneficiary’s deposit']:['付款申请','付款企业美元存款','汇出行在代理行的存款','代理行在美联储的余额','收款行在美联储的余额','收款企业美元存款']
-let info=wireFor(t)[step]
-m.innerHTML='<section class="stage"><div class="plate"><div><small>'+t('跨境汇款','Cross-border wire')+'　/　01</small><h2>'+t('深圳 → 纽约','Shenzhen → New York')
-    +'</h2><small>'+ 'USD 100,000</small></div><div class="etch"></div></div><div class="route"><div class="progress" style="width:'+20*step+'%"></div>'+names.map((s,i)=>btn('<b>0'+(i+1)
-    +'</b>'+s,'go(1,'+i+')',i==step?'done active':i<step?'done':'')).join('')
-    +'</div><div class="explain"><div><small>0'+(step+1)+' / 05</small><h2>'+info[0]
-    +'</h2><p>'+info[1]
-    +'</p>'
-    +btn(terms[info[2]][0]+' ↗','go(2,'+info[2]+')','on')
-    +'</div><div class="ledger"><small>'+t('本步余额变化','Balance changes')+' · USD</small>'+wire.changes[step].map(entry=>'<div>'+labels[entry.account]
-    +'</div><em>'+formatDelta(entry)
-    +'</em>').join('')
-    +'</div></div><div class="row">'+(step?btn('← '+t('上一步','Back'),'go(1,'+(step-1)+')'):btn('← '+tabs[0],'go(0)'))+btn((step==4?t('回到第一步','First step'):t('下一步','Next'))+' →','go(1,'+((step+1)%5)+')','cta')
-    +'</div>'+ledgerAt(step,labels,t)+(step===3?'<details><summary>'+t('此时能确认纽约企业已收到钱吗？','Can we confirm the supplier has been credited?')
-    +'</summary><p>'+t('还不能。银行间结算已完成，企业账户入账需要收款行另行确认。','Not yet. Interbank settlement is final. The receiving bank still needs to confirm the customer credit.')
-    +'</p></details>':'')
-    +'<p style="font-size:13px;color:#706252;max-width:none">'+t('教学示例仅展示一种代理行路径，假设两家美国银行直接参与 Fedwire，忽略费用与汇兑。各步涉及不同账簿，金额不可相加。','One illustrative route with two direct Fedwire participants. Fees and FX excluded. Entries belong to different ledgers and should not be added together.')
-    +'</p></section>'
-m.insertAdjacentHTML('beforeend',studyLink())
-$('#history').open = keepLedger
+const sections=wireFor(t).map(([title,body,termId],i)=>`<section class="story-part" id="wire-part-${i}">
+ <small>0${i+1}　/　${t('跨境汇款','Cross-border wire')}</small>
+ <h2>${title}</h2><p>${body}</p>
+ <div class="story-lines">${wire.changes[i].map(entry=>`<div><span>${labels[entry.account]}</span><b>${formatDelta(entry)} USD</b></div>`).join('')}</div>
+ ${i===3?'<p class="story-note">'+t('此刻银行间结算已经完成，卖方仍在等入账。要确认货款已收，需核对卖方自己的账户流水。','At this point the banks have settled. The seller still needs to match a credit on its own statement.')+'</p>':''}
+ <div class="story-term"><strong>${terms[termId][0]}</strong>　${terms[termId][2]}</div>
+ ${btn(t('查看词条','Glossary')+' ↗' ,'go(2,'+termId+')','on')}</section>`).join('')
+m.innerHTML=`<section class="stage">
+ <div class="plate"><div><small>01　/　USD 100,000</small><h2>${t('深圳 → 纽约','Shenzhen → New York')}</h2></div><div class="etch"></div></div>
+ <article class="story"><h1>${t('一笔美元货款，怎样从买方到达卖方？','How does a dollar payment reach the seller?')}</h1>
+ <p>${t('深圳买方支付 10 万美元，自己的存款从 12.5 万降到 2.5 万。纽约卖方最终从 5,000 增至 105,000 美元。两次记账之间，汇出行要动用存在美国代理行的美元，代理行再通过美联储把资金结算给收款行。','A $100,000 payment takes the buyer from $125,000 to $25,000 and the seller from $5,000 to $105,000. Between those entries, the sending bank draws on its deposit with a US correspondent. The correspondent settles with the receiving bank through the Federal Reserve.')}</p>
+ <p class="story-note">${t('本例假设买方已有美元，两家美国银行直接参与 Fedwire，没有汇兑和手续费。下文多次出现的 10 万美元属于不同机构的账簿，买方只被扣款一次。','The buyer already holds dollars. Both US banks participate directly in Fedwire. We ignore fees and FX. The same amount appears on different books, but the buyer pays once.')}</p>
+ ${sections}
+ ${ledgerAt(4,labels,t)}</article></section>`+studyLink()
 restoreFocus(action)
 }
 function restoreFocus(action){

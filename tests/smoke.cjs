@@ -37,28 +37,17 @@ async function test(){
         await p.evaluate(()=>scrollTo(0,0))
         if(process.env.PREVIEW)await p.screenshot({path:'../work/home'+width+lang+'.png'})
         await click('.cta')
-        await click('#history summary')
-        for(let i=0;i<5;i++){
-          await noOverflow()
-          assert.equal(await p.locator('.route .active b').innerText(),'0'+(i+1))
-          assert.deepEqual(await p.locator('.ledger em').allTextContents(),
-            [['0'],['−100,000'],['−100,000'],['−100,000','+100,000'],['+100,000']][i])
-          assert.equal(await p.locator('tbody tr').count(),[1,2,3,5,6][i])
-          if(i===3){
-            if(process.env.PREVIEW)await p.screenshot({path:'../work/wire'+width+lang+'.png',fullPage:true})
-            await click('header>button:last-child')
-            assert.equal(await p.locator('.active b').innerText(),'04')
-            await click('header>button:last-child')
-            await click('.explain button')
-            await p.fill('aside input','fedwire')
-            assert.equal(await p.locator('aside button:visible').count(),1)
-            await click('article button:first-child')
-            assert.equal(await p.locator('.active b').innerText(),'04')
-          }
-          await click('.stage .cta')
-        }
-        assert.equal(await p.locator('.stage .row button').count(),2)
-        assert.equal(await p.innerText('.route .active b'),'01')
+        await noOverflow()
+        assert.equal(await p.locator('.stage .story-part').count(),5)
+        assert.equal(await p.locator('#history[open] tbody tr').count(),6)
+        assert.deepEqual(await p.locator('#history tbody td:last-child').allTextContents(),['0','−100,000','−100,000','−100,000','+100,000','+100,000'])
+        assert.equal(await p.locator('.stage .row button').count(),0)
+        await click('#wire-part-3 button')
+        await p.fill('aside input','fedwire')
+        assert.equal(await p.locator('aside button:visible').count(),1)
+        await click('article button:first-child')
+        await p.waitForSelector('#wire-part-3')
+        await noOverflow()
         await click('.logo')
         await click('.case-link:not(.card-link):not(.lab-link)')
         await click('#items summary')
@@ -93,7 +82,6 @@ async function test(){
           for(const dollars of [80,240,1200]){
             await click('#choice-path-'+path)
             await click('#choice-amount-'+(dollars*100))
-            await click('#card-prev')
             const initial=[1700,0,300,300]
             const hold=[1700-dollars,dollars,300,300]
             const post=[1700-dollars,0,300+dollars,300]
@@ -104,21 +92,19 @@ async function test(){
               [initial,hold,hold,post,close,close,[1700,0,300,300+dollars]]
             ][path]
             for(const [i,expected] of states.entries()){
-              if(i)await click('#card-next')
               if(i===2 && dollars===240){
                 await click('header>button:last-child')
                 await click('header>button:last-child')
               }
-              const actual=await p.locator('.cardnumbers b').allTextContents()
+              const actual=await p.locator('.cardnumbers').nth(i).locator('b').allTextContents()
               assert.deepEqual(actual.map(v=>Number(v.replace(/[^0-9]/g,''))),expected)
-              assert.equal(await p.locator('#cardhistory[open] tbody tr').count(),i+1)
+              assert.equal(await p.locator('#cardhistory[open] tbody tr').count(),states.length)
               await noOverflow()
             }
           }
         }
         if(process.env.PREVIEW)await p.screenshot({path:'../work/card'+width+lang+'.png',fullPage:true})
-        await click('#card-next')
-        assert.equal(await p.locator('.cardstep.current i').innerText(),'01')
+        assert.equal(await p.locator('.cardmoves').count(),0)
         await click('.logo')
         await click('.browse')
         const ids=async()=>p.locator('.enter').evaluateAll(list=>list.map(b=>b.dataset.route))
@@ -147,7 +133,7 @@ async function test(){
         await click('#clearRoutes')
         for(const id of await ids()){
           await click('[data-route="'+id+'"]')
-          if(id==='01')assert.equal(await p.locator('.active b').innerText(),'01')
+          if(id==='01')assert.equal(await p.locator('.stage .story-part').count(),5)
           else if(id.startsWith('04')){
             assert.equal(await p.locator('#lab-cross-'+(id==='04A'?0:1)).getAttribute('aria-pressed'),'true')
           }

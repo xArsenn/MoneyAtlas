@@ -33,7 +33,7 @@ for(const lang of ['zh','en']){
     assert.ok(body.includes(lang==='zh'?z:e)&&body.includes(lang==='zh'?copy:eng),path)
   }else assert.ok(!body.includes('class="ma-why"'))
   if([21,22].includes(+path.split('/')[1]))for(const obs of [0,1]){
-    const answer=run('observed='+obs+';renderGuide();guideT(payGuides[guideNo-21][guideItem][3+observed][1])')
+    const answer=run('guideT(payGuides[guideNo-21][guideItem]['+(3+obs)+'][1])')
     assert.ok(el('main').innerHTML.includes(answer))
   }
  }
@@ -112,17 +112,12 @@ for(const lang of ['zh','en']){
    assert.equal(run('sectionPath()'),path)
    const base=type==='motion',max=run(base?'films[film].length-4':'sceneLength()')
    for(let i=0;i<max;i++){
-    run((base?'seekFilm':'sceneSeek')+'('+i+')')
-    const contents=el(base?'.ma-caption':'#ma-project').innerHTML
-    assert.ok(contents.includes(run(base?'wordsFor(decodeShot(films[film][frameNo+4]).body)':'scenes[sceneId].steps[sceneStep][en?6:5]'))&&!/undefined|NaN/.test(contents),path+" "+i+" "+contents)
+    const expected=run(base?'wordsFor(decodeShot(films[film]['+(i+4)+']).body)':'scenes[sceneId].steps['+i+'][en?6:5]')
+    assert.ok(el('main').innerHTML.includes(expected),path+' '+i)
     count++
    }
-   assert.doesNotMatch(el('main').innerHTML,/ma-play|film-play|Playback speed|播放速度/)
-   const seek=base?'seekFilm':'sceneSeek', current=base?'frameNo':'sceneStep'
-   run(seek+'(99)')
-   assert.equal(run(current),max-1)
-   run(seek+'(-1)')
-   assert.equal(run(current),0)
+   assert.equal((el('main').innerHTML.match(/class="story-part"/g)||[]).length,max)
+   assert.doesNotMatch(el('main').innerHTML,/ma-controls|ma-play|film-play|Playback speed|播放速度|下一步|undefined|NaN/)
    goto(lang+'/home')
   }
   assert.equal(count,29)
@@ -142,4 +137,4 @@ for(const invalid of ['guide/26/17','guide/24/08','walk/99','motion/0','guide/18
  assert.ok(run('createIndex().some(r=>r.target===sectionPath())'))
 }
 assert.deepEqual(array("groups.map((g,i)=>i===0?entries.length:entries.filter(r=>r.kind===i).length)"),[117,10,9,5,5,9,51,16,12])
-console.log('Flows, maths, 256 graph paths, 5 risk exercises, 58 manual steps per language and reading state passed.')
+console.log('Flows, maths, 256 graph paths, 5 risk exercises, 58 continuous sections per language and reading state passed.')

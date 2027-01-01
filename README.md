@@ -8,7 +8,7 @@ An interactive atlas of how money moves through the global financial system, in 
 
 Press `/` or `Ctrl/⌘ + K` to search the bilingual index. Try “H2H”, “银企直连” or “Fedwire”. Filter by studies, routes, wire steps, glossary, infrastructure or guides. Move with the arrow keys and press Enter to open a result. Use Aa to enlarge text. Queries stay in memory until reload.
 
-Edition 26 brings nine chapters into one bilingual edition. Open the chapter strip on the home page or search the 117 entries. The eight interactive examples have separate balance and process views. Each step advances only when you choose it. Saved places work in both languages on this browser. Amounts are excluded.
+Edition 26 brings nine chapters into one bilingual edition. Open the chapter strip on the home page or search the 117 entries. The eight interactive examples have separate balance and process views. Each view opens with an overview and shows the entire sequence on one page. Saved places work in both languages on this browser. Amounts are excluded.
 
 Use the [offline build instructions](docs/release.md) to package the atlas, including the transfer calculator, as a single HTML file. Sources and optional rate refreshes need a connection.
 

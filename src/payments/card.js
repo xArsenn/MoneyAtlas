@@ -15,11 +15,10 @@ function cardSnapshot(event) {
 
 function cardAction(key,value){
   if(key==='path'){card.path=value;card.index=1}
-  if(key==='index')card.index=value
   if(key==='amount')card.amount=value
   const focus=document.activeElement.id
   draw()
-  if(focus) (document.getElementById(focus) || document.querySelector('.cardstep.current')).focus({preventScroll:true})
+  if(focus) document.getElementById(focus)?.focus({preventScroll:true})
 }
 
 function cardPage(){
@@ -36,19 +35,19 @@ function cardPage(){
     refund:[t('发起退款','Request'),t('商户确认退货','The merchant accepts the return'),t('商户为原交易发起全额退款。发卡行尚未将退款记入账户，本例的四项数字都没有变化。','The merchant initiates a full refund. The issuer has not posted the credit yet, so all four values stay the same.')],
     credit:[t('退款入账','Credit'),t('余额减少，旧账单仍可查','A credit posts after closing'),t('发卡行记入 '+a+' 的退款，已入账余额下降，可用额度恢复。刚刚生成的历史账单仍保留原金额。最低还款额和到期应付金额请查发卡行的最新通知。','The issuer posts a '+a+' refund. The current balance falls and available credit returns. The issued statement retains its original figure. Check the issuer’s current notice for any payment due.')]
   }
-  const path=cardPaths[card.path], event=path[card.index], item=events[event]
-  const values=cardSnapshot(event), prev=cardSnapshot(path[Math.max(0,card.index-1)])
+  const path=cardPaths[card.path]
   const labels=[t('可用额度','Available credit'),t('待入账占用','Pending hold'),t('已入账余额','Current balance'),t('最近一期账单','Last statement')]
   const choices=(key,list,selected)=>list.map(([n,title])=>
     `<button type="button" id="choice-${key}-${n}" aria-pressed="${selected===n}" onclick="cardAction('${key}',${n})">${title}</button>`).join('')
-  const stepButton=(i,label,id,cls)=>`<button id="${id}" class="${cls}" onclick="cardAction('index',${i})">${label}</button>`
-  const end=card.index===path.length-1
-  const tracks=path.map((k,i)=>stepButton(i,'<i>0'+(i+1)+'</i>'+events[k][0],'ev-'+i,'cardstep'+(i===card.index?' current':''))).join('')
+  const story=path.map((k,j)=>{
+  const item=events[k],values=cardSnapshot(k),prev=cardSnapshot(path[Math.max(0,j-1)])
   const metrics=values.map((v,i)=>{
     const change=v-prev[i]
     return `<div><span>${labels[i]}</span><b>${usd(v)}</b><small>${change===0?t('未变','Same'):(change>0?'+':'−')+usd(Math.abs(change))}</small></div>`
   }).join('')
-  const rows=path.slice(0,card.index+1).map(k=>'<tr><th scope="row">'+events[k][0]+'</th>'+cardSnapshot(k).map(v=>'<td>'+usd(v)+'</td>').join('')+'</tr>').join('')
+  return `<section class="story-part"><small>0${j+1}　/　${item[0]}</small><h3>${item[1]}</h3><p>${item[2]}</p><div class="cardnumbers">${metrics}</div></section>`
+  }).join('')
+  const rows=path.map(k=>'<tr><th scope="row">'+events[k][0]+'</th>'+cardSnapshot(k).map(v=>'<td>'+usd(v)+'</td>').join('')+'</tr>').join('')
   return `<section class="cardlab">
     <small>03　/　${t('个人支付 · 信用卡','Personal payments · Credit card')}</small>
     <h2>${t('额度已经少了，账单为什么没变？','Why did my credit fall before my bill changed?')}</h2>
@@ -56,18 +55,8 @@ function cardPage(){
       <div><small>${t('交易路径','Scenario')}</small><div class="choices">${choices('path',[[0,t('正常入账','Purchase')],[1,t('授权撤销','Reversal')],[2,t('出账后退款','Refund after close')]],card.path)}</div></div>
       <div><small>${t('消费金额 · 美元','Purchase · USD')}</small><div class="choices">${choices('amount',[8000,24000,120000].map(n=>[n,usd(n)]),card.amount)}</div></div>
     </div>
-    <div class="cardtrack">${tracks}</div>
-    <section class="cardbook" aria-live="polite">
-      <div class="cardnote"><small>0${card.index+1} / 0${path.length}　·　${item[0]}</small>
-      <h3>${item[1]}</h3><p>${item[2]}</p></div>
-      <div class="cardnumbers">${metrics}</div>
-    </section>
-    <div class="row cardmoves">
-      ${card.index?stepButton(card.index-1,'← '+t('上一步','Back'),'card-prev',''):'<span></span>'}
-      <span>${t('信用额度','Credit limit')}　$2,000</span>
-      ${stepButton(end?0:card.index+1,(end?t('回到第一步','First step'):t('下一步','Next'))+' →','card-next','cta')}
-    </div>
-    <details id="cardhistory"><summary>${t('逐步核对四项余额','Compare balances through this step')}</summary>
+    <article class="story"><p class="story-note">${t('信用额度为 2,000 美元，已有 300 美元欠款。授权会先占用额度，请款入账才改变已入账余额。撤销可以释放占用，出账后的退款会改变当前余额，已生成的账单仍保留原金额。','The limit is $2,000 with $300 already owed. Authorisation uses available credit. Posting changes the current balance. A reversal can release a hold. A later refund changes the balance while the issued statement keeps its original figure.')}</p>${story}</article>
+    <details id="cardhistory"><summary>${t('逐步核对四项余额','Compare all balances')}</summary>
     <p>${t('本例可用额度 = 信用额度 − 已入账余额 − 待入账占用。账单金额已反映在相应交易中，不再另减。','In this model, available credit equals the limit less the current balance and pending holds. Do not subtract the statement again.')}</p>
     <div class="cardtable" tabindex="0"><table><thead><tr><th>${t('步骤','Step')}</th>${labels.map(l=>'<th>'+l+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div></details>
     <details id="cardlimits"><summary>${t('模型假设与资料来源','Assumptions and sources')}</summary>

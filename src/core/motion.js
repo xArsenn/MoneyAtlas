@@ -37,7 +37,7 @@ const films=[
 '10000 9000 0 00 收到来款|Incoming funds 收到4000，可用余额足以支付。|An incoming 4,000 makes settlement possible.',
 '1000 0 9000 02 支付完成|Released 支付9000后，剩余1000。|Settlement consumes 9,000 and leaves 1,000.']
 ]
-let film=0,frameNo=0
+let film=0
 const bilingual=s=>s.split('|')
 const wordsFor=s=>bilingual(s)[+en]
 function decodeShot(s){
@@ -51,31 +51,17 @@ function filmPage(){
  const f=films[film]
  $('main').innerHTML=`<article id="cinema"><div class="ma-menu"><strong>◉　MONEYATLAS　 /　26</strong><select aria-label="${t('切换场景','Scene')}" onchange="location.hash=langPath('motion/'+this.value)">${films.map((v,i)=>'<option value="'+(i+1)+'" '+(i===film?'selected':'')+'>'+String(i+1).padStart(2,'0')+'　'+wordsFor(v[0])+'</option>').join('')}</select></div>
  <h1>${wordsFor(f[0])}</h1>${filmModes(film,false)}
- <div class="ma-board"><svg viewBox="0 0 600 86" aria-hidden="true"><path d="M100 66 Q300 -35 500 66 M100 66 H500" stroke="#91b5a4" opacity=".45" fill="none"/><g id="ma-track"></g></svg>
- <div class="ma-cells">${f.slice(1,4).map(v=>'<div><span>'+wordsFor(v)+'</span><strong></strong><i></i><small></small></div>').join('')}</div></div>
- <div class="ma-caption" aria-live="polite"></div>
- <input aria-label="${t('步骤','Step')}" type="range" min="0" max="${f.length-5}" oninput="seekFilm(+this.value)">
- <div class="ma-controls"><button onclick="seekFilm(0)">↺ ${t('重置','Reset')}</button><button id="ma-prev" onclick="seekFilm(frameNo-1)">← ${t('上一步','Back')}</button><button id="ma-next" onclick="seekFilm(frameNo+1)">${t('下一步','Next')} →</button></div>
- <p>${t('教学示例 · 金色轨迹表示记账或状态变化，数字下方显示相对上一步的变化。','Illustration · Gold traces show accounting or status changes. Deltas compare with the previous step.')}</p><div class="g-more">${evidence(...scenes[film].refs)}${maNext(scenes[film].path,'打开关联案例','Open related case')}</div></article>`
- paintFilm()
+ <article class="story">${balanceStory(f)}</article>
+ <div class="g-more">${evidence(...scenes[film].refs)}${maNext(scenes[film].path,'打开关联案例','Open related case')}</div></article>`
+ }
+function balanceStory(f){
+ const rows=f.slice(4).map(decodeShot)
+ const fmt=n=>n.toLocaleString('en-US')
+ const summary=f.slice(1,4).map((label,i)=>`<div><span>${wordsFor(label)}</span><b>${fmt(rows[0].values[i])} → ${fmt(rows.at(-1).values[i])}</b></div>`).join('')
+ return `<small>${t('期初 → 期末','Opening → Closing')}</small><div class="story-lines">${summary}</div>`+
+ rows.map((r,i)=>`<section class="story-part"><small>0${i+1}</small><h2>${wordsFor(r.title)}</h2><p>${wordsFor(r.body)}</p>
+ <div class="story-lines">${r.values.map((v,k)=>{
+  const diff=v-rows[Math.max(i-1,0)].values[k]
+  return `<div><span>${wordsFor(f[k+1])}</span><b>${fmt(v)}${diff?' ('+(diff>0?'+':'')+fmt(diff)+')':''}</b></div>`
+ }).join('')}</div></section>`).join('')
 }
-function paintFilm(){
- const frames=films[film].slice(4).map(decodeShot),shot=frames[frameNo],prev=frames[Math.max(0,frameNo-1)]
- const fmt=n=>n.toLocaleString(en?'en-US':'zh-CN')
- document.querySelectorAll('.ma-cells div').forEach((el,i)=>{
-  const n=shot.values[i],delta=n-prev.values[i]
-  el.querySelector('strong').textContent=fmt(n)
-  el.querySelector('small').textContent=delta?(delta>0?'+':'−')+fmt(Math.abs(delta)):'—'
-  el.querySelector('i').style.width=100*n/Math.max(1,...frames.map(v=>v.values[i]))+'%'
- })
- const [a,b]=[...shot.edge].map(v=>100+200*Number(v))
- const path='M'+a+' 66 '+(Math.abs(a-b)===400?'Q300 -35 ':'L')+b+' 66'
- const animate=a!==b&&!matchMedia('(prefers-reduced-motion: reduce)').matches
- $('#ma-track').innerHTML='<path d="'+path+'" stroke="#ebc980" stroke-width="3" fill="none"/>'+[100,300,500].map(x=>'<circle cx="'+x+'" cy="66" r="9" fill="'+(x===b?'#ebc980':'#89a99d')+'"/>').join('')+(animate?'<circle r="7" fill="white"><animateMotion dur="1.25s" begin="indefinite" path="'+path+'"/></circle>':'')
- $('#ma-track animateMotion')?.beginElement?.()
- $('.ma-caption').innerHTML='<b>'+String(frameNo+1).padStart(2,'0')+' / 0'+frames.length+'　'+wordsFor(shot.title)+'</b><p>'+wordsFor(shot.body)+'</p>'
- $('#cinema input').value=frameNo
- $('#ma-prev').disabled=!frameNo
- $('#ma-next').disabled=frameNo===frames.length-1
-}
-function seekFilm(n){frameNo=Math.max(0,Math.min(n,films[film].length-5));paintFilm()}
