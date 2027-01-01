@@ -248,7 +248,7 @@ function frontPage(){
  <figure><a class="plate-link" href="${langPath('motion/3')}" aria-label="${t('查看汇款图解','View wire illustration')}"><div class="engraving"><div class="river" role="img" aria-label="${t('深圳和纽约的城市雕版图','An engraving of Shenzhen and New York')}"></div>
  <svg class="lathe" viewBox="0 0 500 500" aria-hidden="true">${Array.from({length:48},(_,i)=>'<ellipse cx="250" cy="250" rx="246" ry="217" transform="rotate('+i*3.75+' 250 250)"/>').join('')}<circle cx="250" cy="250" r="210"/><circle cx="250" cy="250" r="249" stroke-dasharray="1 5"/></svg></div></a>
  <figcaption>SHENZHEN <span></span> USD 100,000 <span></span> NEW YORK</figcaption></figure></section>
- <section class="desk">
+ <section class="treasury-desk">
  <div class="desk-head"><h2>${t('从一笔业务开始','Start with a transaction')}</h2>
  <form role="search" onsubmit="event.preventDefault();findText=this.elements.topic.value.trim();group=0;openIndex(false);document.getElementById('lookup').focus()">
  ${magnifier()}<input name="topic" type="search" aria-label="${t('搜索图鉴','Search the atlas')}" placeholder="${t('搜索退汇、信用证、现金池…','Search returns, letters of credit…')}"><button aria-label="${t('搜索','Search')}">→</button></form></div>
