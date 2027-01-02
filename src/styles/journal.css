@@ -189,3 +189,4 @@ body:is(.reader,.field,.journey) main :is(h2,h3){scroll-margin-top:110px}
 body:has(.folio-home) main{padding-top:0}
 body:not(.standalone):not(.calculator)>header .start-link{display:block}
 @media(prefers-reduced-motion:no-preference){.folio-home .opening,.ix-pop[open]{animation:folioIn .36s ease-out}@keyframes folioIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+.folio-home .plates svg,.folio-home .market-map svg{height:auto}

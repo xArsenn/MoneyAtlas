@@ -156,6 +156,7 @@ run('trip.dst=0')
 for(const lang of ['zh','en']){
  goto(lang+'/home')
  const cover=el('main').innerHTML
+ assert.match(cover,/<canvas [^>]*aria-label="[^"]+"><\/canvas>/)
  assert.ok(cover.includes('atlas-hero') && cover.includes('market-map') && !cover.includes('data-trip='))
  assert.equal((cover.match(/data-market=/g)||[]).length,18)
  assert.ok(!/undefined|NaN/.test(cover))
@@ -163,4 +164,5 @@ for(const lang of ['zh','en']){
  assert.match(el('header').innerHTML,/ixQuick\(\)/)
  goto(lang+'/globe')
  assert.match(el('main').innerHTML,/data-trip="sum"/)
+ assert.match(el("main").innerHTML,/<canvas [^>]*aria-label="[^"]+"><\/canvas>/)
 }

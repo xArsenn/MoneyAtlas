@@ -29,7 +29,7 @@ function transferSteps(){
  ]
 }
 function globeMarkup(){
- return '<div class="earth"><canvas width="960" height="840" tabindex="0" aria-label="'+page===0?t('拖动地球，点击城市查看支付系统','Drag to rotate, select a city to explore its payment system'):t('拖动或用方向键旋转，点击城市设置收款地','Drag or use arrow keys to rotate. Select a destination pin.')+'"></canvas><div class="flowBox"></div><div class="earthbar">'+
+ return '<div class="earth"><canvas width="960" height="840" tabindex="0" aria-label="'+(page===0?t('拖动地球，点击城市查看支付系统','Drag to rotate, select a city to explore its payment system'):t('拖动或用方向键旋转，点击城市设置收款地','Drag or use arrow keys to rotate. Select a destination pin.'))+'"></canvas><div class="flowBox"></div><div class="earthbar">'+
  [t('缩小','Zoom out'),t('放大','Zoom in'),t('居中','Center'),t('全屏','Full screen')].map((v,i)=>'<button title="'+[t('缩小','Zoom out'),t('放大','Zoom in'),t('定位航线','Recenter'),t('全屏','Fullscreen')][i]+'">'+v+'</button>').join('')+'</div><a class="routeTag" href="'+langPath('globe')+'"></a></div>'
 }
 function tripSelectors(){
