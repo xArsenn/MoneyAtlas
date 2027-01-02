@@ -9,7 +9,16 @@ function go(p,n=0){
  if(p===2)term=n
  syncAddress(push)
  draw()
- if(p===1&&step>0)$('#wire-part-'+step)?.scrollIntoView?.({block:"start"})
+ if(p===1&&step>0){
+  const target=$('#wire-part-'+step)
+  const align=()=>{if(target?.isConnected)target.scrollIntoView({block:'start',behavior:'instant'})}
+  align()
+  if(document.readyState!=='complete'){
+   const old=history.scrollRestoration
+   history.scrollRestoration='manual'
+   window.addEventListener('load',()=>requestAnimationFrame(()=>{align();history.scrollRestoration=old}),{once:true})
+  }
+ }
  else scrollTo(0,0)
 }
 function draw(){
@@ -39,7 +48,7 @@ if(page===10)renderGuide()
 if(page===11)filmPage()
 if(page===12)renderCinema()
 if(page===13)m.innerHTML=readerPage()
-if(page===14)m.innerHTML=renderField(fieldSlug,en)+(location.protocol==='https:'?'<a class="fieldlink" href="'+(en?'en':'zh')+'/'+fieldSlug+'/">'+t('独立阅读页','Standalone page')+' ↗</a>':'')
+if(page===14)m.innerHTML=renderField(fieldSlug,en)+manualChapter(fieldSlug,en)+(location.protocol==='https:'?'<a class="fieldlink" href="'+(en?'en':'zh')+'/'+fieldSlug+'/">'+t('独立阅读页','Standalone page')+' ↗</a>':'')
 if(page===15)m.innerHTML=practiceIndex()
 if(page===16){m.innerHTML=treasuryTools();refreshTools()}
 if(page===17)m.innerHTML=updates()
@@ -96,7 +105,7 @@ m.innerHTML=`<section class="stage">
  <p>${t('深圳买方支付 10 万美元，自己的存款从 12.5 万降到 2.5 万。纽约卖方最终从 5,000 增至 105,000 美元。两次记账之间，汇出行要动用存在美国代理行的美元，代理行再通过美联储把资金结算给收款行。','A $100,000 payment takes the buyer from $125,000 to $25,000 and the seller from $5,000 to $105,000. Between those entries, the sending bank draws on its deposit with a US correspondent. The correspondent settles with the receiving bank through the Federal Reserve.')}</p>
  <p class="story-note">${t('本例假设买方已有美元，两家美国银行直接参与 Fedwire，没有汇兑和手续费。下文多次出现的 10 万美元属于不同机构的账簿，买方只被扣款一次。','The buyer already holds dollars. Both US banks participate directly in Fedwire. We ignore fees and FX. The same amount appears on different books, but the buyer pays once.')}</p>
  <div class="ix-flow"><div id="ix-ledger"></div><div>${sections}</div></div>
- ${ledgerAt(4,labels,t)}</article></section>`+studyLink()
+ ${ledgerAt(4,labels,t)}${manualChapter("cn-us",en)}</article></section>`+studyLink()
 if(document.createTreeWalker)wireScroll(labels)
 ixDecorate()
 restoreFocus(action)

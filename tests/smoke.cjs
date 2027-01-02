@@ -36,7 +36,7 @@ async function test(){
         await click('.rights summary')
         await p.evaluate(()=>scrollTo(0,0))
         if(process.env.PREVIEW)await p.screenshot({path:'../work/home'+width+lang+'.png'})
-        await click('.cta')
+        await click('.ix-wire')
         await noOverflow()
         assert.equal(await p.locator('.stage .story-part').count(),5)
         assert.equal(await p.locator('#history[open] tbody tr').count(),6)

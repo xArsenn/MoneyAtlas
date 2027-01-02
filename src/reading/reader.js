@@ -68,6 +68,7 @@ function readerPage(){
  <h1>${guideT(r.title)}</h1><p class="ma-intro">${guideT(r.lead)}</p>
  <div class="article-map" aria-label="${t('本文目录','On this page')}">${r.body.filter(p=>p[0].startsWith('#')).map((p,i)=>`<button onclick="jumpToTopic(${i})"><span>0${i+1}</span>${guideT(p).slice(1)}</button>`).join('')}</div>
  ${r.body.map(caseBlock).join('')}
+ ${manualChapter("read-"+r.id,en)}
  <section class="ma-check"><small>${t('换个条件，自己判断','Test the reasoning')}</small><h3>${guideT(r.ask)}</h3>
  <details><summary>${t('查看推导','Show reasoning')}</summary><p>${guideT(r.answer)}</p></details></section>
  <a class="ma-practice" href="${langPath(r.related)}">${t('回到相关演示','Open the related example')} →</a>

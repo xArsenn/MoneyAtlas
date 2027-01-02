@@ -16,6 +16,8 @@ const en=lang==='en', i=en?1:0
 const old=essays.find(a=>slug==='read-'+a.id)
 const render=runInNewContext(readFileSync('src/reading/field.js','utf8')+'\nrenderField',{handbook:book,bookSources:sources,domains})
 const {title,description,url,other,host}=pageInfo(lang,slug,old||book[slug])
+const chapter=runInNewContext(['manualdata','manual'].map(n=>readFileSync('src/reading/'+n+'.js','utf8')).join('\n')+'\nmanualChapter')(slug,en)
+const supplement=chapter?'<link rel="stylesheet" href="../../src/styles/manual.css?v=4102"><script defer src="../../src/reading/manual.js?v=4102"></script>'+chapter:''
 const path='../../#/'+lang+'/'
 ---
 <!doctype html>
@@ -37,5 +39,5 @@ body{background:#f8f7f1;color:#133738;margin:auto;padding:0 5%}header,footer{max
 {old.body.map(r=>r[i].startsWith('#')?<h2>{r[i].slice(1)}</h2>:r[i].startsWith('@')?<a href={path+'read/'+old.id}>{en?'Open interactive figure':'打开交互图表'} ↗</a>:<p>{r[i].replace(/^!/,'')}</p>)}
 <h2>{old.ask[i]}</h2><p>{old.answer[i]}</p><aside>{en?'Sources · review pending':'参考资料 · 待逐条复核'}{old.refs.map(k=><div><a href={citations[k][1]}>{citations[k][0]} ↗</a></div>)}</aside>
 <a class="fieldlink" href={path+old.related}>{en?'Related exercise':'相关练习'} →</a></article>:<Fragment set:html={render(slug,en,'../../')}/>}
-</main>
+<Fragment set:html={supplement}/></main>
 <footer><a href={path+'home'}>MoneyAtlas</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><a href="https://github.com/xArsenn/MoneyAtlas">GitHub ↗</a></footer></body></html>

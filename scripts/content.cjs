@@ -18,3 +18,4 @@ function emit(path,map){
 emit('essays',{readings:essays})
 emit('insights',{guideInsights:read('insights')})
 emit('catalog',{handbook:articles,bookSources:sources,domains})
+require('./manual.cjs')
