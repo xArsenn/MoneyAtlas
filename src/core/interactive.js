@@ -292,6 +292,7 @@ function ixQuick(){
   results.innerHTML=matches.map(r=>'<a href="'+langPath(r.target)+'">'+choose(r.names)+'</a>').join('')||t('没有匹配结果','No results')
  }
  dialog.onkeydown=e=>{
+  if(e.key==="Escape"){e.preventDefault();dialog.close();return}
   if(!['ArrowDown','ArrowUp'].includes(e.key))return
   e.preventDefault()
   const opts=[input,...results.querySelectorAll('a')]

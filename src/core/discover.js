@@ -138,7 +138,7 @@ function updateReadingSize(){
  try{localStorage.setItem('ma-large',String(readingLarge))}catch{}
 }
 function topbar(){
- const nav=[["go(15)","探索","Explore",page===15],["go(5)","图鉴","Atlas",page===8],["openIndex(false,0)","研究","Research",page===9],["go(16)","实验室","Lab",page===16]]
+ const nav=[["go(15)","探索","Explore",page===15],["go(5)","图鉴","Atlas",page===5||page===8],["openIndex(false,0)","研究","Research",page===9],["go(16)","实验室","Lab",page===16]]
  return btn('MoneyAtlas','go(0)','start-link')+
  '<nav>'+nav.map(([fn,cn,eng,active])=>btn(t(cn,eng),fn,active?'on':'')).join('')+'</nav>'+
  '<div class="tools"><button id="find" aria-keyshortcuts="/ Control+k Meta+k" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="ixQuick()"><span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+

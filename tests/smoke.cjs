@@ -109,6 +109,7 @@ async function test(){
         assert.equal(await p.locator('.cardmoves').count(),0)
         await click('.start-link')
         await click('.edition-links a[href$="/routes"]')
+        await p.waitForSelector("#routequery")
         const ids=async()=>p.locator('.enter').evaluateAll(list=>list.map(b=>b.dataset.route))
         const filter=(name,value)=>p.selectOption('#by-'+name,value)
         assert.deepEqual(await ids(),['01','02A','02B','02C','03A','03B','03C','04A','04B'])
