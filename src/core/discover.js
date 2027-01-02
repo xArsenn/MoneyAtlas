@@ -114,12 +114,17 @@ function keepReadingPosition(change){
  const selector='.fieldbook>h2,.fieldbook>p,.story-part,.ma-copy>h2,.ma-copy>p,.ma-copy>.ma-figure,.ma-check,.ma-refs'
  const parts=Array.from(document.querySelectorAll(selector))
  const edge=Math.max(0,$('header').getBoundingClientRect().bottom)
- const index=parts.findIndex(el=>el.getBoundingClientRect().bottom>edge+8)
+ // Heading jumps may leave a fragment of the previous paragraph above the target.
+ const near=parts.findIndex(el=>el.matches('.ma-copy>h2')&&Math.abs(el.getBoundingClientRect().top-edge)<105)
+ const index=near>=0?near:parts.findIndex(el=>el.getBoundingClientRect().bottom>edge+8)
  const top=index<0?0:parts[index].getBoundingClientRect().top-edge
  change()
  if(index>=0&&top<innerHeight*.6&&scrollY>0){
   const target=document.querySelectorAll(selector)[index]
-  if(target)scrollBy(0,target.getBoundingClientRect().top-Math.max(0,$('header').getBoundingClientRect().bottom)-top)
+  if(target){
+   const offset=target.getBoundingClientRect().top-Math.max(0,$('header').getBoundingClientRect().bottom)-top
+   scrollBy({top:offset,behavior:'instant'})
+  }
  }
 }
 function switchLanguage(){

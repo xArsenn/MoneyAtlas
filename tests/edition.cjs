@@ -14,6 +14,8 @@ async function verify(){
     await p.waitForSelector('body[data-edition="'+path.split('/')[0]+'"] main')
     if(path==='tasks'){
      const search=p.locator('.case-search input')
+     await search.fill(lang==="zh"?"退汇":"SWIFT")
+     assert.ok(await p.locator(".fieldbook section:visible").count()>0)
      await search.fill('zz_no_matching_case')
      assert.equal(await p.locator('.fieldbook section:visible').count(),0)
      await search.fill('')

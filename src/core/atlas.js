@@ -86,11 +86,34 @@ if(page===15){
   search.innerHTML='<input type="search" aria-label="'+t('搜索业务场景','Find a case')+'" placeholder="'+t('查找场景，例如退汇、融资、现金流','Find a case, e.g. returns or funding')+'"><span role="status"></span>'
   list.querySelector('h1').after(search)
   const input=search.firstChild
+  const extra=[[3],[1],[6],[5],[],[1,8],[12],[3,9],[7],[4,8],[],[5],[11]]
+  if(!entries.length)entries=createIndex()
+  const records=new Map(entries.map(r=>[r.target,r]))
+  const cards=[...sections].map((section,i)=>{
+   const last=section.lastElementChild
+   const path=last.hash.split('/').slice(2).join('/')
+   const row=records.get(path)
+   if(row)last.textContent=choose(row.names)
+   for(const id of extra[i]||[]){
+    const r=readings.find(x=>x.id===id)
+    if(!r||path==='read/'+id)continue
+    const link=document.createElement('a')
+    link.className='fieldlink';link.href=langPath('read/'+id);link.textContent=guideT(r.title)
+    last.before(link)
+   }
+   const links=[...section.querySelectorAll('a')].map(a=>[a,normal(a.textContent+' '+(records.get(a.hash.split('/').slice(2).join('/'))?.all||''))])
+   return {section,links,title:normal(section.querySelector('h2').textContent)}
+  })
   input.oninput=()=>{
-   const q=input.value.trim().toLowerCase()
+   const q=normal(input.value)
    let hits=0
-   sections.forEach(section=>{
-    const keep=section.textContent.toLowerCase().includes(q)
+   cards.forEach(({section,links,title})=>{
+    let keep=false
+    for(const [link,haystack] of links){
+     const match=q.split(' ').every(word=>title.includes(word)||haystack.includes(word))
+     link.hidden=!match
+     if(match)keep=true
+    }
     section.hidden=!keep
     if(keep)hits++
    })
