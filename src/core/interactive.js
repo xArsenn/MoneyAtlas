@@ -360,11 +360,12 @@ function ixDecorate(){
 }
 function ixStart(){
  if(!document.createTreeWalker)return
- let lastY=0
+ let lastY=0,manualUntil=0
+ for(const event of ['wheel','touchmove'])window.addEventListener(event,()=>manualUntil=performance.now()+350,{passive:true})
  window.addEventListener('scroll',()=>{
   const head=$('header')
   if(Math.abs(scrollY-lastY)<10&&scrollY>100)return
-  head.classList.toggle('folded',scrollY>150&&scrollY>lastY&&!head.matches(':focus-within')&&!$('dialog[open]'))
+  head.classList.toggle('folded',performance.now()<manualUntil&&scrollY>150&&scrollY>lastY&&!head.matches(':focus-within')&&!$('dialog[open]'))
   lastY=scrollY
  },{passive:true})
  const progress=document.createElement('div');progress.id='ix-progress';document.body.append(progress)

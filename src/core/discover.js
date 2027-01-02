@@ -138,7 +138,7 @@ function updateReadingSize(){
  try{localStorage.setItem('ma-large',String(readingLarge))}catch{}
 }
 function topbar(){
- const nav=[["go(15)","探索","Explore",page===15],["lesson(6)","图鉴","Atlas",page===8],["openIndex(false,0)","研究","Research",page===9],["go(16)","实验室","Lab",page===16]]
+ const nav=[["go(15)","探索","Explore",page===15],["go(5)","图鉴","Atlas",page===8],["openIndex(false,0)","研究","Research",page===9],["go(16)","实验室","Lab",page===16]]
  return btn('MoneyAtlas','go(0)','start-link')+
  '<nav>'+nav.map(([fn,cn,eng,active])=>btn(t(cn,eng),fn,active?'on':'')).join('')+'</nav>'+
  '<div class="tools"><button id="find" aria-keyshortcuts="/ Control+k Meta+k" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="ixQuick()"><span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+
@@ -164,7 +164,7 @@ document.addEventListener('keydown',e=>{
   }
  }
  if(e.target.matches('input,select,textarea,[contenteditable]'))return
- if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();ixQuick()}
+ if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();if(e.key==="/")openIndex(true);else ixQuick()}
 })
 function sectionPath(){
  if(page===14)return 'field/'+fieldSlug
@@ -260,8 +260,15 @@ function frontPage(){
  M586 222L609 211 619 196 640 200 650 214 657 202 671 230 662 253 642 261 622 246 592 251Z M696 248L703 259 689 274 682 271Z M451 214L460 206 453 231 446 236Z"/>
  </svg>${rails.map(pin).join('')}</div>
  <div><div id="market-note" aria-live="polite">${atlasPreview(0)}</div><div class="currencies">${rails.map((r,i)=>'<button data-market="'+i+'" aria-pressed="'+(i===0)+'" onclick="pickMarket('+i+')">'+r[1]+'</button>').join('')}</div></div></div></section>
- <section><h2><i>03</i>${t('专题研读','Selected essays')}<a href="${langPath('explore')}">${t('全部文章','Full index')} →</a></h2>
+ <section><h2><i>03</i>${t('专题研读','Selected essays')}<a href="${langPath('explore')}" onclick="event.preventDefault();openIndex(false,8)" class="all-essays">${t('全部文章','All essays')} →</a></h2>
  ${readings.slice(0,4).map((r,i)=>'<a class="essay-line" href="'+langPath('read/'+r.id)+'"><i>0'+(i+1)+'</i><strong>'+guideT(r.title)+'</strong><span>↗</span></a>').join('')}
+ <details class="atlas-more"><summary>${t('更多案例与工具','More cases and tools')}</summary>
+ ${btn(t('企业付款','Business payments'),'go(3)','case-link')}
+ ${btn(t('银行卡','Cards'),'go(4)','card-link')}
+ ${btn(t('账簿实验室','Ledger lab'),'go(6)','lab-link')}
+ ${btn(t('金融史','History'),'go(7)','archive-link')}
+ ${btn(t('全球支付地图','Global payment map'),'lesson(6)')}
+ </details>
  <div class="edition-links"><a href="${langPath('changes')}">${t('更新与校核','Changes and review')}</a>　·　<a href="${langPath('routes')}">${t('支付路径','Payment routes')}</a>　·　<a href="${langPath('library/1')}">${t('金融词条','Glossary')}</a></div>
  </section></div>`
 }

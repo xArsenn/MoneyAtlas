@@ -15,7 +15,7 @@ async function run(){
    await p.goto(root)
    const fits=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url()+' overflow '+width)
    const photo=async n=>{if(process.env.MA_PREVIEW)await p.screenshot({path:require('node:path').join(process.env.MA_PREVIEW,n+width+'.png')})}
-   await p.click('.ma-cover a')
+   await p.click('.essay-line[href$="/read/1"]')
    await p.waitForSelector('.ma-copy')
    await photo('text')
    await p.locator('.article-map button').nth(2).click()
@@ -82,7 +82,7 @@ async function run(){
    await p.click('.ma-further')
    await p.waitForSelector('.ma-steps')
    await p.click('.start-link')
-   await p.click('.ma-cover button')
+   await p.click('.all-essays')
    await p.waitForSelector('.match')
    assert.equal(await p.locator('.match').count(),12)
    assert.deepEqual(errors,[])
