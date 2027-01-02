@@ -56,7 +56,7 @@ function renderHistory(){
     ${dataPanel('netting')}
     <h3>${t('从纸质小票到电子结算文件','From paper tickets to settlement files')}</h3>
     <p>${t('清算算出谁欠多少，结算才履行付款义务。今天，美国的全国结算服务（NSS）允许结算代理提交电子文件，由联储银行在相关机构的主账户上记借贷。这里假设所有净付款方均能履约，未模拟违约处理。首日差额占比也不能用来推算流动性节省比例。','Clearing determines who owes what. Settlement discharges the obligations. Today, a settlement agent can submit an electronic file to the US National Settlement Service (NSS) for posting to institutions’ Federal Reserve master accounts. This model assumes all net payers perform. The historical ratio alone cannot measure liquidity savings.')}</p>
-    ${btn(t('对照逐笔结算的账簿 →','Compare gross settlement in Ledger lab →'),'lab.cross=1;go(6)','backlab')}
+    ${btn(t('对照逐笔结算的账簿','Compare gross settlement in Ledger lab'),'lab.cross=1;go(6)','backlab')}
     <details><summary>${t('史料、实物与使用说明','Documents, object and credits')}</summary>
     <p><a href="https://fraser.stlouisfed.org/title/clearing-house-methods-practices-619/fulltext" target="_blank" rel="noopener">J. G. Cannon · Clearing House Methods and Practices (1910)</a> · ${t('第 153–154 页转录 1853 年 8 月 23 日会议决议并记载首次交换。第 192–193 页记录小票及其用法。上方为文字示意，未复制原图。','Pages 153–154 reproduce the August 23, 1853 resolution and recount the first exchange. Pages 192–193 describe the ticket and show its form. Original typesetting above, no scan reproduced.')}</p>
     <a href="https://www.frbservices.org/financial-services/national-settlement-service/" target="_blank" rel="noopener">Federal Reserve · National Settlement Service</a> · 2026-12-27</details>

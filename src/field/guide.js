@@ -33,7 +33,7 @@ const guideLink=(n,i,title,cls='')=>`<a class="${cls}" href="${guideUrl(n,i)}">$
 function evidence(...keys){
  return '<div class="g-source">'+t('参考资料 · 待逐条复核','References · review pending')+' '+keys.map(key=>{
    const [name,url]=guideRefs[key]
-   return `<a target="_blank" rel="noopener noreferrer" href="${url}">${name} ↗</a>`
+   return `<a target="_blank" rel="noopener noreferrer" href="${url}">${name}</a>`
  }).join(' ')+'</div>'
 }
 const moneyEras=[
@@ -61,12 +61,10 @@ const moneyEras=[
 ]
 function eraView(i){
  const [when,name,q,body,note,...refs]=moneyEras[i]
- const ticks=Array.from({length:60},(_,j)=>`<path d="M100 11v${j%5?4:9}" transform="rotate(${j*6} 100 100)"/>`).join('')
- const guilloche=Array.from({length:24},(_,j)=>`<ellipse cx="100" cy="100" rx="76" ry="47" transform="rotate(${j*7.5} 100 100)"/>`).join('')
  return `<div class="g-time">${moneyEras.map(([date,title],j)=>guideLink(18,j,'<small>'+guideT(date)+'</small>'+guideT(title),i===j?'chosen':'')).join('')}</div>
- <div class="g-period"><div class="g-coin" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="93"/>${ticks}<g opacity=".72" stroke-width=".62">${guilloche}</g><circle cx="100" cy="100" r="42"/><text x="100" y="111" fill="currentColor" stroke="none" text-anchor="middle" font-size="34">0${i+1}</text></svg></div>
+ <div class="g-period">
  <div><small>${guideT(when)} · ${guideT(name)}</small><h2>${guideT(q)}</h2><p>${guideT(body)}</p><div class="g-prompt">${guideT(note)}</div>${evidence(...refs)}</div></div>
- <div class="g-more">${i?guideLink(18,i-1,'← '+guideT(moneyEras[i-1][1])):t('各地使用货币的历史彼此交叠。','Monetary forms coexisted across regions.')}${i<6?guideLink(18,i+1,guideT(moneyEras[i+1][1])+' →'):guideLink(19,0,guideT(guideChapters[1])+' →')}</div>`
+ <div class="g-more">${i?guideLink(18,i-1,''+guideT(moneyEras[i-1][1])):t('各地使用货币的历史彼此交叠。','Monetary forms coexisted across regions.')}${i<6?guideLink(18,i+1,guideT(moneyEras[i+1][1])):guideLink(19,0,guideT(guideChapters[1]))}</div>`
 }
 const bankPaths=[['同行转账','Same bank'],['境内跨行','Domestic interbank'],['跨境代理行','Cross-border correspondent']]
 let bookSize=10000
@@ -93,7 +91,7 @@ function bankView(i){
  const transfer=i===0||who===fed, receiving=who===b
  return `<div class="g-entry"><strong>${who}</strong>${[left,right].map((l,k)=>`<div><span>${l}</span><b>${receiving||(transfer&&k)?'+':'−'}${usd}</b></div>`).join('')}</div>`}).join('')}</div></div>
  <div class="g-prompt">${t('核对结果','Check')}　${[t('银行 A 对两位客户的负债一减一增，合计变化为零。','The two changes in Bank A’s deposit liabilities sum to zero.'),t('银行 A 和 B 的准备金总额不变，两家银行的资产和负债各自同步变化。','Combined reserves stay constant. Assets and liabilities change together at each bank.'),t('A 的同业存款与 C 的对应负债同步下降。美联储只在 C 与 B 之间调整准备金。','A’s correspondent deposit and C’s matching obligation both fall. The Fed transfers reserves only between C and B.')][i]}</div>
- <div class="g-more">${evidence('bis','fed','deposits')}<a href="${langPath(i===2?'wire/3':'ledger/'+(i+1))}">${t('查看分步案例','Step through the case')} →</a></div>`
+ <div class="g-more">${evidence('bis','fed','deposits')}<a href="${langPath(i===2?'wire/3':'ledger/'+(i+1))}">${t('查看分步案例','Step through the case')}</a></div>`
 }
 // Each worked example supplies two possible observations and a matching check.
 const payGuides=[
@@ -151,7 +149,7 @@ function situationView(n,i){
  <div class="g-case"><section><small>${guideT(name)} · ${t('模拟案例','Worked example')}</small><h2>${guideT(q)}</h2><p>${guideT(body)}</p><div class="g-prompt">${guideT(note)}</div></section>
  <section class="g-choice"><small>${t('两种情况如何处理','Compare the two outcomes')}</small>
  ${[a,b].map(([choice,answer])=>`<h3>${guideT(choice)}</h3><p>${guideT(answer)}</p>`).join('')}</section></div>
- <div class="g-more">${evidence(...refs)}<a href="${href}">${link} →</a></div>`
+ <div class="g-more">${evidence(...refs)}<a href="${href}">${link}</a></div>`
 }
 let guideNo=18,guideItem=0
 function guideRead(id,point){
@@ -180,7 +178,7 @@ function guideSearch(add){
  }))
 }
 function guideStrip(){
- return '<div class="g-strip">'+guideChapters.map((row,k)=>guideLink(18+k,0,guideT(row),page===10&&guideNo===k+18?'chosen':'')).join('')+'<a class="'+(page>=11?'chosen':'')+'" href="'+langPath('motion/3')+'"><i>↗</i>'+t('图解','Illustrations')+'</a></div>'
+ return '<div class="g-strip">'+guideChapters.map((row,k)=>guideLink(18+k,0,guideT(row),page===10&&guideNo===k+18?'chosen':'')).join('')+'<a class="'+(page>=11?'chosen':'')+'" href="'+langPath('motion/3')+'"><i></i>'+t('图解','Illustrations')+'</a></div>'
 }
 function renderGuide(){
  const k=guideNo-18, item=guideChapters[k]

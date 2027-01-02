@@ -1,0 +1,10 @@
+pain.001|企业发起|Initiation|PmtInfId = B08 · EndToEndId = PAY-073|一份文件可以包含多笔付款。先按付款信息组和单笔标识定位，不用文件名销账。|A file may contain many transfers. Match the group and item, never the filename alone.
+pain.002|客户侧状态|Customer status|OrgnlEndToEndId = PAY-073 · TxSts = RJCT|拒绝示例。查看原因和所在层级，不能把单笔拒绝推及整批。|Rejection example. Determine scope and reason before assuming anything about other items.
+pacs.008|客户跨行贷记|Customer transfer|IntrBkSttlmAmt = USD 100000 · Cdtr = Seller|区分指示金额、银行间结算金额和客户实收。收款人名称用于识别，另核账号。|Distinguish instructed amount, interbank settlement and final credit. Verify the beneficiary account.
+pacs.009|金融机构间贷记|Institution transfer|Dbtr = Bank A · Cdtr = Bank C|例如银行间调拨流动性。付款机构与收款机构都是金融机构，不要把调拨凭证当成供应商贷记。|For instance, a liquidity transfer between institutions. This alone provides no evidence of supplier credit.
+pacs.009 COV|客户汇款的配套头寸|Cover funding|UndrlygCstmrCdtTrf · EndToEndId|COV 是报文使用方式。对照直接发给收款行的客户付款和经代理行安排的头寸，核实关联标识及价值日。|A cover usage of the message. Match direct customer instructions against correspondent funding by related references and value date.
+pacs.002|机构间状态|Interbank status|OrgnlMsgId = A073 · TxSts = PDNG|处理中示例。核对适用系统的状态字典和最后一条时间戳。它不能证明卖方已经拿到资金。|Illustrative pending status. Check the relevant scheme’s codes and latest timestamp before inferring completion.
+pacs.004|退回款项|Return|OrgnlIntrBkSttlmAmt = 100000 · RtrdIntrBkSttlmAmt = 99950|把原支付与退回分别入账，追查差额 50 的扣费或其他依据。|Link but preserve both postings. Investigate the 50 difference before allocating it.
+camt.056|请求取消|Cancellation request|CxlId = STOP073 · OrgnlMsgId = A073|保留请求及银行答复。申请撤销尚未表明资金退回，需查最终处理和实际贷记。|Keep the request and bank reply. Confirm the eventual outcome and actual credit.
+camt.053|账户对账单|Account statement|Ntry · CdtDbtInd = DBIT · AcctSvcrRef|从账户角度读借贷方向。检查批量汇总行下是否另有单笔明细，防止重复求和。|Read direction from the account perspective. Avoid adding a batch and its detail twice.
+camt.054|借贷通知|Debit or credit advice|Ntry · CdtDbtInd = CRDT · Amt = 99975|按账户、银行参考和金额与后续对账单合并匹配。同一贷记收到两种文件只入账一次。|Match to the later statement by account, bank reference and amount. Book a credit only once.

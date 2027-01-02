@@ -41,6 +41,6 @@ function riskView(i){
  `<small>${t('待判断','Your call')}</small><div class="ma-dial">0${i+1}</div><p>${t('选一项处理方式，查看可能的后果与下一步措施。','Choose an action to reveal the exposure and the next check.')}</p>`:
  `<small>${t('复盘','Review')} · ${'ABC'[c.correct]}</small><h3>${a===c.correct?t('判断正确','Correct'):t('再看一个关键条件','Check this condition')}</h3>
  <p>${guideT(c.reason)}</p><strong>${guideT(c.options[c.correct])}</strong><p>${guideT(c.action)}</p>
- <div class="ma-actions"><button onclick="answerRisk(null)">↺ ${t('再试一次','Retry')}</button>${guideLink(25,(i+1)%5,t('下一情境','Next case')+' →')}</div>`}</section></div>
+ <div class="ma-actions"><button onclick="answerRisk(null)">${t('再试一次','Retry')}</button>${guideLink(25,(i+1)%5,t('下一情境','Next case'))}</div>`}</section></div>
  <div class="g-more">${evidence(...c.refs)}${maNext(c.path,'查看相关案例','See related case')}</div>`
 }

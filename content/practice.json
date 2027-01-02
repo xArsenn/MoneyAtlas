@@ -289,8 +289,8 @@
       [
         "从代理行角度把账记平",
         "Balance the correspondent’s books",
-        "假设美国代理行 C 原来欠 A 150,000 美元，按指令向另一家美国银行汇出 100,000，且走 Fedwire。C 对 A 的存款负债降至 50,000，C 的联储存款资产也减少 100,000。A 账上则是存放 C 的资产和对深澜的负债同时减少。若 C 同时为收付两行开户，且采用内部划转，C 可以只调整两个账户的负债，无须发生本例的联储扣账。",
-        "US correspondent C owes A $150,000 and sends $100,000 via Fedwire to another US bank. Its liability to A falls to $50,000 and its Fed balance falls by $100,000. On A’s books both its claim on C and its liability to Shenlan fall. If C holds both banks’ accounts and settles internally, C can shift liabilities between accounts without this reserve debit."
+        "假设美国代理行 C 原来欠 A 180,000 美元，按指令向另一家美国银行汇出 100,000，且走 Fedwire。C 对 A 的存款负债降至 80,000，C 的联储存款资产也减少 100,000。A 账上则是存放 C 的资产和对深澜的负债同时减少。若 C 同时为收付两行开户，且采用内部划转，C 可以只调整两个账户的负债，无须发生本例的联储扣账。",
+        "US correspondent C owes A $180,000 and sends $100,000 via Fedwire to another US bank. Its liability to A falls to $80,000 and its Fed balance falls by $100,000. On A’s books both its claim on C and its liability to Shenlan fall. If C holds both banks’ accounts and settles internally, C can shift liabilities between accounts without this reserve debit."
       ],
       [
         "一封查款邮件应当问什么？",

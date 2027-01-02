@@ -8,8 +8,8 @@ header,footer,.row,nav{display:flex;align-items:center;gap:2vw}
 header,footer{justify-content:space-between;margin:auto;width:90%;padding:20px 0;border-bottom:1px solid}
 footer{border:0;border-top:1px solid var(--line);font:12px monospace;letter-spacing:1px}
 header button{font-size:14px}
-.logo,h1,h2,strong{font-family:Georgia,"Songti SC",SimSun,serif}
-.logo{font-size:clamp(22px,2.3vw,38px);letter-spacing:-1px;font-weight:bold;display:flex;align-items:center;gap:9px}
+.start-link,h1,h2,strong{font-family:Georgia,"Songti SC",SimSun,serif}
+.start-link{font-size:clamp(22px,2.3vw,38px);letter-spacing:-1px;font-weight:bold;display:flex;align-items:center;gap:9px}
 svg{width:1.2em;height:1.2em}
 nav .on,small,i{color:var(--r)}
 small{font:bold 12px/1.6 Arial;letter-spacing:2px;text-transform:uppercase}
@@ -75,7 +75,7 @@ footer{font-size:10px}
 }
 
 
-.art,.etch{background-image:url(../../assets/plate.webp)!important}
+
 :root{--book:Georgia,"Times New Roman","Songti SC",SimSun,serif}
 
 body,body.paper{background-color:#fff6e6;background-image:radial-gradient(ellipse at 40% 32%,#fffaf0aa,transparent 75%),repeating-linear-gradient(115deg,#87451204 0 1px,transparent 1px 4px);color:#261d15;--r:#ac321e;--line:#baaa91;font-family:var(--book)}
@@ -112,12 +112,11 @@ button:focus-visible{outline:2px solid var(--r);outline-offset:4px}
 
 .ledger div{border-bottom:1px dotted #a18263;padding-bottom:4px}
 .ledger em{font:italic 30px/1.4 Georgia;color:var(--r)}
-.ledger:before{content:"✥";position:absolute;right:20px;top:9px;font-size:35px;color:#a35030}
 
 .library{padding:3vh 0;min-height:60vh}
 aside{padding-top:16px}
 aside button{font-size:18px}
-aside button.on:before{content:"◆ ";font-size:12px}
+
 aside button.on{color:var(--r)}
 input{background:transparent;color:#483320}
 input::placeholder{color:#796750}
@@ -180,14 +179,7 @@ td,th{font-size:14px}
 @media(prefers-reduced-motion:reduce){.progress{transition:none}
 }
 
-/* The seal is centered at (430,349) on the 2172 × 724 plate. */
-.seal {
-  width:clamp(36px,4vw,60px);
-  aspect-ratio:1;
-  border-radius:50%;
-  background:url(../../assets/masthead.webp) 13.32% 46.1% / 557% auto no-repeat;
-  mix-blend-mode:multiply;
-}
+
 footer {flex-wrap:wrap;gap:12px;align-items:baseline}
 footer .rights {margin:0;padding:0;border:0}
 footer .rights[open] {flex-basis:100%;min-width:0}
@@ -445,7 +437,7 @@ html:lang(zh) .feature p{font-size:17px;max-width:min(25em,92%);line-height:1.9}
 .feature .cta:hover{background:#6d2111}
 .feature .browse{margin:0 0 0 22px;white-space:nowrap;border-bottom:1px solid currentColor;font-size:16px}
 .lead figure{margin:0;min-width:0}
-.river{aspect-ratio:1.55;background:url(../../assets/plate.webp) right 47% / 163% auto no-repeat;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 6%);border-radius:50% 50% 0 0 / 61% 61% 0 0}
+
 .lead figcaption{gap:14px;margin:12px 0 0 6%;font:11px Georgia;letter-spacing:.15em;color:var(--muted)}
 .lead figcaption span{position:relative;height:1px;flex:1;background:var(--line)}
 .lead figcaption span:after{position:absolute;right:0;content:'';width:5px;height:5px;transform:translateY(-2px) rotate(45deg);background:var(--r)}
@@ -536,11 +528,11 @@ html:lang(zh) .library article p,html:lang(zh) .study>p,html:lang(zh) .clearing>
  .tools #find span{display:none}
  .tools #find{padding:10px 4px}
  .language{font-size:13px;padding-left:12px}
- .logo{font-size:21px;gap:5px}
+ .start-link{font-size:21px;gap:5px}
  .lead-actions{flex-wrap:wrap;row-gap:10px}
 }
 @media(max-width:375px){
- .logo{font-size:18px}.seal{width:33px}
+ .start-link{font-size:18px}
  .language{padding-left:7px;font-size:12px}
  body>header{column-gap:6px}
  body>header nav button{font-size:13px}

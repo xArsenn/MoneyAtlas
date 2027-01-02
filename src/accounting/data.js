@@ -48,7 +48,7 @@ function dataPanel(kind){
     <div><small>${t('开放数据','OPEN DATA')}　/　v1.0.0　·　USD</small>
     <strong>${info}</strong>
     <span>${books?t('请先应用修改。借方、贷方分别列示，期末等于期初加变动。','Apply edits first. Debits and credits are separate. Closing equals opening plus change.'):t('总额在每行重复，只取一次。','Totals repeat on each row. Read them once.')}</span>
-    <a target="_blank" rel="noopener" href="https://github.com/xArsenn/MoneyAtlas/blob/main/data/README${t('.zh-CN','')}.md">${t('字段说明 ↗','Field guide ↗')}</a></div>
-    <div class="choices">${['csv','json'].map(fmt=>`<button id="save-${fmt}" onclick="saveRows('${kind}','${fmt}')">${t('下载 ','Download ')}${fmt.toUpperCase()} ↓</button>`).join('')}</div>
+    <a target="_blank" rel="noopener" href="https://github.com/xArsenn/MoneyAtlas/blob/main/data/README${t('.zh-CN','')}.md">${t('字段说明','Field guide')}</a></div>
+    <div class="choices">${['csv','json'].map(fmt=>`<button id="save-${fmt}" onclick="saveRows('${kind}','${fmt}')">${t('下载 ','Download ')}${fmt.toUpperCase()}</button>`).join('')}</div>
   </section>`
 }

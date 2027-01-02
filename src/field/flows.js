@@ -23,7 +23,7 @@ Object.assign(guideRefs,{
 })
 const studyTabs=(n,items,i)=>'<div class="g-picks ma-tabs">'+items.map((item,j)=>guideLink(n,j,guideT(item.name),j===i?'chosen':'')).join('')+'</div>'
 const maFmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})
-const maNext=(path,cn,eng)=>'<a href="'+langPath(path)+'">'+t(cn,eng)+' →</a>'
+const maNext=(path,cn,eng)=>'<a href="'+langPath(path)+'">'+t(cn,eng)+'</a>'
 const flowCases=[
  {name:['国际收支','Balance of payments'],heading:['出口商收到美元，为什么也算对外投资？','Why does an export create a foreign asset?'],
  desc:['甲国公司向美国客户出口货物。客户用本国存款支付，出口商把美元留在美国银行。','A firm in economy A exports goods to a US customer, who pays from a domestic account. The exporter leaves the dollars at a US bank.'],

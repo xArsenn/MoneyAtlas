@@ -1,6 +1,5 @@
 [English](README.md) · **简体中文**
 
-![MoneyAtlas](assets/masthead.webp)
 
 # MoneyAtlas 货币与资金运行图鉴
 

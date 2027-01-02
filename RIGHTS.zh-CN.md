@@ -12,11 +12,5 @@
 
 > 改编自 xArsenn 与 MoneyAtlas 贡献者的[《案例 01》](https://github.com/xArsenn/MoneyAtlas/blob/main/cases/wire.zh-CN.md)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本次改编删节了部分说明，并翻译了标题。
 
-## 图像登记
 
-| 文件 | 来源与用途 |
-| --- | --- |
-| assets/masthead.webp | 以选定的几何徽章为参考，由 AI 生成的横版衍生图。用于 README 和网站导航。 |
-| assets/plate.webp | 原型阶段由 AI 生成的深圳与纽约概念图，用作案例插画。 |
-
-离线版嵌入相同材料，授权范围保持一致。
+现版仅使用原创文字、数据表和程序绘制的示意图。引用机构和系统名称仅为说明业务。未随项目分发第三方图像。

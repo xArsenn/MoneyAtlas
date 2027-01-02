@@ -1,6 +1,6 @@
 // One payment, selected changes on separate ledgers. All values in US cents.
 const wire = {
-  amount: 10_000_000,
+  amount: labBook.invoice.due * 100,
   changes: [
     [{account: 1, delta: 0}],
     [{account: 1, delta: -1}],

@@ -44,7 +44,7 @@ function simulate(k,x){
   }
 }
 const pretty=n=>n.toLocaleString('en-US',{maximumFractionDigits:2})
-const linkOut=(label,url)=>'<a href="'+url+'" target="_blank" rel="noopener">'+label+' ↗</a>'
+const linkOut=(label,url)=>'<a href="'+url+'" target="_blank" rel="noopener">'+label+'</a>'
 const switcher=(label,fn,on)=>'<button aria-pressed="'+on+'" onclick="'+fn+'">'+label+'</button>'
 function lesson(i){chapter=i;go(8)}
 function diagramRows(labels,values){
@@ -120,7 +120,7 @@ function atlasMap(){
  M340 103L345 91 359 90 353 74 370 66 371 51 404 34 422 43 458 44 485 32 528 29 550 39 595 30 647 43 681 39 713 56 671 79 653 69 633 98 616 104 603 130 580 138 566 163 553 148 538 138 513 163 499 136 472 129 450 143 426 115 399 102 376 99 363 89 355 102Z
  M341 61L352 70 348 82 338 80Z M639 92L644 105 632 117 628 112Z M551 169L576 182 595 191 575 191Z M586 162L598 151 608 173 590 176Z M625 170L660 174 664 189 636 183Z
  M586 222L609 211 619 196 640 200 650 214 657 202 671 230 662 253 642 261 622 246 592 251Z M696 248L703 259 689 274 682 271Z M451 214L460 206 453 231 446 236Z"/>
- </svg>`+visible.map(pin).join('')+'</div><div class="choices places">'+visible.map(i=>switcher((i+1)+' · '+rails[i][0],'rail='+i+';draw()',i===rail)).join('')+'</div>'+railCard(rail)+btn(t('加入系统对比','Compare systems')+' →','second=rail===0?3:0;lesson(2)','backlab')
+ </svg>`+visible.map(pin).join('')+'</div><div class="choices places">'+visible.map(i=>switcher((i+1)+' · '+rails[i][0],'rail='+i+';draw()',i===rail)).join('')+'</div>'+railCard(rail)+btn(t('加入系统对比','Compare systems'),'second=rail===0?3:0;lesson(2)','backlab')
 }
 function chooseFilter(i){filter=i;if(i!==-1)rail=rails.findIndex(r=>r[6]===i);draw()}
 function renderStudy(){
@@ -130,7 +130,7 @@ function renderStudy(){
  const body=i===6?atlasMap():i===5?digitalMoney():i===2?compareRails():exercise()
  $('main').innerHTML='<article class="study"><small>MONEYATLAS　 /　 '+t('货币与金融体系','MONEY & FINANCIAL SYSTEMS')+'</small><div class="choices chapters">'+course.map((a,j)=>switcher(t(a[2],a[3]),'lesson('+j+')',j===i)).join('')+'</div><h2>'+t(...course[i])+'</h2>'+body+
  '<div class="notes">'+t('教学模拟 · 参考资料待复核','Illustrative models · References pending review')+'　'+links.map((a,j)=>j%2?'':linkOut(a,links[j+1])).join('　')+'</div>'+
- '<div class="nextstudy">'+btn('← '+t('首页','Home'),'go(0)')+btn(t(...course[(i+1)%7].slice(2))+' →','lesson('+((i+1)%7)+')')+'</div></article>'
+ '<div class="nextstudy">'+btn(''+t('首页','Home'),'go(0)')+btn(t(...course[(i+1)%7].slice(2)),'lesson('+((i+1)%7)+')')+'</div></article>'
  if(i===6) mountGlobe()
  if(nums[i].length)refreshStudy()
 }

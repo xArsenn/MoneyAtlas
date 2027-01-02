@@ -1,0 +1,10 @@
+{
+  "invoice": "US-073",
+  "face": 120000,
+  "advance": 20000,
+  "buyer": 125000,
+  "nostro": 180000,
+  "sendingReserve": 260000,
+  "receivingReserve": 40000,
+  "seller": 5000
+}

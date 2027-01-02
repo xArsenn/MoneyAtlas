@@ -22,7 +22,7 @@ function transferSteps(){
  return [
  ['debit',t('汇出行','Sender bank'),t('付款人存款','Payer deposit')+' −'+from+' '+money(trip.sum)+' · '+t('另扣手续费','Plus fee')+' '+from+' 10'],
  ...(from===to?[]:[['fx',t('换汇','FX'),from+' '+money(trip.sum)+' → '+net+t('（含方案 A 加价）',' (plan A spread included)')]]),
- ['message',t('指令','Message'),cityName(trip.src)+' → '+cityName(trip.dst)+t(' · 虚线传递付款指令，尚未结算。',' · Dashed line carries instructions only. Settlement pending.')],
+ ['message',t('指令','Message'),cityName(trip.src)+' → '+cityName(trip.dst)+t(' · 传递付款信息',' · Payment details')],
  ['nostro',t('代理行','Agent'),t('代理行扣减汇出行的存放款项','Sender bank’s deposit at agent')+' −'+net],
  ['settle',system,t('结算账户变动 · 代理行 −','Settlement accounts · Agent −')+net+t('，收款行 +',' · Receiving bank +')+net],
  ['credit',t('收款行','Receiver'),t('收款人存款 +','Beneficiary deposit +')+net+t(' · 已入账',' · Credited')]
@@ -30,7 +30,7 @@ function transferSteps(){
 }
 function globeMarkup(){
  return '<div class="earth"><canvas width="960" height="840" tabindex="0" aria-label="'+t('拖动或用方向键旋转，点击城市设置收款地','Drag or use arrow keys to rotate. Select a destination pin.')+'"></canvas><div class="flowBox"></div><div class="earthbar">'+
- ['−','＋','◎','⛶'].map((v,i)=>'<button title="'+[t('缩小','Zoom out'),t('放大','Zoom in'),t('定位航线','Recenter'),t('全屏','Fullscreen')][i]+'">'+v+'</button>').join('')+'</div><a class="routeTag" href="'+langPath('globe')+'"></a></div>'
+ [t('缩小','Zoom out'),t('放大','Zoom in'),t('居中','Center'),t('全屏','Full screen')].map((v,i)=>'<button title="'+[t('缩小','Zoom out'),t('放大','Zoom in'),t('定位航线','Recenter'),t('全屏','Fullscreen')][i]+'">'+v+'</button>').join('')+'</div><a class="routeTag" href="'+langPath('globe')+'"></a></div>'
 }
 function tripSelectors(){
  return '<div class="ix-inputs">'+['src','dst','ccy'].map((key,i)=>'<label>'+[t('汇出地','From'),t('收款地','To'),t('汇出币种','Pay in')][i]+'<select data-trip="'+key+'">'+cities.map((v,j)=>'<option value="'+j+'" '+(j===trip[key]?'selected':'')+'>'+(i===2?rails[j][1]:choose(v))+'</option>').join('')+'</select></label>').join('')+
@@ -47,7 +47,7 @@ function quoteTrip(){
 function mountEarth(){
  const panel=$('.earth'),canvas=panel.querySelector('canvas'),ctx=canvas.getContext('2d'),rad=Math.PI/180
  if(!ctx)return
- let scale=1,ids=cities.map((_,i)=>i),phase=0,moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false
+ let scale=1,ids=cities.map((_,i)=>i)
  const {sin,cos,atan2,asin,hypot}=Math
  const unit=(a,b)=>[sin(a*rad)*cos(b*rad),sin(b*rad),cos(a*rad)*cos(b*rad)]
  const points=cities.map(r=>unit(r[2],r[3]))
@@ -69,23 +69,8 @@ function mountEarth(){
    lon=atan2(x,z);lat=asin(y)
    paint()
  }
- const box=panel.querySelector('.flowBox'),reduced=!moving
- let step=0,steps=[],running=!reduced
- function showStep(n){
-  step=n;phase=running?0:1
-  const [kind,title,detail]=steps[n]
-  box.innerHTML='<div class="flowTabs">'+steps.map((row,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===n)+'">'+row[1]+'</button>').join('')+'</div><div class="flowText"><b>'+ (n+1)+' / '+steps.length+' · '+title+'</b>　'+detail+'</div><div class="flowFoot"><small>'+t('方案 A 模拟 · 假设汇出行在目的地代理行备有当地币种，双方银行直接参与当地结算。','Plan A example · Prefunded local account. Agent and receiving bank settle directly.')+'</small><button data-toggle>'+ (running?t('暂停','Pause'):step===steps.length-1?t('重看','Replay'):t('继续','Resume'))+'</button></div>'
-  paint()
- }
- box.onclick=e=>{
-  if(e.target.hasAttribute('data-step')){running=false;showStep(+e.target.dataset.step)}
-  if(e.target.hasAttribute('data-toggle')){
-   const replay=!running&&step===steps.length-1,old=phase
-   running=!running;showStep(replay?0:step)
-   if(!replay)phase=old
-   paint()
-  }
- }
+ const box=panel.querySelector('.flowBox')
+ if(page===0)panel.closest('.banknote').after(box)
  function paint(){
    const c=cos(lon),s=sin(lon),h=sin(lat),k=cos(lat)
    function project([x,y,z],r=349){
@@ -112,15 +97,8 @@ function mountEarth(){
    ctx.fillStyle='#bdd5b2'
    for(const p of globeDots){const [x,y,z]=project(p);if(z>0)ctx.fillRect(x-2,y-2,4,4)}
    const flight=t=>project(arc(t),349+54*sin(t*Math.PI))
-   const kind=steps[step]?.[0],progress=Math.min(1,phase*1.45)
    ctx.setLineDash([10,10])
-   line(flight,100,'#ffffff70',3)
-   if(['message','nostro','settle','credit'].includes(kind)){
-    const end=kind==='message'?progress:1
-    line(t=>flight(t*end),100,'#e2ffff',4)
-    const [x,y,z]=flight(end)
-    if(kind==='message'&&z>=0)circle(x,y,10,'#ffffff')
-   }
+   line(flight,120,'#e2ffff',4)
    ctx.setLineDash([])
    hits=[]
    for(const i of ids.sort((i,j)=>Number(i===trip.dst||i===trip.src)-Number(j===trip.dst||j===trip.src))){
@@ -128,28 +106,12 @@ function mountEarth(){
     const key=i===trip.src||i===trip.dst
     hits.unshift([x,y,i]);circle(x,y,key?16:10,'#123334');circle(x,y,key?11:7,key?'#ffd285':'#fffbe7')
     if(key){
-     if(i===(['debit','fx'].includes(kind)?trip.src:trip.dst)){
-      ctx.beginPath();ctx.arc(x,y,25+9*progress,0,Math.PI*2);ctx.strokeStyle='#ffce74';ctx.lineWidth=4;ctx.stroke()
-     }
      ctx.font='bold 26px system-ui';ctx.textAlign=x>480?'right':'left'
      const dx=x+(x>480?-16:16)
      ctx.lineWidth=6;ctx.strokeStyle='#0c3334';ctx.strokeText(cityName(i),dx,y-16)
      ctx.fillStyle='#fff8db';ctx.fillText(cityName(i),dx,y-16)
     }
    }
-   if(!kind)return
-   ctx.setTransform(1,0,0,1,0,0)
-   ctx.fillStyle='#052d30f5';ctx.fillRect(62,553,836,156)
-   const names=[t('代理行','Agent'),trip.dst===0?'Fedwire':t('当地结算','Settlement'),t('收款行','Bank'),t('收款人','Payee')]
-   const pos=kind==='credit'?2+progress:kind==='settle'?2*progress:kind==='nostro'?0:-1
-   ctx.textAlign='center';ctx.font='bold 28px system-ui'
-   ctx.fillStyle='#f9dfac';ctx.fillText(cityName(trip.dst)+' · '+t('本地账簿','Local books')+' · '+rails[trip.dst][1]+' '+money(quoteTrip()[0][2]),480,593,800)
-   ctx.fillStyle='#60857d';ctx.fillRect(174,623,612,4)
-   if(pos>=0){ctx.fillStyle='#ffd281';ctx.fillRect(174,622,204*pos,6);circle(174+204*pos,625,13,'#fff2bd')}
-   names.forEach((name,i)=>{
-    const x=174+i*204,col=i<=pos?'#ffda8e':'#c0d4ce'
-    circle(x,625,8,col);ctx.fillStyle=col;ctx.fillText(name,x,680,195)
-   })
  }
  function update(key,v){
   if(key==='src'&&v===trip.dst)trip.dst=trip.src
@@ -159,13 +121,13 @@ function mountEarth(){
   report()
  }
  function report(){
-  steps=transferSteps();running=!reduced;showStep(0)
+  box.innerHTML='<div class="flow-caption">'+t('模拟账务 · 另收 10 单位汇出币手续费，假设目的地已有代理行存款。','Illustrative ledger · 10 extra in sending currency. Assumes local prefunding.')+'</div><div class="route-books">'+transferSteps().map((row,i)=>'<div><b>0'+(i+1)+'　'+row[1]+'</b><span>'+row[2]+'</span></div>').join('')+'</div>'
   const target=rails[trip.dst],from=rails[trip.ccy][1],to=target[1]
   const label=cityName(trip.src)+' → '+cityName(trip.dst)
-  $('.routeTag').textContent=label+'  ·  '+from+' '+money(trip.sum)+' ↗'
+  $('.routeTag').textContent=label+'  ·  '+from+' '+money(trip.sum)+''
   if($('#route-title'))$('#route-title').textContent=t('从'+cityName(trip.src)+'汇到'+cityName(trip.dst),'From '+cityName(trip.src)+' to '+cityName(trip.dst))
   if(!$('#quote'))return
-  $('#quote').innerHTML='<p>'+label+' · '+t('目的地系统示例','Local system example')+' <a href="'+langPath('systems/15/'+(trip.dst+1))+'">'+target[0]+' ↗</a></p><p>'+target[en?8:7]+'</p><small>'+t('虚构报价，费用另付。虚线为报文，金线为当地记账顺序，实际路径依银行安排而定。','Fictional quotes with fees on top. Dashes show messages, gold shows local entries. Actual routes vary.')+'</small><table><thead><tr>'+[t('方案','Plan'),t('费','Fee'),t('加价','Markup'),t('支出','Debit')+' '+from,t('到账','Credit')+' '+to].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+quoteTrip().map(([fee,m,net,cost],i)=>'<tr><td>'+('AB'[i])+'</td><td>'+fee+'</td><td>'+Math.round(m*10000)+' bp</td><td>'+money(cost)+'</td><td>'+money(net)+'</td></tr>').join('')+'</tbody></table>'
+  $('#quote').innerHTML='<p>'+label+' · '+t('目的地系统示例','Local system example')+' <a href="'+langPath('systems/15/'+(trip.dst+1))+'">'+target[0]+'</a></p><p>'+target[en?8:7]+'</p><small>'+t('虚构报价，费用另付。虚线为报文，金线为当地记账顺序，实际路径依银行安排而定。','Fictional quotes with fees on top. Dashes show messages, gold shows local entries. Actual routes vary.')+'</small><table><thead><tr>'+[t('方案','Plan'),t('费','Fee'),t('加价','Markup'),t('支出','Debit')+' '+from,t('到账','Credit')+' '+to].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+quoteTrip().map(([fee,m,net,cost],i)=>'<tr><td>'+('AB'[i])+'</td><td>'+fee+'</td><td>'+Math.round(m*10000)+' bp</td><td>'+money(cost)+'</td><td>'+money(net)+'</td></tr>').join('')+'</tbody></table>'
  }
  document.querySelectorAll('[data-trip]').forEach(el=>el.oninput=()=>{
   if(!el.value||!el.checkValidity()){el.reportValidity();return}
@@ -183,28 +145,10 @@ function mountEarth(){
  }
  if($('#cutoff'))$('#cutoff').oninput=e=>{if(e.target.value&&e.target.checkValidity()){trip.cut=+e.target.value;clocks()}}
  center();report();clocks()
- let last=0,minute=Date.now()
- function tick(now){
-  if(!canvas.isConnected)return
-  if(now-last>45&&!document.hidden){
-   if(running&&!drag){
-    phase+=Math.min(120,now-last)/4500
-    if(phase>=1){
-     if(step===steps.length-1){running=false;showStep(step)}
-     else showStep(step+1)
-    }
-    if(moving&&!hover)lon+=.00036*cos((step+phase)*Math.PI)
-    paint()
-   }
-   if(Date.now()-minute>=30000){minute=Date.now();clocks()}
-   last=now
-  }
-  requestAnimationFrame(tick)
- }
- requestAnimationFrame(tick)
- canvas.onpointerenter=()=>hover=true
- canvas.onpointerleave=()=>hover=false
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,lon,lat];moving=false}
+ if($('#clocks'))setTimeout(function refreshClock(){
+  if(canvas.isConnected){clocks();setTimeout(refreshClock,30000)}
+ },30000)
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,lon,lat]}
  canvas.onpointermove=e=>{if(!drag)return;lon=drag[2]-(e.clientX-drag[0])*.006;lat=Math.max(-1.5,Math.min(1.5,drag[3]+(e.clientY-drag[1])*.006));paint()}
  canvas.onpointercancel=()=>drag=null
  canvas.onpointerup=e=>{
@@ -220,10 +164,10 @@ function mountEarth(){
   const [x,y,z]=arc(t),d=x*sin(lon)+z*cos(lon),r=349+54*sin(t*Math.PI)
   return [480+r*(x*cos(lon)-z*sin(lon)),420-r*(y*cos(lat)-d*sin(lat)),y*sin(lat)+d*cos(lat)]
  }
- canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();moving=false;lon+=e.key==='ArrowRight'?.15:e.key==='ArrowLeft'?-.15:0;lat=Math.min(1.5,Math.max(-1.5,lat+(e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0)));paint()}
+ canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();lon+=e.key==='ArrowRight'?.15:e.key==='ArrowLeft'?-.15:0;lat=Math.min(1.5,Math.max(-1.5,lat+(e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0)));paint()}
  panel.querySelectorAll('.earthbar button').forEach((el,i)=>el.onclick=()=>{
   if(i===3){if(document.fullscreenElement)document.exitFullscreen();else if(panel.requestFullscreen)panel.requestFullscreen().catch(()=>panel.classList.toggle('wide'));else panel.classList.toggle('wide');return}
-  if(i===2){scale=1;moving=!matchMedia('(prefers-reduced-motion: reduce)').matches;center()}
+  if(i===2){scale=1;center()}
   else scale=Math.max(.74,Math.min(2,scale+(i?1:-1)*.15))
   paint()
  })
@@ -270,7 +214,7 @@ function updateModel(){
  $('#curve svg').onpointerdown=e=>{const r=e.currentTarget.getBoundingClientRect(),el=$('.ix-paper input');el.value=a+((e.clientX-r.left)/r.width*600-10)/580*(b-a);updateModel()}
 }
 function historyTrail(){
- return '<div class="ix-wrap">'+ixNav()+'<h1>'+choose(ixTitles[3])+'</h1>'+moneyEras.map(([date,name,q,body],i)=>'<details class="ix-era" '+(!i?'open':'')+'><summary>'+guideT(date)+'　'+guideT(name)+'</summary><h2>'+guideT(q)+'</h2><p>'+guideT(body)+'</p><a href="'+langPath('guide/18/'+(i+1))+'">'+t('阅读专题','Explore')+' →</a></details>').join('')+'</div>'
+ return '<div class="ix-wrap">'+ixNav()+'<h1>'+choose(ixTitles[3])+'</h1>'+moneyEras.map(([date,name,q,body],i)=>'<details class="ix-era" '+(!i?'open':'')+'><summary>'+guideT(date)+'　'+guideT(name)+'</summary><h2>'+guideT(q)+'</h2><p>'+guideT(body)+'</p><a href="'+langPath('guide/18/'+(i+1))+'">'+t('阅读专题','Explore')+'</a></details>').join('')+'</div>'
 }
 function wireScroll(labels){
  const parts=[...document.querySelectorAll('.story-part')]
@@ -298,7 +242,7 @@ function ixQuick(){
  function show(){
   const prev=[findText,group];findText=input.value;group=0
   const matches=ranked().slice(0,7);[findText,group]=prev
-  results.innerHTML=matches.map(r=>'<a href="'+langPath(r.target)+'">'+choose(r.names)+' ↗</a>').join('')||t('没有匹配结果','No results')
+  results.innerHTML=matches.map(r=>'<a href="'+langPath(r.target)+'">'+choose(r.names)+'</a>').join('')||t('没有匹配结果','No results')
  }
  input.oninput=show
  dialog.querySelector('form').onsubmit=e=>{e.preventDefault();results.querySelector('a')?.click()}
@@ -347,7 +291,7 @@ function ixDecorate(){
    bar.prepend(search)
    Array.from(table.tHead.rows[0].cells).forEach((cell,i)=>{
     const sort=document.createElement('button')
-    sort.textContent='↕';sort.title=t('排序','Sort')+' '+cell.textContent
+    sort.textContent=t('排序','Sort');sort.title=t('排序','Sort')+' '+cell.textContent
     let dir=1
     sort.onclick=()=>{
      const value=r=>r.cells[i]?.textContent.replace(/,/g,'').trim()||''
@@ -368,7 +312,7 @@ function ixStart(){
  window.addEventListener('scroll',update,{passive:true})
  const dock=document.createElement('div');dock.className='ix-dock';document.body.append(dock)
  function refresh(){
-  dock.innerHTML='<button aria-label="'+t('日夜模式','Theme')+'">◐</button><button>'+t('分享','Share')+'</button><button aria-label="'+t('回到顶部','Back to top')+'">↑</button>'
+  dock.innerHTML='<button aria-label="'+t('日夜模式','Theme')+'">'+t('日夜','Theme')+'</button><button>'+t('分享','Share')+'</button><button aria-label="'+t('回到顶部','Back to top')+'">'+t('顶部','Top')+'</button>'
   dock.firstChild.onclick=()=>{const dark=document.documentElement.classList.toggle('ix-dark');try{localStorage.setItem('ma-dark',String(dark))}catch{}}
   dock.lastChild.onclick=()=>scrollTo(0,0)
   dock.children[1].onclick=async()=>{

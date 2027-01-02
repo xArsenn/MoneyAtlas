@@ -52,9 +52,9 @@ function displayMarket(code){
  detail.innerHTML='<small>'+m[0]+'　/　'+t('市场速查','Market profile')+'</small><h3>'+t(m[1],m[2])+'</h3>'+(extra?'<p>'+choose(extra.lead)+'</p>'+fieldLink(marketStudy(code)):'')+records.map(row=>{
   const [id,,,ccy,network,body,ref,pin,cn,eng]=row
   const text=ref==='sepa'?t('在 SEPA 地理范围内。EUR 为该方案的支付币种。办理前仍需核实双方银行的具体方案和可达性。','Within SEPA’s geographic scope. EUR is the scheme currency. Verify the exact scheme and reachability with both providers.'):t(cn,eng)
-  const open=Number.isInteger(pin)?'<a href="'+langPath('systems/15/'+(pin+1))+'">'+t('在地图中查看','View on globe')+' ↗</a>':''
+  const open=Number.isInteger(pin)?'<a href="'+langPath('systems/15/'+(pin+1))+'">'+t('在地图中查看','View on globe')+'</a>':''
   const p=id==='US'?3:id==='CN'?1:ref==='sepa'?2:null
-  return '<div class="g-record"><strong>'+network+' · '+ccy+'</strong><p>'+text+'</p>'+evidence(ref)+'<div class="g-refs">'+open+(p===null?'':btn(t('比较','Compare')+' '+paymentLayers[p][0]+' →','selectLayer('+p+')'))+'</div></div>'
+  return '<div class="g-record"><strong>'+network+' · '+ccy+'</strong><p>'+text+'</p>'+evidence(ref)+'<div class="g-refs">'+open+(p===null?'':btn(t('比较','Compare')+' '+paymentLayers[p][0],'selectLayer('+p+')'))+'</div></div>'
  }).join('')
  document.querySelectorAll('.g-list button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===code)))
 }
@@ -91,7 +91,7 @@ function drawLayers(right=true){
 }
 function directoryView(i){
  return `<div class="g-catalogue"><section><label for="g-search">${t('查市场、支付系统或机构','Find a market, system or institution')} <span id="g-total" role="status"></span></label>
- <div class="g-search">${magnifier()}<input id="g-search" type="search" placeholder="${t('试试香港、SGD、英格兰银行','Try Hong Kong, SGD, Bank of England')}" oninput="directoryQuery=this.value;listMarkets()"><button onclick="directoryQuery='';document.getElementById('g-search').value='';listMarkets()">${t('重置','Reset')}</button></div>
+ <div class="g-search"><input id="g-search" type="search" placeholder="${t('试试香港、SGD、英格兰银行','Try Hong Kong, SGD, Bank of England')}" oninput="directoryQuery=this.value;listMarkets()"><button onclick="directoryQuery='';document.getElementById('g-search').value='';listMarkets()">${t('重置','Reset')}</button></div>
  <div class="g-list"></div></section><section id="g-market" aria-live="polite"></section></div>
  <p class="g-caption">${t('收录 41 个 SEPA 市场及另外 9 个市场的支付实例。币种按方案列示。具体费用、时限及开户条件请向办理机构核实。','Includes 41 SEPA markets and examples in nine additional markets. Currencies refer to schemes. Check fees, timing and eligibility with the provider.')}</p>
  <h2 class="g-sub">${t('四种支付安排，各自做什么？','What do these four arrangements do?')}</h2>

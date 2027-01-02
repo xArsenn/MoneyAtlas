@@ -81,7 +81,7 @@ async function run(){
    await p.waitForSelector('.stage')
    await p.click('.ma-further')
    await p.waitForSelector('.ma-steps')
-   await p.click('.logo')
+   await p.click('.start-link')
    await p.click('.ma-cover button')
    await p.waitForSelector('.match')
    assert.equal(await p.locator('.match').count(),12)

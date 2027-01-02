@@ -16,8 +16,8 @@ const en=lang==='en', i=en?1:0
 const old=essays.find(a=>slug==='read-'+a.id)
 const render=runInNewContext(readFileSync('src/reading/field.js','utf8')+'\nrenderField',{handbook:book,bookSources:sources,domains})
 const {title,description,url,other,host}=pageInfo(lang,slug,old||book[slug])
-const chapter=runInNewContext(['manualdata','manual'].map(n=>readFileSync('src/reading/'+n+'.js','utf8')).join('\n')+'\nmanualChapter')(slug,en)
-const supplement=chapter?'<link rel="stylesheet" href="../../src/styles/manual.css?v=4102"><script defer src="../../src/reading/manual.js?v=4102"></script>'+chapter:''
+const chapter=runInNewContext(['labdata','labs','manualdata','manual'].map(n=>readFileSync('src/reading/'+n+'.js','utf8')).join('\n')+'\n;(k,e)=>labPage(k,e,true)+manualChapter(k,e)')(slug,en)
+const supplement=chapter?'<link rel="stylesheet" href="../../src/styles/manual.css?v=5001"><script defer src="../../src/reading/labdata.js?v=5001"></script><script defer src="../../src/reading/labs.js?v=5001"></script><script defer src="../../src/reading/manual.js?v=5001"></script>'+chapter:''
 const path='../../#/'+lang+'/'
 ---
 <!doctype html>
@@ -28,16 +28,16 @@ const path='../../#/'+lang+'/'
 <meta name="description" content={description}/><link rel="canonical" href={url}/>
 <link rel="alternate" hreflang="zh" href={host+'zh/'+slug+'/'}/>
 <link rel="alternate" hreflang="en" href={host+'en/'+slug+'/'}/>
-<meta property="og:type" content="article"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:image" content={host+'assets/masthead.webp'}/>
-<link is:inline rel="stylesheet" href="../../src/styles/practice.css?v=3001"/>
+<meta property="og:type" content="article"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/>
+<link is:inline rel="stylesheet" href="../../src/styles/practice.css?v=5001"/>
 <style is:global>
 body{background:#f8f7f1;color:#133738;margin:auto;padding:0 5%}header,footer{max-width:850px;margin:auto;border-block:1px solid #a28b73;display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap;padding:15px 0}a{color:#833f23}header a:first-child{font:bold 23px Georgia;color:#103b3a;text-decoration:none}
-</style></head>
-<body><header><a href={path+'home'}>MoneyAtlas</a><a href={path+'tasks'}>{en?'Scenarios':'业务场景'}</a><a href={path+'explore'}>{en?'Search':'搜索'}</a><a href={'../../'+other+'/'+slug+'/'}>{en?'中文':'English'}</a></header>
+</style><link is:inline rel="stylesheet" href="../../src/styles/journal.css?v=5001"/></head>
+<body class="standalone"><header><a href={path+'home'}>{en?'Home':'首页'}</a><a href={path+'tasks'}>{en?'Scenarios':'业务场景'}</a><a href={path+'explore'}>{en?'Search':'搜索'}</a><a href={'../../'+other+'/'+slug+'/'}>{en?'中文':'English'}</a></header>
 <main data-pagefind-body>
 {old?<article class="fieldbook"><small>{old.name[i]}</small><h1>{title}</h1><p class="standfirst">{description}</p>
-{old.body.map(r=>r[i].startsWith('#')?<h2>{r[i].slice(1)}</h2>:r[i].startsWith('@')?<a href={path+'read/'+old.id}>{en?'Open interactive figure':'打开交互图表'} ↗</a>:<p>{r[i].replace(/^!/,'')}</p>)}
-<h2>{old.ask[i]}</h2><p>{old.answer[i]}</p><aside>{en?'Sources · review pending':'参考资料 · 待逐条复核'}{old.refs.map(k=><div><a href={citations[k][1]}>{citations[k][0]} ↗</a></div>)}</aside>
-<a class="fieldlink" href={path+old.related}>{en?'Related exercise':'相关练习'} →</a></article>:<Fragment set:html={render(slug,en,'../../')}/>}
-<Fragment set:html={supplement}/></main>
-<footer><a href={path+'home'}>MoneyAtlas</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><a href="https://github.com/xArsenn/MoneyAtlas">GitHub ↗</a></footer></body></html>
+{old.body.map(r=>r[i].startsWith('#')?<h2>{r[i].slice(1)}</h2>:r[i].startsWith('@')?<a href={path+'read/'+old.id}>{en?'Open interactive figure':'打开交互图表'}</a>:<p>{r[i].replace(/^!/,'')}</p>)}
+<h2>{old.ask[i]}</h2><p>{old.answer[i]}</p><Fragment set:html={supplement}/><aside>{en?'Sources · review pending':'参考资料 · 待逐条复核'}{old.refs.map(k=><div><a href={citations[k][1]}>{citations[k][0]}</a></div>)}</aside>
+<a class="fieldlink" href={path+old.related}>{en?'Related exercise':'相关练习'}</a></article>:<Fragment set:html={render(slug,en,'../../',supplement)}/>}
+</main>
+<footer><a href={path+'home'}>{en?'Home':'首页'}</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><a href="https://github.com/xArsenn/MoneyAtlas">GitHub</a></footer></body></html>

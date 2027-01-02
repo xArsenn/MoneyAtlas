@@ -97,11 +97,11 @@ function renderLedger(){
     ${dataPanel('ledger')}
     <details id="allbooks"><summary>${t('核对全部账簿','Verify every ledger')} · ${books.filter(r=>r.balanced).length}/5</summary>
     <table><thead><tr><th>${t('主体','Entity')}</th><th>${t('借方','Debits')}</th><th>${t('贷方','Credits')}</th><th>${t('是否平衡','Balanced')}</th></tr></thead>
-    <tbody>${books.map(book=>`<tr><th>${label(book.name)}</th><td>${fmt(book.debit)}</td><td>${fmt(book.credit)}</td><td>${book.balanced?'✓':'×'}</td></tr>`).join('')}</tbody></table>
+    <tbody>${books.map(book=>`<tr><th>${label(book.name)}</th><td>${fmt(book.debit)}</td><td>${fmt(book.credit)}</td><td>${book.balanced?t('平衡','Balanced'):t('不平','Unbalanced')}</td></tr>`).join('')}</tbody></table>
     <p>${t('逐一核验借贷合计和期初、期末会计恒等式。零发生额表示该主体未参与。不同主体的借贷发生额不能相加当作支付金额。','Each check covers equal debits and credits and both balance sheets. Zero means no posting. Do not add entries across entities to measure the payment.')}</p></details>
     <details id="labmodel"><summary>${t('模拟假设与资料','Assumptions and sources')}</summary>
     <p>${t('比较两个独立情景。供应商期初存款 10,000 美元随开户行变化，银行其他负债作相应调整，保持期初总额可比。假设债权债务已确认、两行直接参与 Fedwire、逐笔全额结算、款项均已入账，忽略手续费、净额清算及在途科目。','Two independent scenarios. The supplier’s opening $10,000 deposit moves with its bank choice. Other liabilities offset it to preserve opening totals. The invoice already exists. Both banks participate directly in Fedwire. Compare completed postings under gross settlement with no fees, netting or transit accounts.')}</p>
-    <a href="https://www.bis.org/publ/work1259.htm" target="_blank" rel="noopener">BIS · 1259 ↗</a>　<a href="https://www.federalreserve.gov/paymentsystems/fedfunds_about.htm" target="_blank" rel="noopener">Fedwire ↗</a></details>
+    <a href="https://www.bis.org/publ/work1259.htm" target="_blank" rel="noopener">BIS · 1259</a>　<a href="https://www.federalreserve.gov/paymentsystems/fedfunds_about.htm" target="_blank" rel="noopener">Fedwire</a></details>
   </section>`
   for(const id of open)document.getElementById(id).open=true
 }

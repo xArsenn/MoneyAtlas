@@ -1,17 +1,17 @@
 // Selected accounts only. A debit increases an asset or reduces a liability.
 // Each journal entry is [debit, credit] on the same institution's books.
 const caseAccounts = [
- ['A',0,125000,'买方存款','Buyer deposit'],
+ ['A',0,labBook.invoice.buyer,'买方存款','Buyer deposit'],
  ['A',0,0,'待付汇款','Transfer payable'],
- ['A',1,180000,'存放 C 款项','Deposit at C'],
- ['C',0,180000,'应付 A 存款','Deposit owed to A'],
+ ['A',1,labBook.invoice.nostro,'存放 C 款项','Deposit at C'],
+ ['C',0,labBook.invoice.nostro,'应付 A 存款','Deposit owed to A'],
  ['C',0,0,'待付汇款','Transfer payable'],
- ['C',1,260000,'准备金','Reserves'],
- ['Fed',0,260000,'应付 C 准备金','Reserves owed to C'],
- ['Fed',0,40000,'应付 B 准备金','Reserves owed to B'],
- ['B',1,40000,'准备金','Reserves'],
+ ['C',1,labBook.invoice.sendingReserve,'准备金','Reserves'],
+ ['Fed',0,labBook.invoice.sendingReserve,'应付 C 准备金','Reserves owed to C'],
+ ['Fed',0,labBook.invoice.receivingReserve,'应付 B 准备金','Reserves owed to B'],
+ ['B',1,labBook.invoice.receivingReserve,'准备金','Reserves'],
  ['B',0,0,'待分配来款','Funds to allocate'],
- ['B',0,5000,'卖方存款','Seller deposit']
+ ['B',0,labBook.invoice.seller,'卖方存款','Seller deposit']
 ]
 const caseJournal = [[],[[0,1]],[[1,2],[3,4]],[[4,5],[6,7],[8,9]],[[9,10]]]
 const caseEvents = [
@@ -27,8 +27,8 @@ function caseSnapshot(moment){
  const balances=caseAccounts.map(a=>a[2])
  for(const entries of caseJournal.slice(0,moment+1)){
   for(const [dr,cr] of entries){
-   balances[dr]+=caseAccounts[dr][1]?100000:-100000
-   balances[cr]+=caseAccounts[cr][1]?-100000:100000
+   balances[dr]+=caseAccounts[dr][1]?labBook.invoice.due:-labBook.invoice.due
+   balances[cr]+=caseAccounts[cr][1]?-labBook.invoice.due:labBook.invoice.due
   }
  }
  return balances

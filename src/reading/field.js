@@ -1,5 +1,5 @@
 // Shared by the offline reader and the static publisher.
-function renderField(slug,english,root=''){
+function renderField(slug,english,root='',supplement=''){
  const pick=(a,b)=>english?b:a, at=english?1:0
  const a=handbook[slug], path=root+'#/'+pick('zh','en')+'/'
  const body=a.body.slice()
@@ -12,35 +12,36 @@ function renderField(slug,english,root=''){
  <h1>${a.title[at]}</h1><p class="standfirst">${a.lead[at]}</p>
  ${a.table?'<table class="case-summary"><thead><tr>'+a.table[0].map(c=>'<th scope="col">'+c[at]+'</th>').join('')+'</tr></thead><tbody>'+a.table.slice(1).map(row=>'<tr><th scope="row">'+row[0][at]+'</th>'+row.slice(1).map(c=>'<td>'+c[at]+'</td>').join('')+'</tr>').join('')+'</tbody></table>':''}
  ${body.map((r,i)=>`<section id="part-${i+1}"><h2>${r[at]}</h2><p>${r[at+2]}</p></section>`).join('')}
- <aside><h2>${pick('依据与适用范围','Sources and scope')}</h2>
+ ${supplement}<aside><h2>${pick('依据与适用范围','Sources and scope')}</h2>
  <p>${pick('案例、金额和控制流程为教学假设。下列链接支持相关机制，日期为公开资料查阅日。银行产品、法律和会计适用性仍需经办行及专业人员复核。','Illustrative cases, amounts and controls. Dates indicate public source consultation. Confirm product terms and obtain professional review for legal and accounting treatment.')}</p>
- ${a.refs.map(k=>{const r=bookSources[k];return `<div><a href="${r.url}" target="_blank" rel="noopener">${r.name} ↗</a> · <time>${r.checked}</time></div>`}).join('')}</aside>
+ ${a.refs.map(k=>{const r=bookSources[k];return `<div><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a> · <time>${r.checked}</time></div>`}).join('')}</aside>
  <h2>${pick('相关问题','Related questions')}</h2>
- ${related.map(k=>`<a class="fieldlink" href="${root?'../'+k+'/':path+'field/'+k}">${handbook[k].title[at]} →</a>`).join('')}
- <a class="fieldlink" href="${path}tools">${pick('打开路径比较和对账工具','Compare routes and reconcile')} ↗</a>
+ ${related.map(k=>`<a class="fieldlink" href="${root?'../'+k+'/':path+'field/'+k}">${handbook[k].title[at]}</a>`).join('')}
+ <a class="fieldlink" href="${path}tools">${pick('打开路径比较和对账工具','Compare routes and reconcile')}</a>
  </article>`
 }
 let fieldSlug='coffee'
 function fieldLink(k,label){
- return `<a class="fieldlink" href="${langPath('field/'+k)}">${label||choose(handbook[k].title)} ↗</a>`
+ return `<a class="fieldlink" href="${langPath('field/'+k)}">${label||choose(handbook[k].title)}</a>`
 }
 function homePaths(){
  return `<div class="pathways">${[
  ['coffee','看懂一笔钱','Follow the money','30 元咖啡，扫码与拍卡','One coffee, QR or tap'],
  ['connect','解决一件事','Solve a problem','银企直连超时，能否重付？','Can I retry a timed-out payment?'],
  ['cn','了解一个市场','Explore a market','从中国的支付系统开始','Start with China’s payment systems']
- ].map(([k,z,e,d,f],i)=>`<a href="${langPath('field/'+k)}">${printMark(i)}<span><strong>${t(z,e)} ↗</strong>${t(d,f)}</span></a>`).join('')}</div>
- <div class="tasks">${[['de-cn','少到账','Short credit'],['us-cn','收美元','Collect USD'],['cn-de','付欧元','Pay EUR'],['trade','信用证','Credit letters'],['forecast','现金缺口','Cash gap'],['reconcile','对账','Reconcile']].map(([k,z,e])=>fieldLink(k,t(z,e))).join('')}<a href="${langPath('guide/20/1')}">${t('查看全部市场','All markets')} →</a></div>`
+ ].map(([k,z,e,d,f],i)=>`<a href="${langPath('field/'+k)}"><span><strong>${t(z,e)}</strong>${t(d,f)}</span></a>`).join('')}</div>
+ <div class="tasks">${[['de-cn','少到账','Short credit'],['us-cn','收美元','Collect USD'],['cn-de','付欧元','Pay EUR'],['trade','信用证','Credit letters'],['forecast','现金缺口','Cash gap'],['reconcile','对账','Reconcile']].map(([k,z,e])=>fieldLink(k,t(z,e))).join('')}<a href="${langPath('guide/20/1')}">${t('查看全部市场','All markets')}</a></div>`
 }
 function practiceIndex(){
  const paths=['read/2','guide/19/1','cards/1','business/1','read/5','wire/1','guide/20/1','read/9','systems/9','read/4','guide/25/1','library/1','read/10']
- return `<article class="fieldbook"><h1>${t('按业务场景阅读','Browse by task')}</h1>${domains.map((name,i)=>`<section><h2>${choose(name)}</h2>${Object.keys(handbook).filter(k=>handbook[k].domain===i).map(k=>fieldLink(k)).join('')}<a class="fieldlink" href="${langPath(paths[i])}">${t('图解与案例','Illustrated study')} →</a></section>`).join('')}</article>`
+ return `<article class="fieldbook"><h1>${t('按业务场景阅读','Browse by task')}</h1>${domains.map((name,i)=>`<section><h2>${choose(name)}</h2>${Object.keys(handbook).filter(k=>handbook[k].domain===i).map(k=>fieldLink(k)).join('')}<a class="fieldlink" href="${langPath(paths[i])}">${t('图解与案例','Illustrated study')}</a></section>`).join('')}</article>`
 }
 function updates(){
- return `<article class="fieldbook"><h1>${t('更新与校核','Changes and review')}</h1><h2>2027-01-01</h2><p>${t('深化 24 篇双语案例与市场指南，补充银行记账、资金缺口、报文追踪和异常处理。公开来源逐项记录，存量条目待复查。','Expanded 24 bilingual cases and market guides covering bank ledgers, liquidity gaps, tracing and recovery. Public references are dated individually. Legacy records await review.')}</p>${Object.values(bookSources).map(s=>`<div>${s.checked} · <a href="${s.url}">${s.name} ↗</a></div>`).join('')}<p><a href="https://github.com/xArsenn/MoneyAtlas/issues">${t('提交勘误，请勿包含账户信息','Report an error without account information')} ↗</a></p></article>`
+ return `<article class="fieldbook"><h1>${t('更新与校核','Changes and review')}</h1><h2>2027-01-02</h2><p>${t('新增 36 篇双语实务分析、账户关系比较、报文索引、清算与费用试算。教学模型使用假设数据。','Added 36 case notes, account comparisons, message index, settlement and fee models. Illustrative figures only.')}</p><h2>2027-01-01</h2><p>${t('深化 24 篇双语案例与市场指南，补充银行记账、资金缺口、报文追踪和异常处理。公开来源逐项记录，存量条目待复查。','Expanded 24 bilingual cases and market guides covering bank ledgers, liquidity gaps, tracing and recovery. Public references are dated individually. Legacy records await review.')}</p>${Object.values(bookSources).map(s=>`<div>${s.checked} · <a href="${s.url}">${s.name}</a></div>`).join('')}<p><a href="https://github.com/xArsenn/MoneyAtlas/issues">${t('提交勘误，请勿包含账户信息','Report an error without account information')}</a></p></article>`
 }
 function treasuryTools(){
  return `<article class="fieldbook"><h1>${t('财务工具','Treasury tools')}</h1>
+ ${deskIndex(en)}
  <div class="tasks"><a href="${langPath('ledger')}">${t('账簿实验室','Ledger lab')}</a><a href="${t('compare.html','compare-en.html')}">${t('汇款成本','Wire costs')}</a><a href="${langPath('guide/24/1')}">${t('计算练习','Calculators')}</a><a href="${langPath('routes')}">${t('路径目录','Routes')}</a></div>
  <h2>${t('比较跨境路径','Compare payment routes')}</h2><form id="routecheck" oninput="refreshTools()" onsubmit="event.preventDefault()">
  <label>${t('收付方向','Direction')}<select id="corridor">${['cn-us','us-cn','cn-de','de-cn'].map((k,i)=>`<option value="${k}">${['CN → US','US → CN','CN → DE','DE → CN'][i]}</option>`).join('')}</select></label>

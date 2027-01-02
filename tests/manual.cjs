@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict')
 const read=p=>fs.readFileSync(p,'utf8')
-const [chapter,calc,keys]=vm.runInNewContext(['manualdata','manual'].map(n=>read('src/reading/'+n+'.js')).join('\n')+'\n;[manualChapter,manualCalc,Object.keys(manualData.cases)]')
+const [chapter,calc,keys]=vm.runInNewContext(['labdata','manualdata','manual'].map(n=>read('src/reading/'+n+'.js')).join('\n')+'\n;[manualChapter,manualCalc,Object.keys(manualData.cases)]')
 assert.equal(keys.length,20)
 for(const en of [false,true]){
  for(const k of [...keys,'cn-us','read-1']){

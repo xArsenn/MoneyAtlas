@@ -25,7 +25,7 @@ const caseCitations={
 }
 function citeCase(key){
  const [name,url]=citedPages[key]||guideRefs[key]
- return `<li><a target="_blank" rel="noopener noreferrer" href="${url}">${name} · ${guideT(caseCitations[key])} ↗</a></li>`
+ return `<li><a target="_blank" rel="noopener noreferrer" href="${url}">${name} · ${guideT(caseCitations[key])}</a></li>`
 }
 const studyNumber=n=>String(n).padStart(2,'0')
 function chooseStudy(id){
@@ -38,11 +38,11 @@ function studyLink(){
  const filmsToRead=[2,3,1,6,5,9,4,3]
  const pick={1:1,2:1,3:5,4:6,5:12,6:2,7:3,8:[2,3,1,4,9,11,12][chapter],10:guideReads[guideNo-18]?.[guideItem],11:filmsToRead[film],12:filmsToRead[sceneId]}
  const r=readings[(pick[page]||1)-1]
- return `<a class="ma-further" href="${langPath('read/'+r.id)}"><small>${t('深入阅读','In depth')}　/　${studyNumber(r.id)}</small><strong>${guideT(r.title)}</strong><b aria-hidden="true">→</b></a>`
+ return `<a class="ma-further" href="${langPath('read/'+r.id)}"><small>${t('深入阅读','In depth')}　/　${studyNumber(r.id)}</small><strong>${guideT(r.title)}</strong></a>`
 }
 function readingCover(){
- return `<div class="ma-cover"><a href="${langPath('read/1')}"><small>${t('深入阅读','In depth')}　/　01</small><strong>${guideT(readings[0].title)}</strong><span>${t('逐笔核对四本账','Follow four ledgers')} →</span></a>
- <button onclick="openIndex(false,8)">${t('全部 '+readings.length+' 篇','All '+readings.length+' essays')} ↗</button></div>`
+ return `<div class="ma-cover"><a href="${langPath('read/1')}"><small>${t('深入阅读','In depth')}　/　01</small><strong>${guideT(readings[0].title)}</strong><span>${t('逐笔核对四本账','Follow four ledgers')}</span></a>
+ <button onclick="openIndex(false,8)">${t('全部 '+readings.length+' 篇','All '+readings.length+' essays')}</button></div>`
 }
 function caseBlock(pair){
  const s=guideT(pair)
@@ -68,15 +68,15 @@ function readerPage(){
  <h1>${guideT(r.title)}</h1><p class="ma-intro">${guideT(r.lead)}</p>
  <div class="article-map" aria-label="${t('本文目录','On this page')}">${r.body.filter(p=>p[0].startsWith('#')).map((p,i)=>`<button onclick="jumpToTopic(${i})"><span>0${i+1}</span>${guideT(p).slice(1)}</button>`).join('')}</div>
  ${r.body.map(caseBlock).join('')}
- ${manualChapter("read-"+r.id,en)}
+ ${labPage("read-"+r.id,en)}${manualChapter("read-"+r.id,en)}
  <section class="ma-check"><small>${t('换个条件，自己判断','Test the reasoning')}</small><h3>${guideT(r.ask)}</h3>
  <details><summary>${t('查看推导','Show reasoning')}</summary><p>${guideT(r.answer)}</p></details></section>
- <a class="ma-practice" href="${langPath(r.related)}">${t('回到相关演示','Open the related example')} →</a>
+ <a class="ma-practice" href="${langPath(r.related)}">${t('回到相关演示','Open the related example')}</a>
  <div class="ma-refs"><h2>${t('依据与延伸阅读','Sources and further reading')}</h2>
  <div>${t('文中的金额、时间和分录均为教学假设。以下资料用于核对机制与规则。','Amounts, timings and entries are illustrative. These references document the underlying mechanisms and rules.')}</div>
- ${location.protocol==='https:'?'<a href="'+(en?'en':'zh')+'/read-'+r.id+'/">'+t('独立阅读页','Standalone article')+' ↗</a>':''}
+ ${location.protocol==='https:'?'<a href="'+(en?'en':'zh')+'/read-'+r.id+'/">'+t('独立阅读页','Standalone article')+'</a>':''}
  <ul>${r.refs.map(citeCase).join('')}</ul></div>
- <a class="ma-next" href="${langPath('read/'+next.id)}"><small>${t('下一篇','Continue')}　/　${studyNumber(next.id)}</small><strong>${guideT(next.title)} →</strong></a>
+ <a class="ma-next" href="${langPath('read/'+next.id)}"><small>${t('下一篇','Continue')}　/　${studyNumber(next.id)}</small><strong>${guideT(next.title)}</strong></a>
  </article></div>`
 }
 

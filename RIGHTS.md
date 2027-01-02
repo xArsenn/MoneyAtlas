@@ -12,11 +12,5 @@ Example credit for an adaptation
 
 > Adapted from [MoneyAtlas, Case 01](https://github.com/xArsenn/MoneyAtlas/blob/main/cases/wire.md) by xArsenn and MoneyAtlas contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include an abridged explanation and translated headings.
 
-## Image register
 
-| File | Origin and use |
-| --- | --- |
-| assets/masthead.webp | AI-generated horizontal adaptation based on the selected geometric emblem. Used on the README and in navigation. |
-| assets/plate.webp | AI-generated Shenzhen and New York concept plate from the prototype. Displayed as an editorial illustration. |
-
-The offline edition embeds the same materials. Packaging does not change these terms.
+The current edition uses original text, tables and programmatically drawn diagrams. Institution names identify the subject. No third-party images are distributed.

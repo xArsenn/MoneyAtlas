@@ -7,8 +7,8 @@
 html:lang(zh){--measure:36em}
 html{scroll-padding-top:1rem}
 body,body.paper,body.calculator{font-family:var(--text-face);line-height:1.65}
-body :is(h1,h2,h3,.logo,.match strong,.case-link strong,.folio strong){font-family:var(--title-face);text-wrap:balance;overflow-wrap:break-word}
-html:lang(zh) body :is(h1,h2,h3,.logo){letter-spacing:.015em}
+body :is(h1,h2,h3,.start-link,.match strong,.case-link strong,.folio strong){font-family:var(--title-face);text-wrap:balance;overflow-wrap:break-word}
+html:lang(zh) body :is(h1,h2,h3,.start-link){letter-spacing:.015em}
 body :is(h2,h3){line-height:1.42}
 body :is(p,li){text-wrap:pretty;overflow-wrap:break-word}
 body main :is(article p,.explain p,.study p,.clearing p,.labpage p,.readerindex p,.batch p,.cardlab p,.notes,.decision,.journalrow,.labflow,#netnote,#slipresult),body.calculator :is(article,dialog) p,#cinema .ma-caption p{
@@ -64,8 +64,8 @@ body>header .tools #my-reading{display:inline-flex;align-items:center;justify-co
  body.calculator .row{flex-wrap:wrap;gap:6px}
 }
 @media(max-width:390px){
- body:not(.calculator)>header .logo{font-size:17px;gap:4px}
- body:not(.calculator)>header .seal{width:24px}
+ body:not(.calculator)>header .start-link{font-size:17px;gap:4px}
+
  body:not(.calculator)>header .tools{gap:2px}
  body:not(.calculator)>header nav button{font-size:.8125rem}
 }

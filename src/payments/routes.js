@@ -106,7 +106,7 @@ function renderRouteRows(){
     const links=r.sources.map(i=>{
       const [name,url]=routeSources[i]
       const label=en&&i===8?'Bank of China · Accounts':en&&i===2?'Bank of China · Connectivity':name
-      return '<a href="'+url+'" target="_blank" rel="noopener">'+label+' ↗</a>'
+      return '<a href="'+url+'" target="_blank" rel="noopener">'+label+'</a>'
     }).join('　')
     return `<section class="routeentry"><i>${r.id}</i><div>
       <small>${geo}　/　${r.currency}　/　${fieldText('payer',r.payer)}</small>
@@ -114,8 +114,8 @@ function renderRouteRows(){
       <details><summary>${t('资料与日期','Sources and dates')}</summary>
       <p>${t('资料核验','Reviewed')} · ${r.checked}　${t('规则生效日','Rule effective date')} · ${r.effective||t('不适用（模拟路径）','N/A (simulation)')}</p>
       <p>${links}</p></details></div>
-      <button class="enter" data-route="${r.id}" onclick="launchRoute('${r.id}')">${t('进入演示','Open demo')} →</button></section>`
-  }).join(''):`<div class="noresults"><h3>${t('目录中暂无匹配案例','No examples match these filters')}</h3><p>${t('可减少一个条件，或清空后重新查找。','Remove a filter or clear all to start again.')}</p><button onclick="resetRoutes()">${t('清空筛选','Clear filters')} ↺</button></div>`
+      <button class="enter" data-route="${r.id}" onclick="launchRoute('${r.id}')">${t('进入演示','Open demo')}</button></section>`
+  }).join(''):`<div class="noresults"><h3>${t('目录中暂无匹配案例','No examples match these filters')}</h3><p>${t('可减少一个条件，或清空后重新查找。','Remove a filter or clear all to start again.')}</p><button onclick="resetRoutes()">${t('清空筛选','Clear filters')}</button></div>`
 }
 function renderCatalogue(){
   const selects=Object.entries(routeFields).map(([key,[name,opts]])=>
@@ -125,7 +125,7 @@ function renderCatalogue(){
   <h2>${t('支付路径目录','Payment routes')}</h2></div><div class="etch"></div></div>
   <p>${t('从 4 个教学案例中查找路径。地区表示案例涉及的地点，信用卡以美国为示例。目录不代表银行服务覆盖范围。','Explore four teaching cases. Regions refer to the examples, with the US assumed for cards. Listings do not imply service availability.')}</p>
   <div class="routefilters"><label>${t('中英文检索','Search both languages')}<input id="routequery" type="search" placeholder="${t('如 银企直联、SWIFT','Try H2H or SWIFT')}" oninput="filterRoutes('query',this.value)"></label>${selects}</div>
-  <div class="row"><strong id="routecount" role="status"></strong><button id="clearRoutes" onclick="resetRoutes()">${t('重置筛选','Reset filters')} ↺</button></div>
+  <div class="row"><strong id="routecount" role="status"></strong><button id="clearRoutes" onclick="resetRoutes()">${t('重置筛选','Reset filters')}</button></div>
   <div id="routes"></div></section>`
   $('#routequery').value=routeFilter.query
   renderRouteRows()

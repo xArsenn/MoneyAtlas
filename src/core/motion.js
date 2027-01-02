@@ -49,7 +49,7 @@ function decodeShot(s){
 }
 function filmPage(){
  const f=films[film]
- $('main').innerHTML=`<article id="cinema"><div class="ma-menu"><strong>◉　MONEYATLAS　 /　26</strong><select aria-label="${t('切换场景','Scene')}" onchange="location.hash=langPath('motion/'+this.value)">${films.map((v,i)=>'<option value="'+(i+1)+'" '+(i===film?'selected':'')+'>'+String(i+1).padStart(2,'0')+'　'+wordsFor(v[0])+'</option>').join('')}</select></div>
+ $('main').innerHTML=`<article id="cinema"><div class="ma-menu"><strong>MONEYATLAS　 /　26</strong><select aria-label="${t('切换场景','Scene')}" onchange="location.hash=langPath('motion/'+this.value)">${films.map((v,i)=>'<option value="'+(i+1)+'" '+(i===film?'selected':'')+'>'+String(i+1).padStart(2,'0')+'　'+wordsFor(v[0])+'</option>').join('')}</select></div>
  <h1>${wordsFor(f[0])}</h1>${filmModes(film,false)}
  <article class="story">${balanceStory(f)}</article>
  <div class="g-more">${evidence(...scenes[film].refs)}${maNext(scenes[film].path,'打开关联案例','Open related case')}</div></article>`

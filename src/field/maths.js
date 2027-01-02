@@ -74,7 +74,7 @@ function labView(i){
  const l=labCases[i]
  return studyTabs(24,labCases,i)+`<div class="ma-split"><section><small>${t('可调整假设','Adjust assumptions')}</small><h2>${guideT(l.title)}</h2>
  <div class="ma-fields">${l.fields.map((f,j)=>`<label><span>${guideT(f.label)}</span><input required type="number" inputmode="decimal" value="${labInputs[i][j]}" min="${f.min}" max="${f.max}" step="${f.step}" oninput="updateLab()"><small>${f.min} – ${maFmt(f.max)} · ${t('步长','step')} ${f.step}</small></label>`).join('')}</div>
- <button class="ma-text" onclick="resetLab()">↺ ${t('恢复示例','Reset example')}</button><div class="g-prompt">${guideT(l.note)}</div></section>
+ <button class="ma-text" onclick="resetLab()">${t('恢复示例','Reset example')}</button><div class="g-prompt">${guideT(l.note)}</div></section>
  <section class="ma-dark" id="lab-result" aria-live="polite">${labResult(i,labInputs[i])}</section></div>
  <div class="g-more">${evidence(...l.refs)}${maNext(l.path,'查看相关原理','Explore the underlying mechanism')}</div>`
 }

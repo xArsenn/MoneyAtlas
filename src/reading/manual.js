@@ -7,13 +7,14 @@ function manualCalc(which,values,en){
  if(which==='cash')return t('先付时缺口','Pay first gap')+'   '+f(Math.max(0,b-a))+'   ·   '+t('先收时缺口','Collect first gap')+'   '+f(Math.max(0,b-a-c))+'   ·   '+t('日终净额','Closing net')+'   '+f(a+c-b)
  if(which==='time')return ['Asia/Shanghai','Europe/London','America/New_York'].map((zone,i)=>
   t(['深圳','伦敦','纽约'][i],['Shenzhen','London','New York'][i])+' '+new Intl.DateTimeFormat('en-GB',{timeZone:zone,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Date.UTC(2027,a-1,17,7)))).join('  ·  ')
+ const inv=labBook.invoice
  const rows=[
- [t('买方','Buyer'),t('银行存款','Cash'),125000,-1,t('应付减少','Payable falls')],
- ['A',t('存放 C','Due from C'),180000,-1,t('对买方存款负债减少','Deposit owed to buyer falls')],
- ['C',t('在美联储存款','Fed balance'),260000,-1,t('对 A 的负债减少','Amount owed to A falls')],
- [t('美联储','Fed'),t('对 C 的负债','Owed to C'),260000,-1,t('对 B 的负债','Owed to B')+' 40,000 → '+f(40000+a)],
- ['B',t('在美联储存款','Fed balance'),40000,1,t('待分配负债转为卖方存款','Pending credit becomes seller deposit')],
- [t('卖方','Seller'),t('银行存款','Cash'),5000,1,t('应收减少','Receivable falls')]]
+ [t('买方','Buyer'),t('银行存款','Cash'),inv.buyer,-1,t('应付减少','Payable falls')],
+ ['A',t('存放 C','Due from C'),inv.nostro,-1,t('对买方存款负债减少','Deposit owed to buyer falls')],
+ ['C',t('在美联储存款','Fed balance'),inv.sendingReserve,-1,t('对 A 的负债减少','Amount owed to A falls')],
+ [t('美联储','Fed'),t('对 C 的负债','Owed to C'),inv.sendingReserve,-1,t('对 B 的负债','Owed to B')+' 40,000 → '+f(inv.receivingReserve+a)],
+ ['B',t('在美联储存款','Fed balance'),inv.receivingReserve,1,t('待分配负债转为卖方存款','Pending credit becomes seller deposit')],
+ [t('卖方','Seller'),t('银行存款','Cash'),inv.seller,1,t('应收减少','Receivable falls')]]
  return rows.map(([name,item,n,s,other])=>'<div><b>'+name+' · '+item+'</b><strong>'+f(n)+' → '+f(n+s*a)+'</strong><span>'+other+'</span></div>').join('')
 }
 function manualChapter(key,en){
@@ -29,7 +30,7 @@ function manualChapter(key,en){
  }
  const lab=(z,e)=>'<h3>'+t(z,e)+'</h3>'
  const clock=lab('同一时刻，三个工作日历','One instant, three calendars')+'<p>'+t('选 2027 年 1、3 或 7 月的 17 日，固定深圳 15 点。3 月中旬纽约与伦敦切换夏令时的进度不同。这里仅换算钟点，周末、节假日及银行截单另查。','Compare the 17th of January, March or July 2027 at 15:00 Shenzhen. London and New York change clocks on different dates. Check business days and cutoffs separately.')+'</p>'+box('time',[[t('月份','Month'),1]])
- const ledger=lab('把六本账并排放好 · USD','Six books side by side · USD')+'<p>'+t('以下比较付款前与卖方入账后，忽略其他交易。把 100,000 改为 80,000，观察同一存款从不同机构看怎样变化。例中假设付款对应等额应付，且付款完成时债务解除，最多模拟本单未付余额。','Compare opening and final positions with no other transactions. Try 80,000. Assume discharge on completion up to the remaining debt.')+'</p>'+box('books',[[t('本次偿付','Payment'),100000]],100000)
+ const ledger=lab('把六本账并排放好 · USD','Six books side by side · USD')+'<p>'+t('以下比较付款前与卖方入账后，忽略其他交易。把 100,000 改为 80,000，观察同一存款从不同机构看怎样变化。例中假设付款对应等额应付，且付款完成时债务解除，最多模拟本单未付余额。','Compare opening and final positions with no other transactions. Try 80,000. Assume discharge on completion up to the remaining debt.')+'</p>'+box('books',[[t('本次偿付','Payment'),labBook.invoice.due]],labBook.invoice.due)
  const cash=lab('换个时点，缺口就变了 · USD','Change the order of flows · USD')+'<p>'+t('独立情景。假设 A 在 C 没有透支额度。日终净额按全部执行计算。若先付时有缺口，要融资或等待来款，实际能否等待还取决于截单。','Separate case without overdraft. Closing net assumes all items execute. Bridge a shortfall or wait for receipts if the cutoff permits.')+'</p>'+box('cash',[[t('期初可用','Opening'),80000],[t('付款','Outflow'),100000],[t('来款','Inflow'),50000]],1e9)
  const price=lab('换汇报价的临界点','When does the cheaper quote flip?')+'<p>'+t('另假设需要购汇。A 为 10 万 × 7.22 加 300 元，B 为 10 万 × 7.215 加 600 元。B 每补付 1 美元多花 7.215 元，忽略二次固定费用。200 ÷ 7.215 ≈ 27.72 美元。试试补 25 或 40 美元。','Separate FX case. A costs 100,000 × 7.22 plus 300 yuan. B costs 100,000 × 7.215 plus 600. Each dollar of top-up costs another 7.215 yuan without a second fixed fee. Break-even is about $27.72. Try 25 or 40.')+'</p>'+box('price',[[t('B 另补美元','Extra USD for B'),40]],100000)
  let section=0

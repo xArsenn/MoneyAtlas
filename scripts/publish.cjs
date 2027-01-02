@@ -14,7 +14,7 @@ for(const lang of ['zh','en']){
  }
 }
 fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n')
-for(const f of ['index.html','compare.html','compare-en.html','404.html','assets','src','sitemap.xml','LICENSE']){
+for(const f of ['index.html','compare.html','compare-en.html','404.html','src','sitemap.xml','LICENSE']){
  fs.cpSync(f,join('site-dist',f),{recursive:true})
 }
 fs.copyFileSync('dist/MoneyAtlas-26.html','site-dist/MoneyAtlas.html')

@@ -12,13 +12,8 @@ async function test(){
       p.on('pageerror',e=>errors.push(e.message))
       if(process.env.OFFLINE)await p.context().setOffline(true)
       await p.goto(url)
-      assert.ok(await p.locator('.logo .seal').evaluate(async el=>{
-        const img=new Image()
-        img.src=getComputedStyle(el).backgroundImage.slice(5,-2)
-        await img.decode()
-        return img.naturalWidth===2172 && el.clientWidth===el.clientHeight &&
-          (el.clientWidth>=20 && el.clientHeight>=20)
-      }))
+      assert.equal(await p.locator('header svg,header img,.seal,.folio svg,.pathways svg').count(),0)
+      assert.ok(await p.locator('.start-link').isVisible())
       const click=s=>p.locator(s).click()
       const noOverflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       async function download(fmt){
@@ -53,7 +48,7 @@ async function test(){
         await click('article button:first-child')
         await p.waitForSelector('#wire-part-3')
         await noOverflow()
-        await click('.logo')
+        await click('.start-link')
         await click('.case-link:not(.card-link):not(.lab-link)')
         await click('#items summary')
         await click('#matrix summary')
@@ -79,7 +74,7 @@ async function test(){
           await click('.actions .cta')
         }
         if(process.env.PREVIEW)await p.screenshot({path:'../work/batch'+width+lang+'.png',fullPage:true})
-        await click('.logo')
+        await click('.start-link')
         await click('.card-link')
         await click('#cardhistory summary')
         await click('#cardlimits summary')
@@ -110,7 +105,7 @@ async function test(){
         }
         if(process.env.PREVIEW)await p.screenshot({path:'../work/card'+width+lang+'.png',fullPage:true})
         assert.equal(await p.locator('.cardmoves').count(),0)
-        await click('.logo')
+        await click('.start-link')
         await click('.browse')
         const ids=async()=>p.locator('.enter').evaluateAll(list=>list.map(b=>b.dataset.route))
         const filter=(name,value)=>p.selectOption('#by-'+name,value)
@@ -150,7 +145,7 @@ async function test(){
         }
         await noOverflow()
         if(process.env.PREVIEW)await p.screenshot({path:'../work/routes'+width+lang+'.png',fullPage:true})
-        await click('.logo')
+        await click('.start-link')
         await click('.lab-link')
         await click('#allbooks summary')
         for(const mode of [0,1]){
@@ -159,7 +154,7 @@ async function test(){
             await p.fill('#labamount',String(dollars))
             await click('#applylab')
             assert.equal(await p.locator('#allbooks tbody tr').count(),5)
-            assert.deepEqual(await p.locator('#allbooks tbody td:last-child').allTextContents(),Array(5).fill('✓'))
+            assert.deepEqual(await p.locator('#allbooks tbody td:last-child').allTextContents(),Array(5).fill(await p.evaluate(()=>en?'Balanced':'平衡')))
             const amounts=await p.locator('#allbooks tbody td:first-of-type').allTextContents()
             assert.deepEqual(amounts.map(x=>Number(x.replaceAll(',',''))),[dollars,dollars,dollars,mode*dollars,mode*dollars])
             await noOverflow()
@@ -183,7 +178,7 @@ async function test(){
         await click('#lab-book-2')
         await p.evaluate(()=>scrollTo(0,0))
         if(process.env.PREVIEW)await p.screenshot({path:'../work/lab'+width+lang+'.png',fullPage:true})
-        await click('.logo')
+        await click('.start-link')
         await click('.archive-link')
         await noOverflow()
         const totals=async expected=>assert.deepEqual((await p.innerText('#netresult')).match(/\d+/g),expected)
@@ -208,7 +203,7 @@ async function test(){
         if(process.env.PREVIEW)await p.screenshot({path:'../work/history'+width+lang+'.png',fullPage:true})
         await click('.backlab')
         await p.waitForSelector('#labamount')
-        await click('.logo')
+        await click('.start-link')
       }
       assert.deepEqual(errors,[])
       await p.close()

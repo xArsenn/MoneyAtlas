@@ -2,7 +2,7 @@
 :root{--pine:#103e39;--copper:#91542f;--rule:#cbd1c5;--leaf:#edf0e8;--page:#f8f7f1}
 body:has(.banknote),body.explore,body:has(.fieldbook),body:has(.ma-reading){background:var(--page);color:var(--pine)}
 body:not(.calculator)>header{border-bottom:1px solid var(--rule);padding-block:16px;gap:clamp(10px,1.3vw,24px)}
-body:not(.calculator)>header .logo{color:var(--pine);letter-spacing:-.035em}
+body:not(.calculator)>header .start-link{color:var(--pine);letter-spacing:-.035em}
 body:not(.calculator)>header nav{gap:clamp(12px,1.65vw,28px)}
 body:not(.calculator)>header nav button{font:500 15px/1.4 var(--text-face);color:#244c45}
 body:not(.calculator)>header nav button:is(:hover,.on){color:var(--copper)}

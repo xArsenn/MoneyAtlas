@@ -93,6 +93,6 @@ function businessPage(){
     <p>${t('示例路径：经办人 → 企业审批 → 财资系统 → 签名与授权 → 银行执行 → 流水回传 → 财务核对。逐项确认谁能改收款人、谁保管签名凭据、银行是否另行复核。','Example path: operator → approval → treasury system → signing and authorisation → bank execution → statement → reconciliation. Check who may change beneficiaries, who controls signing credentials and whether the bank requires separate approval.')}</p></details>
     <p class="refs">${t('教学模拟，未连接银行。状态含义与权限以具体协议为准。资料','Simulation only. Status meanings and controls depend on the agreement. Sources')} ·
     <a href="https://www.bankofchina.com/ebanking/bocnet_cb/202611/t20261130_25708439.html" target="_blank" rel="noopener">${t('中国银行 · 银企对接','Bank of China · Connectivity')}</a> ·
-    <a href="https://www.hsbcnet.com/-/media/hsbcnet/client-transition/hsbcnet-file-upload-guide.pdf#page=5" target="_blank" rel="noopener">HSBCnet ↗</a></p>
+    <a href="https://www.hsbcnet.com/-/media/hsbcnet/client-transition/hsbcnet-file-upload-guide.pdf#page=5" target="_blank" rel="noopener">HSBCnet</a></p>
   </section>`
 }

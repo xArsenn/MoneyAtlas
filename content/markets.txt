@@ -1,0 +1,10 @@
+cn|中国大陆|Mainland China|CNY|HVPS|BEPS · IBPS|CIPS|核实跨境人民币参与路径与最终收款行|Confirm RMB access and beneficiary bank
+us|美国|United States|USD|Fedwire · CHIPS|ACH|FedNow · RTP|按产品确认路由号与可达银行|Verify routing number and reachability per product
+eu|欧元区|Euro area|EUR|T2|SCT · SDD|SCT Inst · TIPS|分清付款方案与结算基础设施|Separate schemes from settlement infrastructure
+hk|香港|Hong Kong|HKD|CHATS|Autopay|FPS|按币种确认账户和清算安排|Check account and settlement currency
+gb|英国|United Kingdom|GBP|CHAPS|Bacs|Faster Payments|核实工资提交日和收款日|Verify payroll submission and credit dates
+sg|新加坡|Singapore|SGD|MEPS+|GIRO|FAST · PayNow|核实企业标识映射到哪个账户|Verify which account the proxy resolves to
+jp|日本|Japan|JPY|BOJ-NET|Zengin|Zengin More Time|核支店、户名格式及参与时段|Check branch, account name format and hours
+ch|瑞士|Switzerland|CHF|SIC|QR-bill|SIC instant payments|区分账单参考与资金交收|Distinguish payment reference and settlement
+ca|加拿大|Canada|CAD|Lynx|ACSS|Interac e-Transfer|区分零售回款与电汇参考|Separate retail references from wire IDs
+au|澳大利亚|Australia|AUD|RITS|BECS|NPP · FSS|核对周末入账与文件日期|Match weekend credit and statement dates
