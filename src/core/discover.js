@@ -1,6 +1,6 @@
 // Titles, aliases and navigation targets are local. No search requests leave the browser.
 const sections=['home','wire','library','business','cards','routes','ledger','history','systems','explore','guide','motion','walk','read','field','tasks','tools','changes','missing',...ixRoutes]
-const groups=[['全部','All'],['专题','Studies'],['支付路径','Routes'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['分步图解','Step by step'],['深入阅读','In depth'],['实务与市场','Practice & markets']]
+const groups=[['全部','All'],['专题','Studies'],['全部市场','All markets'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['分步图解','Step by step'],['深入阅读','In depth'],['实务与市场','Practice & markets']]
 let lastHit=null
 let findText='',group=0,entries=[],readingLarge=false,fromIndex=false
 const paired=(a,b)=>[a,b]
@@ -138,15 +138,15 @@ function updateReadingSize(){
  try{localStorage.setItem('ma-large',String(readingLarge))}catch{}
 }
 function topbar(){
- const nav=[["go(15)","场景","Scenarios",page===15],["go(5)","全球支付","Payments",page===5],["openIndex(false,0)","知识库","Library",page===9],["go(16)","工具","Tools",page===16],["go(17)","更新","Updates",page===17]]
- return btn(t('首页','Home'),'go(0)','start-link')+
+ const nav=[["go(15)","探索","Explore",page===15],["lesson(6)","图鉴","Atlas",page===8],["openIndex(false,0)","研究","Research",page===9],["go(16)","实验室","Lab",page===16]]
+ return btn('MoneyAtlas','go(0)','start-link')+
  '<nav>'+nav.map(([fn,cn,eng,active])=>btn(t(cn,eng),fn,active?'on':'')).join('')+'</nav>'+
- '<div class="tools"><button id="find" aria-keyshortcuts="/ Control+k Meta+k" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="openIndex(true)"><span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+
+ '<div class="tools"><button id="find" aria-keyshortcuts="/ Control+k Meta+k" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="ixQuick()"><span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+
  '<button id="my-reading" aria-expanded="false" aria-controls="reading-shelf" aria-label="'+t('我的阅读','My reading')+'" title="'+t('我的阅读','My reading')+'" onclick="toggleReadingPanel()">'+t('书架','Shelf')+'</button><button id="type-size" title="'+t('放大正文','Enlarge text')+'" aria-label="'+t('放大正文','Enlarge text')+'" aria-pressed="'+readingLarge+'" onclick="setReading()">'+t('字号','Size')+'</button></div>'+
- btn(en?'EN　/　中文':'中文　/　EN','switchLanguage()','language')
+ btn(en?'中文':'EN','switchLanguage()','language')
 }
 document.addEventListener('keydown',e=>{
- if(e.isComposing||e.altKey)return
+ if(e.isComposing||e.altKey||e.target.closest?.('dialog'))return
  if(e.key==='Escape'&&page===9){e.preventDefault();if(findText||group)clearIndex();else go(0);return}
  if(page===9&&(e.key==='ArrowDown'||e.key==='ArrowUp')){
   const links=Array.from(document.querySelectorAll('.match'))
@@ -164,7 +164,7 @@ document.addEventListener('keydown',e=>{
   }
  }
  if(e.target.matches('input,select,textarea,[contenteditable]'))return
- if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();if(e.key==='/')openIndex(true);else ixQuick()}
+ if((e.key==='/'&&!e.ctrlKey&&!e.metaKey)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();ixQuick()}
 })
 function sectionPath(){
  if(page===14)return 'field/'+fieldSlug
@@ -218,39 +218,54 @@ function readAddress(){
 }
 window.addEventListener('hashchange',readAddress)
 
-function frontPage(){
- const highlights=[
-  ['货币与信用','Money & credit','银行放贷时，钱从哪里来？','Where does loan money come from?','lesson(0)'],
-  ['全球基础设施','World map','探索九个支付与结算系统','Explore nine payment systems','lesson(6)'],
-  ['金融文明','Financial history','纽约清算所的空白小票','A blank ticket in New York','go(7)']
- ]
- const cases=[
-  ['02','企业付款','Business','20 笔付款中有 1 笔状态未知，要重付吗？','One of 20 payments is unconfirmed. Pay again?','go(3)','case-link'],
-  ['03','银行卡','Cards','刷卡后额度已降，为什么账单没变？','Why did available credit fall before the bill changed?','go(4)','case-link card-link'],
-  ['04','账簿实验室','Ledger lab','同一笔货款，跨行会改变谁的账簿？','Whose books change when a payment crosses banks?','go(6)','case-link lab-link']
- ]
- return `<section class="lead banknote">
- <div class="feature">
- <small><i></i>${t('全球支付与清算','PAYMENTS & SETTLEMENT')}<em></em>${t('跨境汇款','CROSS-BORDER WIRE')}</small>
- <h1 id="route-title">${t('从深圳汇到纽约','From Shenzhen to New York')}</h1>
- <p>${t('一笔货款要经过哪些账户？从一张发票出发，追踪扣账、银行间结算与卖方入账。','Trace an invoice from the buyer’s debit through bank settlement to the seller’s credit.')}</p>${tripSelectors()}
- <div class="lead-actions"><a class="case-main" href="${langPath('wire/1')}">${t('读懂 10 万美元汇款','Read the $100,000 case')}</a>${btn(t('模拟汇款','Simulate transfer'),'go(19)','cta')}
- <a class="cost-link" href="${en?'compare-en.html':'compare.html'}">${t('比较汇款成本','Compare costs')}</a></div></div>
- ${globeMarkup()}</section>
- ${deskIndex(en)}${ixNav()}<section class="treasury-desk">
- <div class="desk-head"><h2>${t('从一笔业务开始','Start with a transaction')}</h2>
- <form role="search" onsubmit="event.preventDefault();findText=this.elements.topic.value.trim();group=0;openIndex(false);document.getElementById('lookup').focus()">
- <input name="topic" type="search" aria-label="${t('搜索图鉴','Search the atlas')}" placeholder="${t('搜索退汇、信用证、现金池…','Search returns, letters of credit…')}"><button aria-label="${t('搜索','Search')}">${t('搜索','Search')}</button></form></div>
- ${homePaths()}</section>
- <a class="ix-wire" href="${langPath('wire/1')}">${t('滚动阅读 · 跟随 10 万美元从深圳到纽约','Scroll through the $100,000 Shenzhen–New York wire')}</a><div class="desk-head volumes"><h2>${t('专题研读','In depth')}</h2><a href="${langPath('explore')}">${t('浏览知识库','Browse the library')}</a></div>
- ${readingCover()}
- <div class="folio">${highlights.map(([zh,eng,cn,title,action],i)=>btn('<span><small>'+t(zh,eng)+'</small><strong>'+t(cn,title)+'</strong></span>',action,i===2?'archive-link':'')).join('')}</div>
- <div class="shelves"><section><div class="shelf-title"><h2>${t('支付案例','Payment cases')}</h2>${btn(t('查看全部路径','All routes'),'go(5)','browse')}</div>
- ${cases.map(([id,cn,eng,title,name,fn,cls])=>btn('<i>'+id+'</i><span><small>'+t(cn,eng)+'</small><strong>'+t(title,name)+'</strong></span>',fn,cls)).join('')}</section>
- <section><div class="shelf-title"><h2>${t('金融体系','Financial systems')}</h2>${btn(t('全站目录','Full index'),'openIndex(false,0)')}</div>
- ${[1,2,3,4,5].map(i=>btn('<span>'+t(...course[i].slice(2))+'</span>','lesson('+i+')','studyline')).join('')}
- ${btn(t('金融词条','Glossary')+'','openIndex(false,4)','studyline')}</section></div>`
+function atlasPreview(i){
+ const a=rails[i]
+ return '<small>'+t(a[2],a[3])+'　/　'+a[1]+'</small><h3>'+a[0]+'</h3><p>'+t(a[7],a[8])+'</p><a href="'+langPath('systems/15/'+(i+1))+'">'+t('了解结算机制','Explore the system')+' →</a>'
 }
+function pickMarket(i){
+ $('#market-note').innerHTML=atlasPreview(i)
+ document.querySelectorAll('[data-market]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.market===i)))
+}
+function atlasPlate(i){
+ return '<svg aria-hidden="true" viewBox="-60 -60 120 120" fill="none" stroke="currentColor">'+Array.from({length:16},(_,n)=>[
+ '<circle r="'+(14+n*2)+'" cx="'+(16-n)+'"/>',
+ '<ellipse rx="49" ry="19" transform="rotate('+n*11.25+')"/>',
+ '<rect x="-33" y="-33" width="66" height="66" transform="rotate('+n*5.625+')"/>',
+ '<circle r="25" cx="24" transform="rotate('+n*22.5+')"/>'
+ ][i]).join('')+'</svg>'
+}
+function frontPage(){
+ const cases=[
+ ['field/coffee','日常支付','Retail payments','一杯咖啡的 30 元去了哪里？','Where does a ¥30 coffee payment go?'],
+ ['wire/1','跨境汇款','International wires','10 万美元如何从深圳汇到纽约？','How does $100,000 get from Shenzhen to New York?'],
+ ['field/forecast','企业资金','Treasury','明天发工资，今天能调走多少钱？','What can you move before payroll?'],
+ ['systems/9','货币创造','Money creation','银行放贷时，钱从哪里来？','Where does loan money come from?']]
+ const pin=(a,i)=>'<button data-market="'+i+'" aria-label="'+railName(i)+'" aria-pressed="'+(i===0)+'" style="left:'+((a[4]+180)/3.6)+'%;top:'+((90-a[5])/1.8)+'%" onclick="pickMarket('+i+')">'+(i+1)+'</button>'
+ return `<div class="folio-home">
+ <section class="atlas-hero"><div class="opening">
+ <small>MONEYATLAS　 /　 ${t('货币与金融运行图鉴','A FIELD GUIDE TO FINANCE')}</small>
+ <h1>${t('钱是如何流动的？','How money moves.')}</h1>
+ <p>${t('从一杯咖啡到一笔跨境汇款，跟着每一次扣款与入账，看懂银行和支付系统如何运转。','From a cup of coffee to a cross-border wire, follow the entries that move money between people and banks.')}</p>
+ <div class="entry-links">${btn(t('开始探索','Explore cases')+'　↓',"document.getElementById('stories').scrollIntoView()")}<a href="${langPath('globe')}">${t('模拟一笔汇款','Simulate a transfer')} ↗</a></div>
+ </div>${globeMarkup()}</section>
+ <section id="stories"><h2><i>01</i>${t('从一笔钱开始','Follow a payment')}<a href="${langPath('tasks')}">${t('全部场景','All cases')} →</a></h2>
+ <div class="plates">${cases.map(([path,z,e,q,r],i)=>'<a href="'+langPath(path)+'">'+atlasPlate(i)+'<span><small>'+t(z,e)+'</small><strong>'+t(q,r)+'</strong></span></a>').join('')}</div></section>
+ <section><h2><i>02</i>${t('全球支付图鉴','Payment systems')}<a href="${langPath('guide/20/1')}">${t('全部市场','All markets')} →</a></h2>
+ <div class="map-spread"><div class="market-map"><svg viewBox="0 0 720 360" aria-hidden="true">
+ <path d="M22 46L55 37 78 48 124 34 166 47 203 30 229 56 196 70 205 85 177 98 170 112 157 129 143 119 128 128 142 143 163 151 184 163 178 171 157 160 128 151 113 132 100 122 89 104 70 82 57 61 23 67Z
+ M240 28L291 16 312 33 273 61 252 59Z M181 162L203 155 224 164 242 179 269 194 250 224 239 229 227 254 213 268 220 290 202 281 198 240 189 219 171 196 168 179Z
+ M326 116L344 104 377 107 395 115 416 115 439 154 459 155 442 178 441 203 430 209 416 239 393 250 378 220 375 193 362 173 341 171 328 157 323 138Z
+ M340 103L345 91 359 90 353 74 370 66 371 51 404 34 422 43 458 44 485 32 528 29 550 39 595 30 647 43 681 39 713 56 671 79 653 69 633 98 616 104 603 130 580 138 566 163 553 148 538 138 513 163 499 136 472 129 450 143 426 115 399 102 376 99 363 89 355 102Z
+ M341 61L352 70 348 82 338 80Z M639 92L644 105 632 117 628 112Z M551 169L576 182 595 191 575 191Z M586 162L598 151 608 173 590 176Z M625 170L660 174 664 189 636 183Z
+ M586 222L609 211 619 196 640 200 650 214 657 202 671 230 662 253 642 261 622 246 592 251Z M696 248L703 259 689 274 682 271Z M451 214L460 206 453 231 446 236Z"/>
+ </svg>${rails.map(pin).join('')}</div>
+ <div><div id="market-note" aria-live="polite">${atlasPreview(0)}</div><div class="currencies">${rails.map((r,i)=>'<button data-market="'+i+'" aria-pressed="'+(i===0)+'" onclick="pickMarket('+i+')">'+r[1]+'</button>').join('')}</div></div></div></section>
+ <section><h2><i>03</i>${t('专题研读','Selected essays')}<a href="${langPath('explore')}">${t('全部文章','Full index')} →</a></h2>
+ ${readings.slice(0,4).map((r,i)=>'<a class="essay-line" href="'+langPath('read/'+r.id)+'"><i>0'+(i+1)+'</i><strong>'+guideT(r.title)+'</strong><span>↗</span></a>').join('')}
+ <div class="edition-links"><a href="${langPath('changes')}">${t('更新与校核','Changes and review')}</a>　·　<a href="${langPath('routes')}">${t('支付路径','Payment routes')}</a>　·　<a href="${langPath('library/1')}">${t('金融词条','Glossary')}</a></div>
+ </section></div>`
+}
+
 
 // Reading state uses language-neutral paths. Never render stored strings.
 let readingState={}, volatileReading=false

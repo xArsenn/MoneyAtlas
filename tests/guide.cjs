@@ -153,3 +153,14 @@ assert.equal(run("transferSteps().map(r=>r[0]).join(',')"),'debit,message,nostro
 assert.ok(run("transferSteps()[3][2].includes('−USD 100,000') && transferSteps()[3][2].includes('+USD 100,000')"))
 assert.ok(run("trip.dst=2;transferSteps()[1][0]==='fx' && transferSteps().at(-1)[2].includes('GBP 79,840')"))
 run('trip.dst=0')
+for(const lang of ['zh','en']){
+ goto(lang+'/home')
+ const cover=el('main').innerHTML
+ assert.ok(cover.includes('atlas-hero') && cover.includes('market-map') && !cover.includes('data-trip='))
+ assert.equal((cover.match(/data-market=/g)||[]).length,18)
+ assert.ok(!/undefined|NaN/.test(cover))
+ assert.match(el('header').innerHTML,/MoneyAtlas/)
+ assert.match(el('header').innerHTML,/ixQuick\(\)/)
+ goto(lang+'/globe')
+ assert.match(el('main').innerHTML,/data-trip="sum"/)
+}

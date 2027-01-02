@@ -95,3 +95,97 @@ html.ix-dark body .desk-list span,html.ix-dark body .flow-caption,html.ix-dark b
 body.calculator form button{width:auto;font:500 14px/1.5 var(--text-face);padding:8px;color:var(--ink);border-bottom:1px solid var(--line)}
 body .readerindex form{grid-template-columns:minmax(0,1fr) auto}
 body .fieldbook .workpad .result-lab p{margin:.65rem 0}
+
+/* Atlas cover and reading shell */
+:root{--paper:#f8f7f1;--ink:#092f30;--rust:#865b27;--gold:#b49562}
+body:not(.standalone):not(.calculator)>header{position:sticky;top:0;z-index:45;transition:transform .25s;border-top:0;border-bottom:1px solid #12352d38;padding-block:17px}
+body>header.folded:not(:focus-within){transform:translateY(-110%)}
+body:not(.calculator)>header button.start-link{font:700 clamp(24px,2.3vw,36px)/1 Georgia,serif;letter-spacing:-.055em}
+body:not(.calculator)>header nav{display:flex;justify-content:space-between}
+body:not(.calculator)>header nav button{font-size:16px}
+body:not(.calculator)>header .tools{gap:10px;margin-left:auto}
+body:not(.calculator)>header nav{margin-left:auto}
+body:has(.folio-home) .ix-dock,body:has(.folio-home) #ix-progress,.folio-home .earthbar{display:none}
+.folio-home{max-width:1460px;margin:auto;color:var(--ink)}
+.atlas-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2%;padding:clamp(28px,4vw,70px) 0}
+.folio-home .opening{padding-left:3%}
+.folio-home small,#market-note small{font:600 13px/1.6 var(--text-face);letter-spacing:.13em;color:var(--rust)}
+body main .folio-home h1{font:600 clamp(39px,5vw,82px)/1.23 var(--title-face);letter-spacing:-.035em;text-wrap:balance;margin:28px 0 22px;color:var(--ink)}
+.folio-home .opening p,#market-note p{font:400 clamp(17px,1.4vw,21px)/1.9 var(--text-face);max-width:26em;color:#405955;margin:0}
+.folio-home a{text-decoration:none;color:inherit}
+.entry-links{display:flex;align-items:center;gap:26px;margin-top:36px;flex-wrap:wrap}
+.entry-links button,.entry-links a{font:500 16px/1.45 var(--text-face)}
+.entry-links button{background:var(--ink);color:#fffdf3;border:none;padding:14px 24px;border-radius:2px}
+.entry-links button:hover{background:#21534d}
+.entry-links a,#market-note a{border-bottom:1px solid var(--gold);padding:5px 0}
+.folio-home .earth{max-width:660px;width:100%;margin:auto}
+.folio-home .earth:before,.folio-home .earth:after{content:"";position:absolute;left:10%;top:3%;width:80%;aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:-1;border:1px solid #af8b514d}
+.folio-home .earth:after{background:repeating-conic-gradient(#a7854a99 0 .23deg,transparent .23deg 3deg);mask:radial-gradient(closest-side,transparent 96%,black 96%);border:none}
+.folio-home .earth canvas{margin:auto;width:100%;max-width:none;filter:drop-shadow(0 15px 16px #10312c22)}
+.folio-home .routeTag{display:inline-block;font:500 14px/1.6 var(--text-face);letter-spacing:.05em;color:var(--rust)}
+.folio-home>section+section{border-top:1px solid #193d39;padding:32px 0 64px;scroll-margin-top:100px}
+body main .folio-home h2{display:flex;align-items:center;gap:20px;font:600 clamp(24px,2.4vw,39px)/1.35 var(--title-face);margin:0 0 32px;color:inherit}
+.folio-home i{font:italic 21px Georgia;color:var(--rust)}
+.folio-home h2 a{font:500 15px/1.5 var(--text-face);margin-left:auto;color:#506660}
+.plates,.map-spread{display:grid;grid-template-columns:1fr 1fr;gap:0 5%}
+.plates a,.essay-line{display:flex;align-items:center;gap:5%;padding:24px 0;border-top:1px solid var(--line)}
+.plates svg{width:21%;max-width:112px;flex:none;color:#467169;stroke-width:.65;transition:transform 1.2s,color .4s}
+.plates a:is(:hover,:focus-visible) svg{transform:rotate(50deg);color:var(--rust)}
+.folio-home strong{display:block;font:600 clamp(18px,1.6vw,25px)/1.55 var(--title-face)}
+.folio-home a:hover{color:var(--rust)}
+.essay-line span{margin-left:auto}
+.map-spread{grid-template-columns:1.75fr 1fr;align-items:center}
+.market-map{position:relative;background:linear-gradient(0deg,#23423b0a 1px,transparent 1px),linear-gradient(90deg,#23423b0a 1px,transparent 1px);background-size:6.25% 12.5%}
+.market-map svg{width:100%;fill:#b4c8bb;display:block}
+.market-map button{position:absolute;transform:translate(-50%,-50%);border-radius:100%;background:var(--ink);color:white;width:26px;height:26px;padding:0;font:14px Georgia;border:2px solid var(--paper)}
+.market-map button[aria-pressed=true]{background:#915c20;box-shadow:0 0 0 6px #b9853844;z-index:2}
+#market-note h3{font:600 35px Georgia;margin:10px 0}
+#market-note p{font-size:17px;margin-bottom:16px}
+.currencies{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.currencies button{font:500 14px var(--text-face);padding:5px 2px;color:#385c56}
+.currencies button[aria-pressed=true]{border-bottom:2px solid var(--rust);color:var(--rust)}
+body .earth .route-books>div{border-left:3px solid transparent;cursor:pointer;text-align:left;transition:background .25s;padding-left:16px}
+body .earth .route-books>div[aria-pressed=true]{border-left-color:#b49562;background:#b495621a}
+body .earth .route-books>div:hover{background:#16483e0b}
+body dialog.ix-pop{border-radius:4px;box-sizing:border-box;width:min(92vw,660px);background:var(--paper);padding:26px 32px;box-shadow:0 30px 100px #092f3033}
+body dialog.ix-pop label{font:600 14px var(--text-face);color:var(--rust)}
+body dialog.ix-pop input{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:14px 0;font:500 22px/1.5 var(--title-face);margin-bottom:10px;outline-offset:4px}
+body dialog.ix-pop a{font:16px/1.65 var(--text-face);padding:12px 6px}
+body dialog.ix-pop a:focus{background:#e9ece2}
+body dialog.ix-pop button{font-size:14px}
+body:is(.reader,.field) main article p{font-size:1.08em;line-height:1.95;max-width:42em;text-wrap:pretty}
+body:is(.reader,.field,.journey) main :is(h2,h3){scroll-margin-top:110px}
+@media(max-width:900px){
+ body:not(.calculator)>header nav{width:100%;order:5}
+ body:not(.calculator)>header .tools{gap:0}
+ body:not(.standalone):not(.calculator)>header{flex-wrap:wrap;gap:8px;padding-block:11px}
+ .map-spread,.plates{grid-template-columns:1fr}
+ .map-spread{gap:25px}
+ .atlas-hero{grid-template-columns:1fr;gap:18px}
+ .folio-home .opening{padding:0}
+ .folio-home .earth{max-width:460px}
+ .folio-home .opening p{max-width:34em}
+ body main .folio-home h1{margin:16px 0}
+ .entry-links{margin-top:20px}
+}
+@media(max-width:540px){
+ body:not(.calculator)>header button.start-link{font-size:23px}
+ body:not(.calculator)>header nav button{font-size:14px}
+ body:not(.calculator)>header :is(#my-reading,#type-size,#find,.language){font-size:13px;padding:6px 3px}
+ body main .folio-home h1{font-size:clamp(30px,9.5vw,46px)}
+ .folio-home .opening p{font-size:16px}
+ .entry-links{gap:16px}
+ .entry-links button{padding:12px 14px}
+ .entry-links a,.entry-links button{font-size:15px}
+ body main .folio-home h2{gap:10px;margin-bottom:20px;font-size:22px}
+ .folio-home h2 a{font-size:13px}
+ .folio-home>section+section{padding:24px 0 32px}
+ .market-map button{width:21px;height:21px;font-size:12px}
+ .folio-home .earth canvas{touch-action:pan-y}
+ body dialog.ix-pop{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.folio-home *,body>header{transition:none!important}.plates a:hover svg{transform:none}}
+.edition-links{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:15px}
+body:has(.folio-home) main{padding-top:0}
+body:not(.standalone):not(.calculator)>header .start-link{display:block}
+@media(prefers-reduced-motion:no-preference){.folio-home .opening,.ix-pop[open]{animation:folioIn .36s ease-out}@keyframes folioIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
