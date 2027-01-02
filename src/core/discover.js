@@ -1,6 +1,6 @@
 // Titles, aliases and navigation targets are local. No search requests leave the browser.
 const sections=['home','wire','library','business','cards','routes','ledger','history','systems','explore','guide','motion','walk','read','field','tasks','tools','changes','missing',...ixRoutes]
-const groups=[['全部','All'],['专题','Studies'],['全部市场','All markets'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['分步图解','Step by step'],['深入阅读','In depth'],['实务与市场','Practice & markets']]
+const groups=[['全部','All'],['专题','Studies'],['支付路径','Routes'],['汇款步骤','Wire steps'],['金融词条','Glossary'],['基础设施','Infrastructure'],['专题指南','Guides'],['分步图解','Step by step'],['深入阅读','In depth'],['实务与市场','Practice & markets']]
 let lastHit=null
 let findText='',group=0,entries=[],readingLarge=false,fromIndex=false
 const paired=(a,b)=>[a,b]
@@ -234,6 +234,49 @@ function atlasPlate(i){
  '<circle r="25" cx="24" transform="rotate('+n*22.5+')"/>'
  ][i]).join('')+'</svg>'
 }
+const flights=[[5,0,0,100000],[6,2,6,78000],[7,8,7,1500000]]
+function choosePassage(i){
+ const [src,dst,ccy,sum]=flights[i]
+ Object.assign(trip,{src,dst,ccy,sum})
+ draw()
+ document.querySelectorAll('.passage button')[i]?.focus({preventScroll:true})
+}
+function midnight(){
+ const j=flights.findIndex(a=>a[0]===trip.src&&a[1]===trip.dst&&a[2]===trip.ccy&&a[3]===trip.sum)
+ const row=transferSteps(),net=quoteTrip()[0][2]
+ return `<section class="atlas-hero">
+ <div class="opening">
+ <small><i></i> MONEYATLAS　 /　 ${t('资金运行图鉴','FINANCIAL FIELD GUIDE')}</small>
+ <h1>${t('钱是如何<br><em>流动</em>的？','How money<br><em>moves.</em>')}</h1>
+ <p>${t('一笔跨境汇款，究竟经过了哪些账户？<br>跟着一笔钱，读懂全球支付与清算。','Whose accounts change when you send money?<br>Trace the entries behind a global transfer.')}</p>
+ <div class="entry-links"><a class="begin" href="${langPath('wire/1')}">${t('追踪 10 万美元','Trace $100,000')} <span>↗</span></a><a href="${langPath('globe')}">${t('模拟一笔汇款','Simulate a transfer')}　→</a></div>
+ </div>${globeMarkup()}
+ <div class="passage" aria-label="${t('切换示例','Example transfers')}">
+ <small>${t('切换路线','ROUTES')}　 /　03</small>
+ ${flights.map(([a,b],i)=>'<button aria-pressed="'+(i===j)+'" onclick="choosePassage('+i+')"><i>0'+(i+1)+'</i>'+cityName(a)+' <span>→</span> '+cityName(b)+'</button>').join('')}
+ </div></section>
+ <section class="trail"><div class="trail-head"><small>${t('账簿演示','LEDGER STUDY')}　/　${cityName(trip.src)} → ${cityName(trip.dst)}</small><a href="${langPath('globe')}">${t('更改金额与币种','Edit transfer')} ↗</a></div>
+ <h2>${t('这笔钱，记在谁的账上？','Whose books change?')}</h2>
+ <div class="ledger-walk">${row.map(([key,title,body],i)=>'<button aria-pressed="'+(i===0)+'" onclick="ledgerFocus('+i+')"><i>0'+(i+1)+'</i>'+title+'</button>').join('')}</div>
+ <div class="ledger-detail" aria-live="polite">${entryNote(0)}</div>
+ <div class="trail-foot">${t('方案 A 教学示例 · 虚线代表报文，假设汇出行在目的地已有备付资金。','Plan A illustration · The dashed line carries a message. Local funds are assumed to be prefunded.')} <b>${t('预计到账','Net credit')}　${rails[trip.dst][1]} ${money(net)}</b></div></section>`
+}
+function entryNote(i){
+ const [k,label,change]=transferSteps()[i]
+ const note={
+ debit:['付款人与汇出行','Payer and sending bank','银行减少对付款人的存款负债，收款人还未入账。','The bank owes the payer less. The beneficiary has not been credited.'],
+ fx:['汇出行换汇','Currency conversion','汇率加价影响到账金额，固定手续费单独扣收。','The exchange spread affects the payout. The fixed fee is separate.'],
+ message:['付款指令','Payment instruction','报文传递币种、金额和收款资料。报文送达并不代表资金已结算。','The message carries the amount and beneficiary details. Delivery does not confirm settlement.'],
+ nostro:['代理行账簿','Correspondent ledger','汇出行持有的存放同业资产减少，代理行对它的存款负债同步减少。','The sender’s nostro asset and the correspondent’s deposit liability both decline.'],
+ settle:['银行间结算','Interbank settlement','代理行和收款行的结算账户一减一增。客户账户仍需单独记账。','The banks exchange settlement balances. Customer posting is a separate entry.'],
+ credit:['收款人入账','Beneficiary posting','收款行增加对收款人的存款负债，这笔钱才显示在客户账上。','The receiving bank increases the deposit owed to its customer.']
+ }[k]
+ return '<div><small>'+t(note[0],note[1])+'</small><strong>'+change+'</strong></div><p>'+t(note[2],note[3])+'</p>'
+}
+function ledgerFocus(i){
+ document.querySelectorAll('.ledger-walk button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ $('.ledger-detail').innerHTML=entryNote(i)
+}
 function frontPage(){
  const cases=[
  ['field/coffee','日常支付','Retail payments','一杯咖啡的 30 元去了哪里？','Where does a ¥30 coffee payment go?'],
@@ -242,23 +285,12 @@ function frontPage(){
  ['systems/9','货币创造','Money creation','银行放贷时，钱从哪里来？','Where does loan money come from?']]
  const pin=(a,i)=>'<button data-market="'+i+'" aria-label="'+railName(i)+'" aria-pressed="'+(i===0)+'" style="left:'+((a[4]+180)/3.6)+'%;top:'+((90-a[5])/1.8)+'%" onclick="pickMarket('+i+')">'+(i+1)+'</button>'
  return `<div class="folio-home">
- <section class="atlas-hero"><div class="opening">
- <small>MONEYATLAS　 /　 ${t('货币与金融运行图鉴','A FIELD GUIDE TO FINANCE')}</small>
- <h1>${t('钱是如何流动的？','How money moves.')}</h1>
- <p>${t('从一杯咖啡到一笔跨境汇款，跟着每一次扣款与入账，看懂银行和支付系统如何运转。','From a cup of coffee to a cross-border wire, follow the entries that move money between people and banks.')}</p>
- <div class="entry-links">${btn(t('开始探索','Explore cases')+'　↓',"document.getElementById('stories').scrollIntoView()")}<a href="${langPath('globe')}">${t('模拟一笔汇款','Simulate a transfer')} ↗</a></div>
- </div>${globeMarkup()}</section>
+ ${midnight()}
  <section id="stories"><h2><i>01</i>${t('从一笔钱开始','Follow a payment')}<a href="${langPath('tasks')}">${t('全部场景','All cases')} →</a></h2>
  <div class="plates">${cases.map(([path,z,e,q,r],i)=>'<a href="'+langPath(path)+'">'+atlasPlate(i)+'<span><small>'+t(z,e)+'</small><strong>'+t(q,r)+'</strong></span></a>').join('')}</div></section>
  <section><h2><i>02</i>${t('全球支付图鉴','Payment systems')}<a href="${langPath('guide/20/1')}">${t('全部市场','All markets')} →</a></h2>
  <div class="map-spread"><div class="market-map"><svg viewBox="0 0 720 360" aria-hidden="true">
- <path d="M22 46L55 37 78 48 124 34 166 47 203 30 229 56 196 70 205 85 177 98 170 112 157 129 143 119 128 128 142 143 163 151 184 163 178 171 157 160 128 151 113 132 100 122 89 104 70 82 57 61 23 67Z
- M240 28L291 16 312 33 273 61 252 59Z M181 162L203 155 224 164 242 179 269 194 250 224 239 229 227 254 213 268 220 290 202 281 198 240 189 219 171 196 168 179Z
- M326 116L344 104 377 107 395 115 416 115 439 154 459 155 442 178 441 203 430 209 416 239 393 250 378 220 375 193 362 173 341 171 328 157 323 138Z
- M340 103L345 91 359 90 353 74 370 66 371 51 404 34 422 43 458 44 485 32 528 29 550 39 595 30 647 43 681 39 713 56 671 79 653 69 633 98 616 104 603 130 580 138 566 163 553 148 538 138 513 163 499 136 472 129 450 143 426 115 399 102 376 99 363 89 355 102Z
- M341 61L352 70 348 82 338 80Z M639 92L644 105 632 117 628 112Z M551 169L576 182 595 191 575 191Z M586 162L598 151 608 173 590 176Z M625 170L660 174 664 189 636 183Z
- M586 222L609 211 619 196 640 200 650 214 657 202 671 230 662 253 642 261 622 246 592 251Z M696 248L703 259 689 274 682 271Z M451 214L460 206 453 231 446 236Z"/>
- </svg>${rails.map(pin).join('')}</div>
+ <path d="${coastPath}"/></svg>${rails.map(pin).join('')}</div>
  <div><div id="market-note" aria-live="polite">${atlasPreview(0)}</div><div class="currencies">${rails.map((r,i)=>'<button data-market="'+i+'" aria-pressed="'+(i===0)+'" onclick="pickMarket('+i+')">'+r[1]+'</button>').join('')}</div></div></div></section>
  <section><h2><i>03</i>${t('专题研读','Selected essays')}<a href="${langPath('explore')}" onclick="event.preventDefault();openIndex(false,8)" class="all-essays">${t('全部文章','All essays')} →</a></h2>
  ${readings.slice(0,4).map((r,i)=>'<a class="essay-line" href="'+langPath('read/'+r.id)+'"><i>0'+(i+1)+'</i><strong>'+guideT(r.title)+'</strong><span>↗</span></a>').join('')}

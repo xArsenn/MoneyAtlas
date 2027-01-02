@@ -166,3 +166,38 @@ for(const lang of ['zh','en']){
  assert.match(el('main').innerHTML,/data-trip="sum"/)
  assert.match(el("main").innerHTML,/<canvas [^>]*aria-label="[^"]+"><\/canvas>/)
 }
+// Exercise the cover, its route-specific amounts and the bilingual drawings.
+ctx.document.querySelectorAll=selector=>selector==='.passage button'?[el('choice0'),el('choice1'),el('choice2')]:[]
+for(const lang of ['zh','en']){
+ goto(lang+'/home')
+ for(const i of [0,1,2]){
+  run('choosePassage('+i+')')
+  const home=el('main').innerHTML
+  assert.ok(home.includes('ledger-walk')&&home.includes('class="passage"'))
+  assert.ok(home.includes(run('rails[trip.dst][1]+" "+money(quoteTrip()[0][2])')))
+  for(let n=0;n<run('transferSteps().length');n++){
+   run('ledgerFocus('+n+')')
+   assert.ok(el('.ledger-detail').innerHTML.includes(run('transferSteps()['+n+'][2]')))
+   assert.doesNotMatch(el('.ledger-detail').innerHTML,/undefined|NaN/)
+  }
+ }
+}
+assert.ok(run("coastPath.length>20000"))
+const calls=[]
+const pen=new Proxy({createRadialGradient:()=>({addColorStop(){}}),getImageData:()=>({data:new Uint8Array(720*360*4).fill(255)})},{get:(o,k)=>o[k]||((...args)=>{if(k==='arc'||k==='fillText')calls.push(args)})})
+ctx.Path2D=class {}
+ctx.document.createElement=()=>({getContext:()=>pen})
+ctx.requestAnimationFrame=()=>{}
+ctx.setTimeout=(fn,ms)=>{assert.equal(fn.name,"refreshClock");assert.equal(ms,30000)}
+const mockCanvas={getContext:()=>pen}
+const panel=el('.earth')
+panel.querySelector=s=>s==='canvas'?mockCanvas:el(s)
+el('.flowBox').before=()=>{}
+for(const path of ['zh/home','en/globe']){
+ goto(path)
+ calls.length=0
+ run('mountEarth()')
+ assert.ok(calls.length>5)
+ assert.ok(calls.every(args=>args.every(v=>typeof v!=='number'||Number.isFinite(v))))
+}
+console.log('Nocturne routes, balances, ledger and canvas drawing calls passed.')

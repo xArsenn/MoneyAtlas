@@ -34,7 +34,7 @@ async function run(){
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
    await p.click('.currencies [data-market="2"]')
    assert.match(await p.innerText('#market-note'),/CHAPS/)
-   await p.click('.entry-links a')
+   await p.click('.entry-links a[href$="/globe"]')
    await p.waitForSelector('.route-books>div')
    assert.equal(await p.locator('.route-books>div').count(),5)
    await p.click('.route-books>div:nth-child(4)')

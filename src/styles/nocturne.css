@@ -1,0 +1,174 @@
+/* MoneyAtlas — Nocturne */
+:root{--night:#051a22;--jade:#9aebce;--wheat:#eac284;--paper:#f6f5ed;--ink:#0c3436;--rust:#865a22}
+body:has(.folio-home){background:var(--paper);overflow-x:clip}
+body:has(.folio-home) main{margin-top:0;padding-top:0}
+body:not(.calculator):not(.standalone):has(.folio-home)>header{
+ background:var(--night);box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);
+ border-bottom:1px solid #91d5c52d;padding-block:21px}
+body:has(.folio-home)>header button,body:has(.folio-home)>header nav button,body:has(.folio-home)>header button.start-link,body:has(.folio-home)>header :is(#find,#my-reading,#type-size,.language){color:#eff8ee!important}
+body:has(.folio-home)>header button:hover{color:var(--wheat)!important}
+html.ix-dark body:has(.folio-home)>header,html.ix-dark body:has(.folio-home)>main,html.ix-dark body:has(.folio-home) canvas{filter:none}
+html.ix-dark body:has(.folio-home)>main{background:none}
+html.ix-dark body:has(.folio-home) .folio-home>section+section{background:var(--paper);filter:invert(.92) hue-rotate(165deg)}
+.atlas-hero{isolation:isolate;position:relative;display:grid;grid-template-columns:44% 56%;gap:0;min-height:min(860px,calc(100svh - 86px));padding:clamp(24px,3.6vw,60px) 0 0;color:#fffaf0;grid-template-rows:1fr auto}
+.atlas-hero:before,.atlas-hero:after{content:"";position:absolute;width:100vw;left:50%;transform:translateX(-50%);top:-2px;bottom:0;z-index:-2;background:radial-gradient(ellipse 45% 72% at 75% 45%,#104847 0%,#082a32 46%,transparent 90%),linear-gradient(#051a22,#081f29 78%,#051a22);pointer-events:none}
+.atlas-hero:after{z-index:-1;background:linear-gradient(#adefe412 1px,transparent 1px),linear-gradient(90deg,#adefe412 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 75% 48%,black,transparent 73%)}
+.folio-home .opening{padding:0 0 3% 3%;z-index:1}
+.folio-home .opening small,.passage small,.trail small{font:600 12px/1.6 var(--text-face);color:var(--wheat);letter-spacing:.16em}
+.opening small i{display:inline-block;background:var(--wheat);width:25px;height:1px;vertical-align:middle;margin-right:8px}
+body main .folio-home .opening h1{font:600 clamp(64px,6.7vw,116px)/1.12 var(--title-face);color:#fcf8ed;margin:27px 0;letter-spacing:-.048em}
+:lang(en) .folio-home .opening h1{font-size:clamp(48px,5.65vw,106px)}
+.folio-home h1 em{font-style:normal;color:var(--jade)}
+:lang(en) .folio-home h1 em{font-style:italic}
+.folio-home .opening p{color:#bfd4d0;font:400 clamp(16px,1.3vw,21px)/1.85 var(--text-face)}
+.entry-links{gap:clamp(16px,2vw,32px)}
+.folio-home .entry-links a{color:#f0ebd8;padding-block:12px;border:0}
+.folio-home .entry-links a.begin{background:var(--jade);padding:15px 22px;color:#062d2d;font-weight:650;border-radius:5px;transition:transform .25s,box-shadow .25s}
+.entry-links a span{padding-left:20px}
+.entry-links a.begin:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 10px 30px #82efc729}
+.folio-home .entry-links a:not(.begin):hover{color:var(--jade)}
+.folio-home .atlas-hero .earth{max-width:775px;align-self:center}
+.folio-home .earth:before,.folio-home .earth:after{top:3.75%;border-color:#e2c0835e}
+.folio-home .earth:after{mask:radial-gradient(closest-side,transparent 97.4%,black 97.4%)}
+.folio-home .earth .routeTag{color:#dfc898;font:500 13px/1.6 var(--text-face);letter-spacing:.09em;padding-bottom:20px}
+.passage{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #8bd2c234;margin-top:18px;padding:0 1.5%}
+.passage button{color:#adc1bf;display:flex;align-items:center;justify-content:center;gap:14px;padding:25px 6px;font:500 16px/1.5 var(--text-face);border-bottom:2px solid transparent}
+.passage button span,.passage button i{color:#9eb5b4;font:italic 16px Georgia}
+.passage button[aria-pressed=true],.passage button:hover{color:white;border-color:var(--jade)}
+.passage button[aria-pressed=true] :is(span,i){color:var(--jade)}
+body main .folio-home>section+section{padding-block:clamp(42px,6vw,95px);border-color:#143e3952}
+.folio-home .trail-head,.trail-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.folio-home .trail-head{margin-bottom:17px;font-size:15px}
+.trail small{color:var(--rust)}
+.ledger-walk{display:flex;gap:2px}
+.ledger-walk button{flex:1;min-width:0;padding:18px 8px;color:#436360;border-top:2px solid #ccd6ce;transition:background .3s}
+.ledger-walk button i{margin-right:12px;font-size:17px}
+.ledger-walk button[aria-pressed=true]{border-color:#ad7d37;background:#e9e9d8;color:var(--ink);font-weight:650}
+.ledger-detail{background:#092e34;color:white;padding:clamp(22px,3.5vw,55px);display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;border-radius:0 0 7px 7px}
+.ledger-detail small{color:var(--wheat)}
+.folio-home .ledger-detail strong{color:#c0f3dc;margin-top:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ledger-detail p{color:#e0ebe3;margin:0;line-height:1.9}
+.trail-foot{color:#53635f;font-size:14px;margin-top:16px}
+.trail-foot b{font-weight:600;color:#214948}
+.plates a{transition:padding .3s}
+.plates a:hover{padding-left:12px}
+.folio-home .plates svg{stroke-width:.82}
+.folio-home .market-map{background-color:#092e34;border-radius:8px;overflow:hidden}
+.folio-home .market-map svg{fill:#447973}
+.folio-home .market-map button{background:#9aebce;color:#072929;border-color:#17443f}
+.folio-home .market-map button[aria-pressed=true]{background:#ffdd91;box-shadow:0 0 0 8px #ffdc9138,0 0 28px #ffdc9188}
+body main .folio-home .essay-line{transition:padding .26s}
+.folio-home .essay-line:hover{padding-left:16px}
+@media(prefers-reduced-motion:no-preference){
+ .in-view,.ledger-detail>div,.ledger-detail p,#market-note h3{animation:lift .55s ease-out}
+ @keyframes lift{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+/* Workspaces */
+body .ix-wrap{max-width:1240px}
+body .ix-nav{border:0;border-bottom:1px solid #b1c4be;justify-content:flex-start;gap:10px 30px}
+body .ix-nav a[aria-current]{color:#14574e;border-color:#14574e}
+body .ix-grid{align-items:start;gap:clamp(16px,4vw,60px)}
+body .ix-grid>.earth:not(:fullscreen):not(.wide){border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at top,#16494e,#041e29 55%);color:white;padding:4px 0 0}
+body .ix-grid .earth:not(:fullscreen):not(.wide) :is(.routeTag,.earthbar button){color:#f3ddb6;border:0}
+body .ix-grid .earth .flowBox{background:#f0f1e9;padding:16px;margin:16px 0 0}
+.ix-grid .flow-caption{font-size:14px;color:#45615f;line-height:1.75}
+body .ix-grid .route-books>div[aria-pressed=true]{background:#fffdf4;box-shadow:0 6px 18px #143f3710}
+body .ix-grid .ix-inputs :is(input,select){border:1px solid #ccd5cf;border-radius:5px;padding:13px 12px;background:#fffefa}
+.ix-grid table{font-variant-numeric:tabular-nums}
+body .ix-choices{gap:6px}
+body .ix-choices button{border:1px solid #b9ccc0;background:transparent;border-radius:4px;padding:9px 16px}
+body .ix-choices button:is(.active,:hover){background:#134343;color:#f5f9ef}
+body .ix-paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:15px 6%;align-items:center;padding:clamp(22px,4vw,60px);background:radial-gradient(ellipse at 80% 90%,#10464a,#071f29 76%);border:none;color:#e0f0e5;border-radius:10px}
+body .ix-paper>*{grid-column:1;min-width:0}
+body .ix-paper h2{font:italic 400 clamp(21px,2.2vw,37px)/1.4 Georgia;color:var(--wheat)}
+body .ix-paper #modelVal{color:#a6efd4;font-size:clamp(29px,3vw,48px);overflow-wrap:anywhere}
+body .ix-paper label,body .ix-paper p,body #curve small{color:#d6e8de}
+body .ix-paper input[type=range]{accent-color:var(--jade);margin-top:16px}
+body #curve{grid-column:2;grid-row:1/6;padding:16px 0}
+body #curve svg{background:linear-gradient(#d5fffa14 1px,transparent 1px),linear-gradient(90deg,#d5fffa14 1px,transparent 1px);background-size:10% 25%;margin-bottom:15px;overflow:visible}
+#curve polyline{stroke:#9bffdc;filter:drop-shadow(0 0 7px #72ffd499)}
+#curve circle{fill:#ffd595;stroke:#ffeab2;stroke-width:2}
+body .ix-era{border:0;border-left:1px solid #a88247;background:transparent;border-radius:0;padding-block:17px;margin:0}
+body .ix-era[open]{background:#e9eee5;border-left:4px solid #177264}
+body main .catalog>.plate,body.journey main .stage>.plate{background:repeating-radial-gradient(ellipse 350px 280px at 95% 128%,transparent 0 8px,#80ceb034 8px 9px),linear-gradient(110deg,#092530,#0d4545);padding:clamp(22px,4vw,52px);border-radius:8px;border:none;color:white}
+body main :is(.catalog,.stage)>.plate :is(h1,h2,small){color:#fff5de}
+body main :is(.catalog,.stage)>.plate .etch{display:none}
+body .routeentry{transition:background .25s}
+body .routeentry:hover{background:#e8ede5}
+body .routeentry .enter{border:1px solid #9cafa9;padding:9px 12px;border-radius:4px}
+body .readerindex .match:focus-visible,body .readerindex .match:hover{background:#e6eee6;color:#083d3d}
+body main .ma-copy>h1,body main .fieldbook>h1,body main .readerindex>h1{font:600 clamp(32px,3.65vw,56px)/1.32 var(--title-face);letter-spacing:-.035em;text-wrap:balance}
+body main :is(.ma-copy,.fieldbook)>small:first-child{letter-spacing:.12em;color:var(--rust)}
+body main .ma-copy>.ma-intro{border-left:2px solid var(--gold);padding-left:1.2em;margin-bottom:2em;color:#365756}
+body .ma-copy>.article-map{border-block:1px solid #bdc9bf;padding-block:14px}
+body .ma-copy>.article-map button:hover{color:#91632b}
+body main .ma-copy .ma-check{background:#e8eee5;border:0;border-left:3px solid #258171;border-radius:0;padding:24px}
+body main #ix-ledger{background:linear-gradient(150deg,#0e4346,#071e2a);border-radius:8px;box-shadow:0 12px 32px #07242817;font-variant-numeric:tabular-nums}
+body main #ix-ledger b{color:#aeedd6}
+body .ix-dots button.active{background:var(--jade);color:#092e34}
+body .ix-dots button:not(.active){background:transparent;color:#ffedd2;border-color:#4b736f}
+body dialog.ix-pop{border-top:3px solid #d7b374;border-radius:9px;padding:clamp(20px,3vw,38px)}
+body dialog.ix-pop::backdrop{background:#031b25bb;backdrop-filter:blur(9px)}
+body .ix-pop form a{display:flex;justify-content:space-between;gap:10px}
+body .ix-pop form a small{color:#497169;font-size:13px;flex-shrink:0;align-self:center}
+body #ix-progress{background:#bc8c46}
+@media(max-width:900px){
+ .atlas-hero{grid-template-columns:1fr;grid-template-rows:auto auto auto;min-height:0;padding-top:42px}
+ .folio-home .opening{text-align:center;padding:0}
+ .folio-home .opening h1 br{display:none}
+ .folio-home .opening p{margin:auto}
+ .folio-home .entry-links{justify-content:center}
+ body main .folio-home .opening h1{font-size:clamp(34px,7vw,61px);margin:16px 0;line-height:1.23}
+ .folio-home .atlas-hero .earth{max-width:485px}
+ .passage{margin-top:2px}
+ .passage small{display:none}
+ .passage button{font-size:15px;gap:6px;padding-block:18px}
+ .ledger-walk button{padding:12px 4px;font-size:14px;overflow-wrap:anywhere}
+ .ledger-walk button i{display:block;margin:0 0 6px}
+ body .ix-paper{display:block}
+ body .ix-paper label{margin-block:10px}
+ body #curve{margin-top:16px}
+ body .ix-nav{gap:6px 18px}
+}
+@media(max-width:600px){
+ body:not(.standalone):not(.calculator):has(.folio-home)>header{padding-block:9px}
+ .folio-home .opening small{font-size:10px}
+ .atlas-hero{padding-top:32px}
+ body main .folio-home .opening h1{font-size:9.2vw}
+ .folio-home .opening p{font-size:14px;line-height:1.8}
+ .folio-home .entry-links{gap:15px}
+ .folio-home .entry-links a{font-size:14px}
+ .folio-home .entry-links a.begin{padding:11px 13px}
+ .entry-links a span{padding-left:4px}
+ .folio-home .earth .routeTag{font-size:12px}
+ .passage{gap:4px;padding:0;align-items:stretch}
+ .passage button{font-size:13px;gap:3px;flex:1;text-align:center;flex-wrap:wrap;line-height:1.25;padding:14px 1px}
+ .passage button i{display:none}
+ .passage button span{font-size:12px}
+ .ledger-detail{display:block}
+ .ledger-detail p{font-size:15px;margin-top:14px}
+ .ledger-walk{display:grid;grid-template-columns:repeat(3,1fr)}
+ .ledger-walk button{text-align:center}
+ .ledger-walk button i{display:inline;margin-right:5px;font-size:14px}
+ .folio-home .trail-head{font-size:13px}
+ .trail small{font-size:11px}
+ .folio-home .trail h2{font-size:22px}
+ .ix-grid .earth canvas{max-width:340px}
+ body .ix-grid .route-books>div{display:block}
+ body .ix-choices button{padding:8px 11px}
+ body .ix-pop form a{display:block}
+ body .ix-pop form a small{display:block}
+}
+@media(prefers-reduced-motion:reduce){.folio-home *{transition:none!important;animation:none!important}}
+@media print{.atlas-hero:before,.atlas-hero:after{display:none}.atlas-hero *{color:#102629!important}}
+html:lang(en) body main .folio-home .opening h1{font-size:clamp(46px,5.45vw,98px)}
+body.calculator{background:var(--paper);color:var(--ink)}
+body.calculator>section{background:radial-gradient(ellipse at 78% 44%,#1a5958,#081f29 72%);padding:clamp(20px,4vw,64px);border-radius:10px}
+body.calculator>section article :is(h1,p,small){color:#eff7ed}
+body.calculator>section article em{color:var(--jade)}
+body.calculator>section article a{color:var(--wheat)}
+body.calculator>section #globe{background:#f4f3e8;border-radius:8px}
+@media(max-width:900px){
+ html:lang(en) body main .folio-home .opening h1{font-size:clamp(32px,8vw,58px)}
+ html:lang(en) .opening h1 em:before{content:" "}
+}
