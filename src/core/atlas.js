@@ -21,11 +21,39 @@ function go(p,n=0){
  }
  else scrollTo(0,0)
 }
+// Section navigation is derived from the article, so it follows language changes.
+function editionSections(main){
+ if(!main.querySelectorAll||!document.createTreeWalker)return
+ const article=main.querySelector('.fieldbook,.ma-copy,.story,.clearing,.g-wrap')
+ if(!article)return
+ const headings=[...article.querySelectorAll('h2')].filter(h=>!h.closest('details,aside,#ix-ledger,.ma-check')&&h.textContent.trim())
+ if(headings.length<2)return
+ const menu=document.createElement('details')
+ menu.className='contents-menu'
+ const title=document.createElement('summary')
+ title.textContent=t('本页目录','Contents')+' · '+headings.length
+ menu.append(title)
+ const list=document.createElement('div')
+ headings.forEach((h,i)=>{
+  const jump=document.createElement('button')
+  jump.textContent=String(i+1).padStart(2,'0')+'　'+h.textContent.trim()
+  jump.onclick=()=>{
+   menu.open=false
+   h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'start'})
+  }
+  list.append(jump)
+ })
+ menu.append(list)
+ const anchor=article.querySelector('.standfirst,.ma-intro,h1')
+ if(anchor)anchor.after(menu)
+}
+
 function draw(){
 const active = document.activeElement
 const action = active?.getAttribute('onclick')
 document.documentElement.lang=en?'en':'zh';document.body.className=['','journey','paper','corporate','personal','directory','lab','archive','systems','explore','guide','motion','cinema','reader','field','field','field','field','field','ix','ix','ix','ix'][page]
 let tabs=[t('首页','Home'),t('汇款演示','Follow the wire'),t('知识库','Library'),t('企业支付','Business'),t('银行卡','Cards'),t('路径目录','Routes'),t('账簿实验室','Ledger lab'),t('金融文明','History'),t('金融体系','Systems'),t('全站目录','Explore'),guideT(guideChapters[guideNo-18]),wordsFor(films[film][0]),guideT(scenes[sceneId].name),guideT(readings[studyId-1].title),choose(handbook[fieldSlug].title),t('场景','Scenarios'),t('工具','Tools'),t('更新','Updates'),t('页面未找到','Page not found'),...ixTitles.map(choose)]
+document.body.setAttribute?.('data-edition',sectionPath().split('/')[0])
 $('header').innerHTML=topbar()
 $('footer').innerHTML='<span>MoneyAtlas</span>'+t('货币与金融运行图鉴','An atlas of money and finance')+'<a href="https://github.com/xArsenn/MoneyAtlas" target="_blank" rel="noopener">GitHub</a>'
 $('footer').innerHTML += '<details class="rights"><summary>'+t('授权与署名','Licensing')+'</summary><div>'+
@@ -49,7 +77,28 @@ if(page===11)filmPage()
 if(page===12)renderCinema()
 if(page===13)m.innerHTML=readerPage()
 if(page===14)m.innerHTML=renderField(fieldSlug,en,'',labPage(fieldSlug,en)+manualChapter(fieldSlug,en))+(location.protocol==='https:'?'<a class="fieldlink" href="'+(en?'en':'zh')+'/'+fieldSlug+'/">'+t('独立阅读页','Standalone page')+'</a>':'')
-if(page===15)m.innerHTML=practiceIndex()
+if(page===15){
+ m.innerHTML=practiceIndex()
+ if(document.createTreeWalker){
+  const list=m.querySelector('.fieldbook'),sections=list.querySelectorAll('section')
+  const search=document.createElement('div')
+  search.className='case-search'
+  search.innerHTML='<input type="search" aria-label="'+t('搜索业务场景','Find a case')+'" placeholder="'+t('查找场景，例如退汇、融资、现金流','Find a case, e.g. returns or funding')+'"><span role="status"></span>'
+  list.querySelector('h1').after(search)
+  const input=search.firstChild
+  input.oninput=()=>{
+   const q=input.value.trim().toLowerCase()
+   let hits=0
+   sections.forEach(section=>{
+    const keep=section.textContent.toLowerCase().includes(q)
+    section.hidden=!keep
+    if(keep)hits++
+   })
+   search.lastChild.textContent=hits?hits+' / '+sections.length:t('未找到场景','No cases')
+  }
+  input.oninput()
+ }
+}
 if(page===16){m.innerHTML=treasuryTools();refreshTools()}
 if(page===17)m.innerHTML=updates()
 if(page===18)m.innerHTML='<article class="fieldbook"><h1>'+t('页面未找到','Page not found')+'</h1>'+btn(t('打开搜索','Search'),'openIndex(true,0)','cta')+' '+btn(t('返回首页','Home'),'go(0)')+'</article>'
@@ -88,6 +137,7 @@ if(page>1&&page<14&&page!==9&&page!==10&&page!==13)m.insertAdjacentHTML?.('befor
 if(page!=1){
   if(page===16)m.insertAdjacentHTML?.('afterbegin',ixNav())
   ixDecorate()
+  if([7,10,11,12,14,17].includes(page))editionSections(m)
   restoreFocus(action)
   return
 }

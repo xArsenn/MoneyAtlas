@@ -138,10 +138,10 @@ function updateReadingSize(){
  try{localStorage.setItem('ma-large',String(readingLarge))}catch{}
 }
 function topbar(){
- const nav=[["go(15)","探索","Explore",page===15],["go(5)","图鉴","Atlas",page===5||page===8],["openIndex(false,0)","研究","Research",page===9],["go(16)","实验室","Lab",page===16]]
+ const nav=[["go(15)","探索","Explore",[1,3,4,11,12,15].includes(page)],["go(5)","图鉴","Atlas",[5,8,19].includes(page)],["openIndex(false,0)","研究","Research",[2,7,9,10,13,14,17,22].includes(page)],["go(16)","实验室","Lab",[6,16,20,21].includes(page)]]
  return btn('MoneyAtlas','go(0)','start-link')+
  '<nav>'+nav.map(([fn,cn,eng,active])=>btn(t(cn,eng),fn,active?'on':'')).join('')+'</nav>'+
- '<div class="tools"><button id="find" aria-keyshortcuts="/ Control+k Meta+k" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="ixQuick()"><span>'+t('搜索','Search')+'</span><kbd>/</kbd></button>'+
+ '<div class="tools"><button id="find" aria-keyshortcuts="/ Control+k Meta+k" aria-label="'+t('全站搜索','Search the atlas')+'" onclick="ixQuick()"><span>'+t('搜索','Search')+'</span><kbd>Ctrl K</kbd></button>'+
  '<button id="my-reading" aria-expanded="false" aria-controls="reading-shelf" aria-label="'+t('我的阅读','My reading')+'" title="'+t('我的阅读','My reading')+'" onclick="toggleReadingPanel()">'+t('书架','Shelf')+'</button><button id="type-size" title="'+t('放大正文','Enlarge text')+'" aria-label="'+t('放大正文','Enlarge text')+'" aria-pressed="'+readingLarge+'" onclick="setReading()">'+t('字号','Size')+'</button></div>'+
  btn(en?'中文':'EN','switchLanguage()','language')
 }
